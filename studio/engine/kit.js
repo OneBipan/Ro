@@ -22,9 +22,16 @@ function printed(base, text, ink) {
   const k = `pr${base}${text}${ink}`; if (TEX[k]) return TEX[k];
   return (TEX[k] = canvasTex(512, 512, (g, W) => { g.fillStyle = base; g.fillRect(0, 0, W, W); g.fillStyle = ink; g.font = "900 120px Montserrat"; g.textAlign = "center"; g.fillText(text, W / 2, W * 0.45); }));
 }
+function weave(color) { // woven fabric: per-pixel noise, soft folds, darker towards seams; used as colour map + bump
+  const k = `wv${color}`; if (TEX[k]) return TEX[k];
+  return (TEX[k] = canvasTex(256, 256, (g, W) => { g.fillStyle = color; g.fillRect(0, 0, W, W); const R = rng(11); const id = g.getImageData(0, 0, W, W), d = id.data;
+    for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; const n = (R() - 0.5) * 18 + ((x + y) % 4 < 2 ? 4 : -4) + 10 * Math.sin(x * 0.09 + Math.sin(y * 0.05) * 2) * Math.sin(y * 0.03); const edge = Math.min(x, y, W - 1 - x, W - 1 - y) < 6 ? -22 : 0;
+      for (let c = 0; c < 3; c++) d[i + c] = Math.max(0, Math.min(255, d[i + c] + n + edge)); } g.putImageData(id, 0, 0); }));
+}
+function cloth(color, rough = 0.85) { const t = weave(color); return plastic(0xffffff, { map: t, bumpMap: t, bumpScale: 0.6, rough, sheen: 0.5 }); }
 function fabric(spec, fallback) {
-  if (!spec) return plastic(fallback);
-  if (typeof spec === "string") return plastic(spec, { rough: 0.6 });
+  if (!spec) return cloth(fallback);
+  if (typeof spec === "string") return cloth(spec);
   if (spec.plaid) return plastic(0xffffff, { map: plaid(...spec.plaid), rough: 0.7 });
   if (spec.print) return plastic(0xffffff, { map: printed(spec.base, spec.print, spec.ink), rough: 0.7 });
   return plastic(spec.color ?? fallback, { rough: spec.rough ?? 0.6 });
@@ -40,7 +47,38 @@ export function faceTex(name) {
 export function preloadFaces(names) { return Promise.all(names.map(n => new Promise(res => { const t = loader.load(`assets/faces/${n}.png`, () => res(), undefined, () => res()); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; FACE[n] = t; }))); }
 
 // ---------- hair and hats ----------
+// tapered, curved hair strand (Roblox mesh-hair look): radius r0 at the root -> r1 at the tip, flattened by flat
+function strand(pts, r0, r1, mat, flat = 0.6, seg = 14) {
+  const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+  const geo = new THREE.TubeGeometry(curve, seg, 1, 7, false); const pos = geo.attributes.position; const v = new THREE.Vector3();
+  for (let i = 0; i <= seg; i++) { const u = i / seg; const c = curve.getPointAt(u); const t = curve.getTangentAt(u); const side = new THREE.Vector3().crossVectors(t, new THREE.Vector3(0, 1, 0.001)).normalize();
+    const r = r0 + (r1 - r0) * Math.pow(u, 0.8); for (let j = 0; j <= 7; j++) { const k = i * 8 + j; v.fromBufferAttribute(pos, k).sub(c); const along = v.dot(side); v.addScaledVector(side, -along * (1 - flat)); v.multiplyScalar(r); v.add(c); pos.setXYZ(k, v.x, v.y, v.z); } }
+  geo.computeVertexNormals(); const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; return m;
+}
+function strandHair(kind, color, seed = 3) {
+  const g = new THREE.Group(); const m = plastic(color, { rough: 0.45, sheen: 0.6 }); const R = rng(seed);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.69, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.52), m); cap.position.set(0, 0.2, -0.03); cap.scale.set(1.02, 0.95, 1.04); cap.castShadow = true; g.add(cap);
+  const dir = (a, e) => [Math.cos(e) * Math.sin(a), Math.sin(e), Math.cos(e) * Math.cos(a)];
+  if (kind === "mop_spiky") { // big messy spiky mop (Leo): tufts flicking up and out, a fringe over the brow
+    for (let i = 0; i < 26; i++) { const a = R() * Math.PI * 2, e = 0.25 + R() * 1.1; const d = dir(a, e); const r = 0.62; const root = [d[0] * r, 0.2 + d[1] * r * 0.9, d[2] * r - 0.03];
+      const L = 0.45 + R() * 0.45; const out = [d[0] * 1.2, 0.9 + R() * 0.4, d[2] * 1.2]; const mid = root.map((x, j) => x + out[j] * L * 0.5 + (j === 1 ? 0.05 : 0)); const tip = root.map((x, j) => x + out[j] * L + (j === 1 ? -0.05 + R() * 0.15 : (R() - 0.5) * 0.15));
+      if (d[2] > 0.55 && e < 0.7) continue; g.add(strand([root, mid, tip], 0.2 + R() * 0.06, 0.01, m, 0.55)); }
+    for (let i = 0; i < 7; i++) { const x = -0.5 + i / 6; g.add(strand([[x * 0.9, 0.55, 0.45], [x * 1.0, 0.5, 0.68], [x * 1.1 + (R() - 0.5) * 0.1, 0.28, 0.72]], 0.17, 0.02, m, 0.45)); }
+  }
+  if (kind === "shag") { // messy dark shag with bangs (Max)
+    for (let i = 0; i < 30; i++) { const a = R() * Math.PI * 2, e = 0.1 + R() * 1.2; const d = dir(a, e); const root = [d[0] * 0.62, 0.22 + d[1] * 0.55, d[2] * 0.62 - 0.03];
+      const front = d[2] > 0.3; const L = 0.45 + R() * 0.3; const tip = [root[0] * 1.25 + (R() - 0.5) * 0.2, root[1] - L * (front ? 0.7 : 1.0), root[2] * 1.15 + (front ? 0.1 : -0.05)];
+      g.add(strand([root, [root[0] * 1.2, root[1] - L * 0.3, root[2] * 1.12], tip], 0.17, 0.02, m, 0.5)); }
+  }
+  if (kind === "long_flow") { // long flowing hair, centre part, face clear (Mom)
+    for (let i = 0; i < 34; i++) { const t = i / 33; const a = Math.PI * (0.32 + 1.36 * t); const s = Math.sin(a), c = Math.cos(a); const x0 = s * 0.66, z0 = c * 0.66 - 0.05; const L = 1.7 + R() * 0.5;
+      const pts = [[x0 * 0.5, 0.7, z0 * 0.5], [x0, 0.35, z0], [x0 * 1.12, -0.2, z0 * 1.08 - 0.05], [x0 * 1.1 + (R() - 0.5) * 0.15, -0.2 - L * 0.5, z0 * 1.05 - 0.15], [x0 * 1.05 + (R() - 0.5) * 0.2, -0.2 - L, z0 - 0.25 + (R() - 0.5) * 0.1]];
+      g.add(strand(pts, 0.17, 0.05, m, 0.4, 18)); }
+  }
+  return g;
+}
 function hair(kind, color) {
+  if (["mop_spiky", "shag", "long_flow"].includes(kind)) return strandHair(kind, color);
   const g = new THREE.Group(); const m = plastic(color, { rough: 0.55 });
   const add = (o, x, y, z, rx = 0, ry = 0, rz = 0) => { o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.castShadow = true; g.add(o); return o; };
   const cone = (r, h) => new THREE.Mesh(new THREE.ConeGeometry(r, h, 6), m);
@@ -81,6 +119,10 @@ export function avatar(spec) {
   const torso = new THREE.Group(); hips.add(torso);
   const tm = part(2, 2, 1, shirt); tm.position.y = 1; torso.add(tm);
   if (spec.jacket) { const j = part(2.08, 2.02, 1.08, fabric(spec.jacket), 0.08); j.position.y = 1; j.scale.z = 1; torso.add(j); const open = part(0.7, 1.9, 0.02, shirt, 0.01); open.position.set(0, 1, 0.55); torso.add(open); }
+  if (spec.seams !== false) { const dk = (c) => "#" + new THREE.Color(typeof c === "string" ? c : (c && (c.base || c.color)) || "#888").multiplyScalar(0.78).getHexString();
+    const col = part(1.0, 0.14, 0.62, plastic(dk(spec.shirt), { rough: 0.8 }), 0.06); col.position.set(0, 2.0, 0.08); torso.add(col);
+    const hem = part(2.04, 0.16, 1.04, plastic(dk(spec.shirt), { rough: 0.8 }), 0.05); hem.position.set(0, 0.1, 0); torso.add(hem);
+    const belt = part(2.02, 0.12, 1.02, plastic(dk(spec.pants || "#333"), { rough: 0.7 }), 0.04); belt.position.set(0, -0.04, 0); hips.add(belt); }
   const limb = (mat, x, y, len = 2) => { const p = new THREE.Group(); p.position.set(x, y, 0); const m = part(1, len, 1, mat); m.position.y = -len / 2 + (y > 1 ? 0.15 : 0); p.add(m); return p; };
   const armL = limb(arms, -1.5, 1.85), armR = limb(arms, 1.5, 1.85); torso.add(armL, armR);
   if (spec.gloves) for (const a of [armL, armR]) { const h = part(1.04, 0.7, 1.04, plastic(spec.gloves, { rough: 0.5 })); h.position.y = -1.55; a.add(h); if (spec.claws) for (let i = 0; i < 4; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.7, 6), plastic(spec.gloves)); c.position.set(-0.36 + i * 0.24, -2.1, 0.25); c.rotation.x = Math.PI; a.add(c); } }

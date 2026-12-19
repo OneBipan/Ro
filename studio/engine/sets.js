@@ -11,6 +11,13 @@ const ground = (w, d, mat) => { const m = new THREE.Mesh(new THREE.PlaneGeometry
 const grass = (s = 8) => TEX.grass ? surface("grass", "#3f9a2a", [s * 2, s * 2], { rough: 0.95 }) : plastic(0xffffff, { map: groundTex("#3fae2a", "#0c3d08", 6000, 11, s), rough: 0.95 });
 
 // A — bright porch with lavender wall, white columns, jack-o'-lanterns
+export function lineup(env) { // neutral cyclorama stage for kit checks: soft warm key, cool fill, rim from behind
+  const s = base("#d8d2c6", env, 0.5); s.add(new THREE.HemisphereLight(0xfff4e0, 0x8a8070, 0.45)); sun(s, 0xfff0d8, 1.9, [12, 22, 18], 12);
+  const rim = new THREE.DirectionalLight(0xdfe8ff, 1.1); rim.position.set(-6, 12, -14); s.add(rim);
+  s.add(ground(80, 80, surface("concrete", "#d6cfc2", [8, 8], { rough: 0.9 })));
+  const cyc = new THREE.Mesh(new THREE.CylinderGeometry(22, 22, 30, 48, 1, true, Math.PI * 0.6, Math.PI * 0.8), plastic("#d8d2c6", { rough: 0.95, side: THREE.BackSide })); cyc.position.set(0, 15, 6); s.add(cyc);
+  return { mood: "day-ext-warm", scene: s, look: { exposure: 0.95, bloom: 0.2, bloomThreshold: 0.92, sat: 1.05, vignette: 0.25 } };
+}
 export function porch(env) {
   const s = base("#f4ead2", env, 0.35); s.add(new THREE.HemisphereLight(0xfff4e0, 0x9a845a, 0.75)); sun(s, 0xfff0d0, 1.7, [10, 25, 22]);
   s.add(ground(60, 60, surface("concrete", "#eadfc6", [6, 6], { rough: 0.8 })));
