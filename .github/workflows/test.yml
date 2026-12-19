@@ -4,7 +4,7 @@ on:
     inputs:
       job: {default: halloween20}
       times: {default: "0.4,13.85"}
-      sub: {default: "32"}
+      sub: {default: "8"}
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -35,7 +35,7 @@ jobs:
       - name: new look (sub-frames + AO + HDRI)
         run: |
           TEST_TIMES=${{ inputs.times }} SUB=${{ inputs.sub }} AO=1 HDR=1 node studio/tools/build.mjs jobs/${{ inputs.job }} build/new preview
-          cd build/new && /usr/bin/time -v npx --prefix ../../studio hyperframes render --output ../../new.mp4 --quality high --workers 1 --no-browser-gpu --player-ready-timeout 180000 > ../../new.log 2>&1 || tail -40 ../../new.log
+          cd build/new && PRODUCER_PAGE_UNRESPONSIVE_TIMEOUT_MS=900000 /usr/bin/time -v npx --prefix ../../studio hyperframes render --output ../../new.mp4 --quality high --workers 1 --no-browser-gpu --player-ready-timeout 180000 > ../../new.log 2>&1 || tail -40 ../../new.log
       - name: stills
         run: |
           mkdir -p stills; for v in old new; do [ -f $v.mp4 ] && ffmpeg -v error -i $v.mp4 -vsync 0 stills/${v}_%02d.png; done; ls stills

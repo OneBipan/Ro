@@ -110,7 +110,7 @@ export async function start(film, { W, H, fps }) {
         s.position.copy(b).addScaledVector(u, Math.cos(th) * r * rad).addScaledVector(v, Math.sin(th) * r * rad); }
     } : null;
     post.set(cur.set.scene, cur.cam, lk, Math.round(t * fps));
-    post.composer.render();
+    const tq = performance.now(); post.composer.render(); renderer.getContext().finish(); console.warn("HF_TIME " + JSON.stringify({ shot: cur.sh.id, sub: lk.sub, ms: Math.round(performance.now() - tq) }));
     for (const s of cur.set.suns) s.position.copy(s.userData.base);
     if (!logged.has(cur.sh.id)) { logged.add(cur.sh.id); console.warn("HF_FRAMING " + JSON.stringify({ shot: cur.sh.id, t: +t.toFixed(2), actors: framing(cur) })); console.warn("HF_CAMSTAT " + JSON.stringify(camstat(cur))); }
   }
