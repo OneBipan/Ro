@@ -17,6 +17,6 @@ for name, aid in AMB.items():
     im.save(p, quality=88); cred.append(f"  {name}: {aid}")
 mp = os.path.join(out, "moon.jpg")
 if not os.path.exists(mp):
-    Image.open(io.BytesIO(get("https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_2k.jpg"))).convert("RGB").resize((1024, 512), Image.LANCZOS).save(mp, quality=90)
+    Image.open(io.BytesIO(get("https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_2k.jpg"))).convert("L").convert("RGB").resize((1024, 512), Image.LANCZOS).save(mp, quality=90)
     cred.append("Moon: NASA Scientific Visualization Studio, CGI Moon Kit (public domain)")
 open(os.path.join(out, "CREDITS.txt"), "a").write("\n".join(cred) + "\n"); print(sorted(os.listdir(out)))

@@ -63,7 +63,7 @@ export async function start(film, { W, H, fps }) {
   const RC = new THREE.Raycaster(); const BB = new THREE.Box3(); const C3 = new THREE.Vector3();
   function subjectsOf(cur, on) { const names = Array.isArray(on) ? on : [on]; return cur.actors.filter(x => names.includes(x.a.who)); }
   function frameCam(cur, lt) {
-    const sh = cur.sh; const spec = poseAt(sh.frame, lt); const subs = subjectsOf(cur, spec.on || sh.subject);
+    const sh = cur.sh; const spec = poseAt(sh.frame.map(([k, v]) => [k, { ...v, on: undefined }]), lt); const on = sh.frame[0][1].on || sh.subject; const subs = subjectsOf(cur, on);
     if (!subs.length) return null;
     if (!cur.fc) { // measure the subject once, at the shot's first pose: centre offset from the feet and height
       BB.makeEmpty(); for (const x of subs) BB.expandByObject(x.obj); const c = BB.getCenter(new THREE.Vector3()); const H = BB.max.y - BB.min.y;

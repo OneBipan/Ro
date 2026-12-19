@@ -55,7 +55,7 @@ export function moon(env) {
   const ch = box(8, 18, 8, TEX.brick ? surface("brick", "#a8341f", [2, 4], { rough: 0.9 }) : plastic(0xffffff, { map: bricks("#8a2f22", "#3a2a24", 4), rough: 0.9 }), -13, 2, -2, 0); s.add(ch);
   const tree = mesh(new THREE.IcosahedronGeometry(16, 0), plastic("#e2521a", { rough: 0.85 }), 24, 34, -42); tree.material.flatShading = true; s.add(tree);
   const tree2 = mesh(new THREE.IcosahedronGeometry(10, 0), plastic("#d8481a", { rough: 0.85 }), 30, 18, -30); tree2.material.flatShading = true; s.add(tree2);
-  const key = new THREE.DirectionalLight(0xfff0d8, 1.4); key.position.set(-10, 30, 40); s.add(key);
+  const key = new THREE.DirectionalLight(0xfff0d8, 2.6); key.position.set(-10, 30, 40); s.add(key);
   const warm = new THREE.PointLight(0xff8a3a, 120, 70, 2); warm.position.set(-6, 6, 10); s.add(warm);
   return { mood: "night-sky", scene: s, look: { exposure: 1.15, bloom: 0.35, bloomThreshold: 0.9, sat: 1.1 } };
 }
