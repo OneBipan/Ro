@@ -24,6 +24,7 @@ export async function start(film, { W, H, fps }) {
     return [[0, { p: at(1), l: eye, fov: gk.fov }], [dur, { p: at(1 - (gk.push || 0) * dur), l: eye, fov: gk.fov }, "linear"]];
   }
   const shots = film.shots.map((sh) => {
+    if (sh.frame && !sh.cam) sh.cam = [[0, { p: [0, 5, 20], l: [0, 5, 0], fov: sh.frame[0][1].fov ?? 50 }]];
     sh.cam = grammarCam(sh);
     const set = sets[sh.set]; const group = new THREE.Group(); group.visible = false; set.scene.add(group);
     const actors = (sh.actors || []).map((a) => { const spec = film.cast[a.who]; const obj = spec.monster ? monster() : avatar(spec); group.add(obj); return { obj, a, isM: !!spec.monster }; });
@@ -48,11 +49,44 @@ export async function start(film, { W, H, fps }) {
     const sh = cur.sh; const main = cur.actors.find(x => x.a.who === sh.subject) || cur.actors.find(x => !/^c[0-9]+$/.test(x.a.who));
     const c0 = sh.cam[0][1], c1 = sh.cam[sh.cam.length - 1][1]; const dur = sh.t1 - sh.t0;
     const out = { shot: sh.id, kind: sh.kind || null, mood: cur.set.key, fov: c0.fov ?? 50, dur: +dur.toFixed(2) };
+    if (sh.frame) return { ...out, frame: sh.frame.map(k => ({ t: k[0], ...k[1], on: undefined })) };
     if (main) { const head = main.isM ? main.obj.userData.head : main.obj.userData.headG; head.getWorldPosition(V); const hh = main.isM ? 2.5 : 1.2 * (film.cast[main.a.who].scale ?? 1);
       const P = new THREE.Vector3(...c0.p), P1 = new THREE.Vector3(...c1.p); const d0 = P.distanceTo(V), d1 = P1.distanceTo(V);
       const fwd = new THREE.Vector3(0, 0, 1).applyAxisAngle(new THREE.Vector3(0, 1, 0), main.obj.rotation.y); const to = P.clone().sub(V); to.y = 0;
       Object.assign(out, { subject: main.a.who, dist: +(d0 / hh).toFixed(2), up: +((P.y - V.y) / hh).toFixed(2), yaw: +Math.atan2(fwd.clone().cross(to).y, fwd.dot(to)).toFixed(2), push: +(((d0 - d1) / d0) / Math.max(dur, 0.01)).toFixed(3) }); }
     return out;
+  }
+  // ---- framing solver: a shot says WHERE its subject sits on screen and HOW BIG, plus the camera's angle to it;
+  // the camera is solved from that every frame, so it works in any world and never loses the subject.
+  // frame keys: [[t, {on, size, at:[sx,sy], yaw, pitch, fov, roll}], ...]  size = fraction of frame height the subject spans,
+  // at = where its centre lands (-1..1), yaw/pitch in degrees around the subject (yaw 0 = in front of it, 180 = behind).
+  const RC = new THREE.Raycaster(); const BB = new THREE.Box3(); const C3 = new THREE.Vector3();
+  function subjectsOf(cur, on) { const names = Array.isArray(on) ? on : [on]; return cur.actors.filter(x => names.includes(x.a.who)); }
+  function frameCam(cur, lt) {
+    const sh = cur.sh; const spec = poseAt(sh.frame, lt); const subs = subjectsOf(cur, spec.on || sh.subject);
+    if (!subs.length) return null;
+    if (!cur.fc) { // measure the subject once, at the shot's first pose: centre offset from the feet and height
+      BB.makeEmpty(); for (const x of subs) BB.expandByObject(x.obj); const c = BB.getCenter(new THREE.Vector3()); const H = BB.max.y - BB.min.y;
+      const root = new THREE.Vector3(); for (const x of subs) root.add(x.obj.position); root.multiplyScalar(1 / subs.length);
+      cur.fc = { off: c.sub(root), H: Math.max(H, 1), ry: subs[0].obj.rotation.y };
+    }
+    const root = new THREE.Vector3(); for (const x of subs) root.add(x.obj.position); root.multiplyScalar(1 / subs.length);
+    const ctr = root.add(cur.fc.off); const fov = spec.fov ?? 50; const vh = Math.tan(fov * Math.PI / 360);
+    const d = spec.dist ?? cur.fc.H / (2 * vh * (spec.size ?? 0.6));
+    const yaw = cur.fc.ry + (spec.yaw ?? 0) * Math.PI / 180, pit = (spec.pitch ?? 5) * Math.PI / 180;
+    const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pit), Math.sin(pit), Math.cos(yaw) * Math.cos(pit));
+    const pos = ctr.clone().addScaledVector(dir, d); const fwd = dir.clone().negate(); const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize(); const upv = new THREE.Vector3().crossVectors(right, fwd);
+    const at = spec.at || [0, 0]; const look = ctr.clone().addScaledVector(right, -at[0] * d * vh * (W / H)).addScaledVector(upv, -at[1] * d * vh);
+    const s0 = subs[0]; const hd = (s0.isM ? s0.obj.userData.head : s0.obj.userData.headG).getWorldPosition(new THREE.Vector3());
+    return { p: pos, l: look, fov, roll: spec.roll || 0, target: hd };
+  }
+  // sight lines: anything of the set between the lens and the subject is hidden for that frame (a cutaway, like a set wall pulled out)
+  let culled = [];
+  function cullSightline(cur, from, to) {
+    for (const o of culled) o.visible = true; culled = []; if (cur.sh.cull === false || !to) return;
+    const dirv = to.clone().sub(from); const dist = dirv.length(); RC.set(from, dirv.normalize()); RC.far = dist - 0.8;
+    const hits = RC.intersectObjects(cur.set.scene.children, true);
+    for (const h of hits) { let o = h.object; let inActor = false; for (let q = o; q; q = q.parent) if (q === cur.group) { inActor = true; break; } if (inActor || !o.visible || o.isSprite) continue; if (o.geometry && o.geometry.type === "SphereGeometry" && o.geometry.parameters.radius > 100) continue; o.visible = false; culled.push(o); }
   }
   const PREVIEW = window.__PREVIEW_TIMES || null;
   function renderAt(tIn) {
@@ -61,9 +95,14 @@ export async function start(film, { W, H, fps }) {
     if (active && active !== cur) active.group.visible = false; cur.group.visible = true; active = cur;
     const lt = t - cur.sh.t0;
     for (const { obj, a, isM } of cur.actors) { const p = poseAt(a.keys, lt); if (isM) poseMonster(obj, p, lt); else applyPose(obj, p, lt); }
-    const P = track(cur.sh.cam.map(([k, v, e]) => [k, v.p, e]), lt), L = track(cur.sh.cam.map(([k, v, e]) => [k, v.l, e]), lt), F = track(cur.sh.cam.map(([k, v, e]) => [k, v.fov ?? 50, e]), lt);
+    let P, L, F, target = null, roll = 0;
+    const fcm = cur.sh.frame ? frameCam(cur, lt) : null;
+    if (fcm) { P = fcm.p.toArray(); L = fcm.l.toArray(); F = fcm.fov; target = fcm.target; roll = fcm.roll; }
+    else { P = track(cur.sh.cam.map(([k, v, e]) => [k, v.p, e]), lt); L = track(cur.sh.cam.map(([k, v, e]) => [k, v.l, e]), lt); F = track(cur.sh.cam.map(([k, v, e]) => [k, v.fov ?? 50, e]), lt);
+      const main = cur.actors.find(x => x.a.who === cur.sh.subject); if (main) { const hd = main.isM ? main.obj.userData.head : main.obj.userData.headG; target = hd.getWorldPosition(new THREE.Vector3()); } }
     const shake = cur.sh.shake || 0; const sx = shake * Math.sin(t * 37.1) * 0.05, sy = shake * Math.sin(t * 29.7 + 1) * 0.05;
-    cur.cam.position.set(P[0] + sx, P[1] + sy, P[2]); cur.cam.fov = F; cur.cam.up.set(...(cur.sh.up || [0, 1, 0])); cur.cam.lookAt(L[0], L[1], L[2]); cur.cam.updateProjectionMatrix();
+    cur.cam.position.set(P[0] + sx, P[1] + sy, P[2]); cur.cam.fov = F; cur.cam.up.set(...(cur.sh.up || [0, 1, 0])); cur.cam.lookAt(L[0], L[1], L[2]); if (roll) cur.cam.rotateZ(roll * Math.PI / 180); cur.cam.updateProjectionMatrix();
+    cur.set.scene.updateMatrixWorld(); cullSightline(cur, cur.cam.position.clone(), target);
     const lk = { ...cur.set.look, ...(cur.sh.look || {}) }; const g = (window.__GRADE || {})[String(shots.indexOf(cur) + 1)] || (window.__LOOKS || {})[cur.set.key];
     if (g) { lk.exposure = (lk.exposure ?? 1) * g.exposure; const tn = lk.tint || [1, 1, 1]; lk.tint = tn.map((x, i) => x * g.tint[i]); lk.sat = (lk.sat ?? 1.15) * g.sat; }
     post.set(cur.set.scene, cur.cam, lk, Math.round(t * fps));

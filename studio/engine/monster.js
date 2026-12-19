@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { plastic } from "./core.js";
 import { jackOLantern, mesh } from "./props.js";
 
-const SKIN = () => plastic("#c79a2c", { rough: 0.62, env: 0.4 });
+const SKIN = () => plastic("#b08a2a", { rough: 0.7, env: 0.3 });
 function bone(len, r0, r1, mat) { const g = new THREE.Group(); const m = mesh(new THREE.CylinderGeometry(r1, r0, len, 14, 4), mat, 0, -len / 2, 0); g.add(m); const j = mesh(new THREE.SphereGeometry(r1 * 1.15, 14, 10), mat, 0, -len, 0); g.add(j); g.userData.end = -len; return g; }
 function outline(root, color = 0xfff6dc, w = 1.045) { // inverted hull rim like the reference's white edge
   const mat = new THREE.MeshBasicMaterial({ color, side: THREE.BackSide });
@@ -24,8 +24,8 @@ export function monster() {
   const neck = new THREE.Group(); neck.position.y = 2.25; chest.add(neck);
   neck.add(mesh(new THREE.CylinderGeometry(0.16, 0.22, 0.9, 10), S, 0, 0.4, 0));
   const head = new THREE.Group(); head.position.y = 1.4; neck.add(head);
-  const pk = jackOLantern({ r: 1.25, face: "evil", light: 0 }); pk.scale.set(1.1, 1.0, 1.0); head.add(pk);
-  const hl = new THREE.PointLight(0xffa23a, 6, 7, 2); hl.position.set(0, -0.1, 1.4); head.add(hl);
+  const pk = jackOLantern({ r: 1.5, face: "evil", light: 0, ei: 1.3, color: "#d9661a" }); pk.scale.set(1.12, 0.95, 1.0); head.add(pk);
+  const hl = new THREE.PointLight(0xffa23a, 2.5, 6, 2); hl.position.set(0, -0.1, 1.4); head.add(hl);
   // long arms: shoulder -> upper -> fore -> hand with 4 long fingers
   const arm = (side) => {
     const sh = new THREE.Group(); sh.position.set(side * 1.45, 2.0, 0); chest.add(sh);

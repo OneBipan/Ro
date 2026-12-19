@@ -26,6 +26,8 @@ by_kind = {}
 for c in camstats.values() if isinstance(camstats, dict) else camstats:
     if c.get("kind") and "dist" in c: by_kind.setdefault(c["kind"], []).append(c)
 for k, cs in by_kind.items(): avg_into(cams, k, cs, ["dist", "up", "yaw", "fov", "push"], job["name"])
+for c in (camstats.values() if isinstance(camstats, dict) else camstats):  # solved-framing shots: keep their framing keys as examples of that shot kind
+    if c.get("kind") and c.get("frame"): ex = cams.setdefault(c["kind"], {"n": 0}).setdefault("framing_examples", []); ex.append(c["frame"]); del ex[:-5]
 json.dump(looks, open(looks_p, "w"), indent=1); json.dump(cams, open(cams_p, "w"), indent=1)
 dst = os.path.join(lib, "approved", job["name"]); os.makedirs(dst, exist_ok=True); shutil.copy(os.path.join(job_dir, job["film"]), dst)
 for n in ["grade.json", "match.json", "camstats.json"]:

@@ -23,10 +23,10 @@ function carvedFace(kind = "classic") {
   });
 }
 const FACES = {};
-export function jackOLantern({ r = 1, lit = true, color = "#e8761c", face = "classic", light = 0 } = {}) {
+export function jackOLantern({ r = 1, lit = true, color = "#e8761c", face = "classic", light = 0, ei = 2.4 } = {}) {
   const grp = new THREE.Group();
   const em = FACES[face] ||= carvedFace(face);
-  const mat = plastic(color, { rough: 0.55, emissive: lit ? 0xffb238 : 0x000000, ei: lit ? 2.4 : 0, emap: em });
+  const mat = plastic(color, { rough: 0.55, emissive: lit ? 0xffb238 : 0x000000, ei: lit ? ei : 0, emap: em });
   const body = mesh(pumpkinGeo(r), mat); grp.add(body);
   // map the carved face only to the front: rotate UVs so face is +Z (sphere seam is at -X)
   body.rotation.y = -Math.PI / 2;

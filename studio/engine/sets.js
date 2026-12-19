@@ -48,7 +48,7 @@ export function yard(env) {
 export function moon(env) {
   const s = base("#020203", env, 0.1); s.add(new THREE.HemisphereLight(0xb0b4c8, 0x2a1a14, 0.7));
   s.add(skyShader({ top: "#000000", horizon: "#0a0a08", bottom: "#050403", cloud: "#8c8452", cover: 0.42, scale: 1.6 }));
-  const mtex = TEX.moon || null; const mn = new THREE.Mesh(new THREE.SphereGeometry(7, 64, 32), new THREE.MeshBasicMaterial({ map: mtex, color: mtex ? 0xf2f0ea : 0xcfd0cc, fog: false }));
+  const mtex = TEX.moon || null; const mn = new THREE.Mesh(new THREE.SphereGeometry(7, 64, 32), new THREE.MeshBasicMaterial({ map: mtex, color: mtex ? 0xe6e6e6 : 0xcfd0cc, fog: false, toneMapped: false }));
   mn.position.set(-3, 41, -120); mn.rotation.y = -Math.PI / 2; s.add(mn);
   const halo = cloudCard("#ffffff", 30, 30, 2, 0.12); halo.position.set(-3, 41, -121); s.add(halo);
   const roof = box(60, 1, 30, TEX.brick ? surface("brick", "#2f7c78", [12, 6], { rough: 0.9 }) : plastic(0xffffff, { map: groundTex("#4d5a6b", "#000", 5000, 3, 12), rough: 0.9 }), 0, 0, 0, 0); roof.rotation.x = 0.45; roof.position.set(4, -4, -8); s.add(roof);
