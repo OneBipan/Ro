@@ -1,4 +1,4 @@
-# Roblexx (Hark studio)
+# Ro
 
 Code-built animation studio. Hark (the AI) turns your request into code and data; **GitHub Actions does the heavy work** on free runners.
 
