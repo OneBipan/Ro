@@ -1,0 +1,45 @@
+name: look-test
+on:
+  workflow_dispatch:
+    inputs:
+      job: {default: halloween20}
+      times: {default: "0.4,13.85"}
+      sub: {default: "32"}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22", cache: npm, cache-dependency-path: studio/package.json}
+      - run: cd studio && npm install --no-audit --no-fund
+      - name: fonts
+        run: |
+          mkdir -p studio/fonts; cd studio/fonts; B=https://raw.githubusercontent.com/google/fonts/main/ofl
+          curl -fsSL -o Montserrat.ttf "$B/montserrat/Montserrat%5Bwght%5D.ttf"; curl -fsSL -o Creepster-Regular.ttf "$B/creepster/Creepster-Regular.ttf"; curl -fsSL -o BebasNeue-Regular.ttf "$B/bebasneue/BebasNeue-Regular.ttf"
+      - uses: actions/cache@v4
+        with: {path: studio/tex, key: "textures-v2-${{ hashFiles('studio/tools/textures.py') }}"}
+      - run: pip install -q pillow numpy && python3 studio/tools/textures.py studio/tex
+      - uses: actions/cache@v4
+        with: {path: ~/chs, key: chrome-headless-shell-v1}
+      - name: browser + ffmpeg
+        run: |
+          [ -d ~/chs/chrome-headless-shell ] || npx -y @puppeteer/browsers install chrome-headless-shell@stable --path ~/chs > /dev/null
+          B=$(ls -d ~/chs/chrome-headless-shell/*/*/chrome-headless-shell | head -1); echo "HYPERFRAMES_BROWSER_PATH=$B" >> $GITHUB_ENV
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+      - name: old look (1 render per frame)
+        run: |
+          TEST_TIMES=${{ inputs.times }} SUB=1 AO=0 HDR=0 node studio/tools/build.mjs jobs/${{ inputs.job }} build/old preview
+          cd build/old && /usr/bin/time -v npx --prefix ../../studio hyperframes render --output ../../old.mp4 --quality high --workers 1 --no-browser-gpu --player-ready-timeout 180000 > ../../old.log 2>&1 || tail -40 ../../old.log
+      - name: new look (sub-frames + AO + HDRI)
+        run: |
+          TEST_TIMES=${{ inputs.times }} SUB=${{ inputs.sub }} AO=1 HDR=1 node studio/tools/build.mjs jobs/${{ inputs.job }} build/new preview
+          cd build/new && /usr/bin/time -v npx --prefix ../../studio hyperframes render --output ../../new.mp4 --quality high --workers 1 --no-browser-gpu --player-ready-timeout 180000 > ../../new.log 2>&1 || tail -40 ../../new.log
+      - name: stills
+        run: |
+          mkdir -p stills; for v in old new; do [ -f $v.mp4 ] && ffmpeg -v error -i $v.mp4 -vsync 0 stills/${v}_%02d.png; done; ls stills
+          grep -h "Elapsed" old.log new.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: look-test, path: "stills/\nold.log\nnew.log", retention-days: 7}

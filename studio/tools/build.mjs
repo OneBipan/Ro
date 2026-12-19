@@ -18,7 +18,7 @@ if (fs.existsSync(path.join(root, "tex"))) cp(path.join(root, "tex"), path.join(
 let D = job.duration; let caps = []; let previewTimes = null; const PF = 2;
 if (PREVIEW) { // one frame per shot, at the middle of each shot, from the shot table in film.js
   const film = fs.readFileSync(path.join(jobDir, job.film), "utf8"); const t0s = [...film.matchAll(/t0:\s*([0-9.]+),\s*t1:\s*([0-9.]+)/g)].map(m => [+m[1], +m[2]]);
-  previewTimes = t0s.map(([a, b]) => +(((a + b) / 2).toFixed(3))); D = previewTimes.length / PF; }
+  previewTimes = process.env.TEST_TIMES ? process.env.TEST_TIMES.split(",").map(Number) : t0s.map(([a, b]) => +(((a + b) / 2).toFixed(3))); D = previewTimes.length / PF; }
 if (job.captions && !PREVIEW) {
   const chunks = JSON.parse(fs.readFileSync(path.join(jobDir, job.captions.chunks), "utf8")).chunks;
   const words = JSON.parse(fs.readFileSync(path.join(jobDir, job.captions.words), "utf8")).flatMap(s => s.words);
@@ -58,7 +58,7 @@ ${capHtml}
   window.__CAMS = ${fs.existsSync(path.join(root, "library/cameras.json")) ? fs.readFileSync(path.join(root, "library/cameras.json"), "utf8") : "{}"};
   window.__LOOKS = ${fs.existsSync(path.join(root, "library/looks.json")) ? fs.readFileSync(path.join(root, "library/looks.json"), "utf8") : "{}"};
   window.__GRADE = ${fs.existsSync(path.join(jobDir, "grade.json")) ? fs.readFileSync(path.join(jobDir, "grade.json"), "utf8") : "{}"};
-  window.__timelines = window.__timelines || {};${PREVIEW ? `\n  window.__PREVIEW_TIMES = ${JSON.stringify(previewTimes)}; window.__PREVIEW_FPS = ${PF};` : ""}
+  window.__timelines = window.__timelines || {};${PREVIEW ? `\n  window.__PREVIEW_TIMES = ${JSON.stringify(previewTimes)}; window.__PREVIEW_FPS = ${PF};` : ""}${process.env.SUB ? `\n  window.__SUB = ${+process.env.SUB}; window.__AO = ${process.env.AO === "1"}; window.__HDR = ${process.env.HDR !== "0"};` : ""}
   const tl = gsap.timeline({ paused: true });
   ${capTl}
   tl.set({}, {}, ${D});

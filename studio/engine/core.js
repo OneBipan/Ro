@@ -7,6 +7,9 @@ import { SMAAPass } from "three/addons/postprocessing/SMAAPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { Pass, FullScreenQuad } from "three/addons/postprocessing/Pass.js";
+import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
+import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 
 export const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -53,18 +56,49 @@ const GradeShader = {
     col = mix(vec3(l), col, uSat); col = (col - .5) * uContrast + .5; vec2 d = vUv - .5; d.x *= .75; col *= 1. - uVig * smoothstep(.25, .85, length(d) * 1.4);
     col += (h(vUv * 1000.) - .5) * uGrain; gl_FragColor = vec4(col, c.a); }`,
 };
+// ---- sub-frame accumulation: each output frame = average of N renders (sub-pixel jitter, sun-disc soft shadows,
+// shutter-spread motion blur), accumulated in linear HDR before bloom/tone mapping. Fixed pattern => no flicker.
+const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
+export const SUB = { halton };
+class AccumPass extends Pass {
+  constructor(W, H) {
+    super(); this.needsSwap = true; this.scene = null; this.camera = null; this.n = 1; this.onSub = null; this.W = W; this.H = H;
+    this.rtS = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+    this.rtA = new THREE.WebGLRenderTarget(W, H, { type: THREE.FloatType });
+    const vs = "varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }";
+    this.add = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: { t: { value: null }, w: { value: 1 } }, vertexShader: vs,
+      fragmentShader: "uniform sampler2D t; uniform float w; varying vec2 vUv; void main(){ vec4 c = texture2D(t, vUv); gl_FragColor = vec4(c.rgb * w, w); }",
+      blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, depthTest: false, depthWrite: false, transparent: true }));
+    this.cp = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: { t: { value: null } }, vertexShader: vs, fragmentShader: "uniform sampler2D t; varying vec2 vUv; void main(){ vec4 c = texture2D(t, vUv); gl_FragColor = vec4(c.rgb / max(c.a, 1e-4), 1.); }", depthTest: false, depthWrite: false }));
+  }
+  render(renderer, writeBuffer) {
+    const n = Math.max(1, this.n | 0); const cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha();
+    renderer.setRenderTarget(this.rtA); renderer.setClearColor(0x000000, 0); renderer.clear();
+    for (let i = 0; i < n; i++) {
+      if (this.onSub) this.onSub(i, n);
+      if (n > 1) this.camera.setViewOffset(this.W, this.H, halton(i + 1, 2) - 0.5, halton(i + 1, 3) - 0.5, this.W, this.H);
+      renderer.setRenderTarget(this.rtS); renderer.setClearColor(cc, ca); renderer.clear(); renderer.render(this.scene, this.camera);
+      this.add.material.uniforms.t.value = this.rtS.texture; this.add.material.uniforms.w.value = 1 / n; renderer.setRenderTarget(this.rtA); renderer.autoClear = false; this.add.render(renderer); renderer.autoClear = true;
+    }
+    if (n > 1) this.camera.clearViewOffset();
+    this.cp.material.uniforms.t.value = this.rtA.texture; renderer.setRenderTarget(this.renderToScreen ? null : writeBuffer); this.cp.render(renderer);
+  }
+}
+export async function loadHDR(name, renderer) { try { const t = await new HDRLoader().loadAsync(`assets/tex/${name}.hdr`); t.mapping = THREE.EquirectangularReflectionMapping; const pm = new THREE.PMREMGenerator(renderer); TEX["env_" + name] = pm.fromEquirectangular(t).texture; TEX["bg_" + name] = t; } catch (e) { console.warn("hdr missing", name); } }
 export function makeComposer(renderer, W, H) {
   const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
   const c = new EffectComposer(renderer, rt); c.setPixelRatio(1); c.setSize(W, H);
-  const rp = new RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera()); c.addPass(rp);
+  const rp = new AccumPass(W, H); c.addPass(rp);
+  const ao = new GTAOPass(new THREE.Scene(), new THREE.PerspectiveCamera(), W, H); ao.enabled = false; c.addPass(ao);
   const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.35, 0.55, 0.85); c.addPass(bloom);
   c.addPass(new OutputPass());
   const grade = new ShaderPass(GradeShader); c.addPass(grade);
   c.addPass(new SMAAPass(W, H));
   return {
-    composer: c,
+    composer: c, accum: rp,
     set(scene, cam, look = {}, frame = 0) {
-      rp.scene = scene; rp.camera = cam;
+      rp.scene = scene; rp.camera = cam; rp.n = look.sub ?? 1;
+      ao.enabled = !!look.ao; if (ao.enabled) { ao.scene = scene; ao.camera = cam; ao.updateGtaoMaterial({ radius: look.aoRadius ?? 1.6, distanceExponent: 1, thickness: 1, scale: 1, samples: 16 }); ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 }); ao.blendIntensity = look.aoStrength ?? 1; }
       bloom.strength = look.bloom ?? 0.35; bloom.radius = look.bloomRadius ?? 0.55; bloom.threshold = look.bloomThreshold ?? 0.85;
       renderer.toneMappingExposure = look.exposure ?? 1.0;
       const u = grade.uniforms; u.uSat.value = look.sat ?? 1.15; u.uVig.value = look.vignette ?? 0.35; u.uGrain.value = look.grain ?? 0.03; u.uSeed.value = frame * 0.123; u.uContrast.value = look.contrast ?? 1.06;

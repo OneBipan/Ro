@@ -37,8 +37,8 @@ export const film = {
   faces: ["neutral", "scared", "crying_scream", "terrified_scream", "costume_pixel", "worried", "grimm_smug", "grimm_smile", "mom_worried", "mom_shocked", "mom_scream", "pale_open", "shocked", "gasp", "horrified"],
   cast,
   sets: {
-    porch: { fn: "porch" }, yard: { fn: "yard" }, moon: { fn: "moon" }, street: { fn: "street" }, house: { fn: "houseInt" },
-    shop: { fn: "shopExt", arg: "night" }, sunset: { fn: "shopExt", arg: "sunset" },
+    porch: { fn: "porch", hdr: "day", hdrI: 0.8 }, yard: { fn: "yard" }, moon: { fn: "moon" }, street: { fn: "street" }, house: { fn: "houseInt" },
+    shop: { fn: "shopExt", arg: "night" }, sunset: { fn: "shopExt", arg: "sunset", hdr: "sunset", hdrI: 0.7 },
     inside: { fn: "shopInt", extra: [["counterArea", "base"], ["mannequins", null]] },
   },
   shots: [

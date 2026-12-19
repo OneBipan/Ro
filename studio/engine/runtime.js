@@ -1,6 +1,6 @@
 // Shot player: builds every set once, instantiates each shot's actors, and renders the frame for time t.
 import * as THREE from "three";
-import { makeRenderer, makeComposer, envTexture, track, preloadTex } from "./core.js";
+import { makeRenderer, makeComposer, envTexture, track, preloadTex, loadHDR, TEX, SUB } from "./core.js";
 import { avatar, applyPose, poseAt, preloadFaces } from "./kit.js";
 import { monster, poseMonster } from "./monster.js";
 import * as SETS from "./sets.js";
@@ -12,8 +12,11 @@ export async function start(film, { W, H, fps }) {
   const canvas = document.getElementById("stage");
   const renderer = makeRenderer(canvas, W, H); const env = envTexture(renderer);
   const post = makeComposer(renderer, W, H);
+  for (const h of new Set(Object.values(film.sets).map(d => d.hdr).filter(Boolean))) await loadHDR(h, renderer);
+  const Q = { sub: window.__SUB ?? film.quality?.sub ?? 1, ao: window.__AO ?? film.quality?.ao ?? false, shutter: film.quality?.shutter ?? 0.5 / fps, sunAngle: film.quality?.sunAngle ?? 2.5 };
   const sets = {};
-  for (const [key, def] of Object.entries(film.sets)) { const r = SETS[def.fn](env, def.arg); r.key = r.mood || def.fn; if (def.extra) for (const [fn, arg] of def.extra) SETS[fn](r.scene, arg); sets[key] = r; }
+  for (const [key, def] of Object.entries(film.sets)) { const r = SETS[def.fn](env, def.arg); r.key = r.mood || def.fn; if (def.extra) for (const [fn, arg] of def.extra) SETS[fn](r.scene, arg); if (def.hdr && window.__HDR !== false && TEX["env_" + def.hdr]) { r.scene.environment = TEX["env_" + def.hdr]; r.scene.environmentIntensity = def.hdrI ?? 1; }
+    r.suns = []; r.scene.traverse(o => { if (o.isDirectionalLight && o.castShadow) { o.userData.base = o.position.clone(); r.suns.push(o); } }); sets[key] = r; }
   const CAMS = window.__CAMS || {};
   // camera from grammar: kind -> {dist (head heights), up (head heights above eye line), yaw (rad from subject front), fov, push (fraction of dist per second)}
   function grammarCam(sh) {
@@ -94,6 +97,24 @@ export async function start(film, { W, H, fps }) {
     let cur = shots[shots.length - 1]; for (const s of shots) if (t >= s.sh.t0 && t < s.sh.t1) { cur = s; break; }
     if (active && active !== cur) active.group.visible = false; cur.group.visible = true; active = cur;
     const lt = t - cur.sh.t0;
+    const target = poseShot(cur, lt, t);
+    cur.set.scene.updateMatrixWorld(); cullSightline(cur, cur.cam.position.clone(), target);
+    const lk = { ...cur.set.look, ...(cur.sh.look || {}) }; const g = (window.__GRADE || {})[String(shots.indexOf(cur) + 1)] || (window.__LOOKS || {})[cur.set.key];
+    if (g) { lk.exposure = (lk.exposure ?? 1) * g.exposure; const tn = lk.tint || [1, 1, 1]; lk.tint = tn.map((x, i) => x * g.tint[i]); lk.sat = (lk.sat ?? 1.15) * g.sat; }
+    lk.sub = cur.sh.sub ?? Q.sub; lk.ao = lk.ao ?? Q.ao;
+    post.accum.onSub = lk.sub > 1 ? (i, n) => {
+      const dt = (i / n - 0.5) * Q.shutter; if (dt) { poseShot(cur, lt + dt, t + dt); cur.set.scene.updateMatrixWorld(); }
+      const r = Math.sqrt((i + 0.5) / n), th = i * 2.39996; // Vogel spiral over the sun disc
+      for (const s of cur.set.suns) { const b = s.userData.base, tg = s.target.position; const d = b.clone().sub(tg); const L = d.length(); const rad = L * Math.tan(Q.sunAngle * Math.PI / 180);
+        const u = new THREE.Vector3(0, 1, 0).cross(d).normalize(); if (u.lengthSq() < 1e-6) u.set(1, 0, 0); const v = d.clone().cross(u).normalize();
+        s.position.copy(b).addScaledVector(u, Math.cos(th) * r * rad).addScaledVector(v, Math.sin(th) * r * rad); }
+    } : null;
+    post.set(cur.set.scene, cur.cam, lk, Math.round(t * fps));
+    post.composer.render();
+    for (const s of cur.set.suns) s.position.copy(s.userData.base);
+    if (!logged.has(cur.sh.id)) { logged.add(cur.sh.id); console.warn("HF_FRAMING " + JSON.stringify({ shot: cur.sh.id, t: +t.toFixed(2), actors: framing(cur) })); console.warn("HF_CAMSTAT " + JSON.stringify(camstat(cur))); }
+  }
+  function poseShot(cur, lt, t) {
     for (const { obj, a, isM } of cur.actors) { const p = poseAt(a.keys, lt); if (isM) poseMonster(obj, p, lt); else applyPose(obj, p, lt); }
     let P, L, F, target = null, roll = 0;
     const fcm = cur.sh.frame ? frameCam(cur, lt) : null;
@@ -102,12 +123,7 @@ export async function start(film, { W, H, fps }) {
       const main = cur.actors.find(x => x.a.who === cur.sh.subject); if (main) { const hd = main.isM ? main.obj.userData.head : main.obj.userData.headG; target = hd.getWorldPosition(new THREE.Vector3()); } }
     const shake = cur.sh.shake || 0; const sx = shake * Math.sin(t * 37.1) * 0.05, sy = shake * Math.sin(t * 29.7 + 1) * 0.05;
     cur.cam.position.set(P[0] + sx, P[1] + sy, P[2]); cur.cam.fov = F; cur.cam.up.set(...(cur.sh.up || [0, 1, 0])); cur.cam.lookAt(L[0], L[1], L[2]); if (roll) cur.cam.rotateZ(roll * Math.PI / 180); cur.cam.updateProjectionMatrix();
-    cur.set.scene.updateMatrixWorld(); cullSightline(cur, cur.cam.position.clone(), target);
-    const lk = { ...cur.set.look, ...(cur.sh.look || {}) }; const g = (window.__GRADE || {})[String(shots.indexOf(cur) + 1)] || (window.__LOOKS || {})[cur.set.key];
-    if (g) { lk.exposure = (lk.exposure ?? 1) * g.exposure; const tn = lk.tint || [1, 1, 1]; lk.tint = tn.map((x, i) => x * g.tint[i]); lk.sat = (lk.sat ?? 1.15) * g.sat; }
-    post.set(cur.set.scene, cur.cam, lk, Math.round(t * fps));
-    post.composer.render();
-    if (!logged.has(cur.sh.id)) { logged.add(cur.sh.id); console.warn("HF_FRAMING " + JSON.stringify({ shot: cur.sh.id, t: +t.toFixed(2), actors: framing(cur) })); console.warn("HF_CAMSTAT " + JSON.stringify(camstat(cur))); }
+    return target;
   }
   return { renderAt };
 }

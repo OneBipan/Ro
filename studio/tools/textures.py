@@ -19,4 +19,8 @@ mp = os.path.join(out, "moon.jpg")
 if not os.path.exists(mp):
     Image.open(io.BytesIO(get("https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_2k.jpg"))).convert("L").convert("RGB").resize((1024, 512), Image.LANCZOS).save(mp, quality=90)
     cred.append("Moon: NASA Scientific Visualization Studio, CGI Moon Kit (public domain)")
+for name, ph in [("day", "kloofendal_48d_partly_cloudy_puresky"), ("sunset", "venice_sunset"), ("night", "dikhololo_night")]:
+    hp = os.path.join(out, name + ".hdr")
+    if not os.path.exists(hp): open(hp, "wb").write(get(f"https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/{ph}_1k.hdr"))
+    cred.append(f"{name}.hdr: Poly Haven '{ph}' (CC0) https://polyhaven.com/a/{ph}")
 open(os.path.join(out, "CREDITS.txt"), "a").write("\n".join(cred) + "\n"); print(sorted(os.listdir(out)))
