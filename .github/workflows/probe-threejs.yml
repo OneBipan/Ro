@@ -50,9 +50,12 @@ jobs:
           P=engines/threejs/probe
           mkdir -p $P/assets/lib/addons && cp glb/park9.glb $P/assets/ && cp projects/v9/events9.json $P/assets/
           npm i --prefix /tmp/three three@0.181 >/dev/null 2>&1
-          cp /tmp/three/node_modules/three/build/three.module.js $P/assets/lib/
+          cp /tmp/three/node_modules/three/build/three.module.js /tmp/three/node_modules/three/build/three.core.js $P/assets/lib/
           cp -r /tmp/three/node_modules/three/examples/jsm/* $P/assets/lib/addons/
           sed -i "s/__DUR__/$SECONDS_/g" $P/index.html
+          npx -y @puppeteer/browsers install chrome-headless-shell@stable --path ~/chs > chs.txt 2>&1 || true; tail -2 chs.txt
+          B=$(ls -d ~/chs/chrome-headless-shell/*/*/chrome-headless-shell 2>/dev/null | head -1); echo "HYPERFRAMES_BROWSER_PATH=$B" >> $GITHUB_ENV; echo browser $B
+          npx -y hyperframes@latest telemetry disable || true
           npx -y hyperframes@latest --version || true
           npx -y hyperframes@latest render --help > out_help.txt 2>&1 || true
           cd $P && npx -y hyperframes@latest doctor --json > ../../../doctor.json 2>&1 || true
@@ -62,7 +65,7 @@ jobs:
         run: |
           cd engines/threejs/probe
           t0=$(date +%s)
-          npx -y hyperframes@latest render --output ../../../probe.mp4 --fps $FPS > ../../../render.log 2>&1 || npx -y hyperframes@latest render --output ../../../probe.mp4 >> ../../../render.log 2>&1 || true
+          npx -y hyperframes@latest render --output ../../../probe.mp4 --fps $FPS --workers auto > ../../../render.log 2>&1 || true
           t1=$(date +%s); echo "RENDER_WALL_S=$((t1-t0))" | tee -a ../../../render.log
           cd ../../..; ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate,nb_frames -of compact probe.mp4 | tee -a render.log || true
           mkdir -p shots; ffmpeg -v error -i probe.mp4 -vf "fps=1,scale=360:-1,tile=6x1" -frames:v 1 shots/sheet.jpg || true
