@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#000}#root{position:absolute;inset:0;overflow:hidden}#c{width:100%;height:100%;display:block}</style>
+<script type="importmap">{"imports":{"three":"./assets/lib/three.module.js","three/addons/":"./assets/lib/addons/"}}</script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DUR__" data-width="720" data-height="1280">
+  <canvas id="c" width="720" height="1280"></canvas>
+</div>
+<script>window.__timelines = window.__timelines || {}; if (window.gsap) window.__timelines["main"] = gsap.timeline({paused: true});</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+// Probe scene: v9 park exported from Blender. Camera = the shot camera of each moment (events9.json shots, 24 fps).
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true});
+renderer.setSize(720, 1280, false); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x9fd3ff);
+scene.add(new THREE.HemisphereLight(0xdff1ff, 0x6b8f4e, 1.4));
+const sun = new THREE.DirectionalLight(0xffffff, 2.6); sun.position.set(8, -6, 14); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -20, right: 20, top: 20, bottom: -20, near: 0.5, far: 80});
+scene.add(sun);
+let mixer = null, cams = {}, shots = [], fallbackCam = new THREE.PerspectiveCamera(35, 720 / 1280, 0.05, 500);
+fallbackCam.position.set(0, -12, 4); fallbackCam.lookAt(0, 0, 1);
+const ready = (async () => {
+  const [gltf, ev] = await Promise.all([new GLTFLoader().loadAsync("assets/park9.glb"), fetch("assets/events9.json").then(r => r.json())]);
+  scene.add(gltf.scene);
+  gltf.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } if (o.isCamera) { o.aspect = 720 / 1280; o.updateProjectionMatrix(); cams[o.parent?.name || o.name] = o; cams[o.name] = o; } });
+  shots = ev.shots || [];
+  if (gltf.animations.length) { mixer = new THREE.AnimationMixer(gltf.scene); gltf.animations.forEach(a => mixer.clipAction(a).play()); }
+  await renderer.compileAsync(scene, fallbackCam);
+  window.__probeInfo = {clips: gltf.animations.length, cams: Object.keys(cams), shots: shots.length};
+})();
+window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {}; window.__hf.buildReady["scene"] = ready;
+function camAt(t) {
+  const f = Math.floor(t * 24);
+  for (const [f0, f1, name] of shots) if (f >= f0 && f < f1 && cams[name]) return cams[name];
+  return fallbackCam;
+}
+function renderAt(t) {
+  if (mixer) mixer.setTime(t);
+  renderer.render(scene, camAt(t));
+}
+window.addEventListener("hf-seek", e => { e.detail.waitUntil && e.detail.waitUntil(ready.then(() => renderAt(e.detail.time))); });
+ready.then(() => renderAt(0));
+</script>
+</body>
+</html>

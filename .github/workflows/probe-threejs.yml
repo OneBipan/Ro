@@ -1,0 +1,71 @@
+name: probe-threejs
+# Phase-1 probe: convert the v9 Blender scene to glTF (Blender runs here, on GitHub), then render it with
+# three.js inside HyperFrames on a GPU-less runner, and measure speed. Everything is installed in this workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      seconds: {description: "seconds to render", default: "6"}
+      fps:     {description: "frames per second", default: "24"}
+permissions: {contents: read}
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "projects/v9\ntools"}
+      - uses: actions/cache@v4
+        with: {path: ~/tools/blender, key: blender-4.3.2-x64}
+      - name: install Blender 4.3.2 (official)
+        run: |
+          [ -x ~/tools/blender/blender ] || { mkdir -p ~/tools && curl -sL https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz | tar -xJ -C ~/tools && mv ~/tools/blender-4.3.2-linux-x64 ~/tools/blender; }
+          ~/tools/blender/blender --version | head -1
+      - name: export park9.blend -> park9.glb
+        run: |
+          cd projects/v9
+          ~/tools/blender/blender -b park9.blend --python-expr "
+          import bpy, time, json
+          t=time.time()
+          bpy.ops.export_scene.gltf(filepath='park9.glb', export_format='GLB', export_animations=True, export_cameras=True, export_lights=False, export_yup=True)
+          s=bpy.context.scene
+          json.dump({'export_s':round(time.time()-t,1),'fps':s.render.fps,'cams':[o.name for o in bpy.data.objects if o.type=='CAMERA'],'objects':len(bpy.data.objects)}, open('export_info.json','w'))
+          " 2>&1 | grep -iE "error|warn|finished" | head -20 || true
+          ls -la park9.glb; cat export_info.json
+      - uses: actions/upload-artifact@v4
+        with: {name: park9-glb, path: "projects/v9/park9.glb\nprojects/v9/export_info.json", retention-days: 7}
+  render:
+    needs: convert
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "engines/threejs/probe\nprojects/v9/events9.json"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null && nproc && free -g | head -2
+      - uses: actions/download-artifact@v4
+        with: {name: park9-glb, path: glb}
+      - name: build HyperFrames project
+        env: {SECONDS_: "${{ inputs.seconds }}", FPS: "${{ inputs.fps }}"}
+        run: |
+          set -x
+          P=engines/threejs/probe
+          mkdir -p $P/assets/lib/addons && cp glb/park9.glb $P/assets/ && cp projects/v9/events9.json $P/assets/
+          npm i --prefix /tmp/three three@0.181 >/dev/null 2>&1
+          cp /tmp/three/node_modules/three/build/three.module.js $P/assets/lib/
+          cp -r /tmp/three/node_modules/three/examples/jsm/* $P/assets/lib/addons/
+          sed -i "s/__DUR__/$SECONDS_/g" $P/index.html
+          npx -y hyperframes@latest --version || true
+          npx -y hyperframes@latest render --help > out_help.txt 2>&1 || true
+          cd $P && npx -y hyperframes@latest doctor --json > ../../../doctor.json 2>&1 || true
+          npx -y hyperframes@latest check --json > ../../../check.json 2>&1 || true
+      - name: render (timed)
+        env: {FPS: "${{ inputs.fps }}"}
+        run: |
+          cd engines/threejs/probe
+          t0=$(date +%s)
+          npx -y hyperframes@latest render --output ../../../probe.mp4 --fps $FPS > ../../../render.log 2>&1 || npx -y hyperframes@latest render --output ../../../probe.mp4 >> ../../../render.log 2>&1 || true
+          t1=$(date +%s); echo "RENDER_WALL_S=$((t1-t0))" | tee -a ../../../render.log
+          cd ../../..; ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate,nb_frames -of compact probe.mp4 | tee -a render.log || true
+          mkdir -p shots; ffmpeg -v error -i probe.mp4 -vf "fps=1,scale=360:-1,tile=6x1" -frames:v 1 shots/sheet.jpg || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: probe-result, path: "probe.mp4\nrender.log\nout_help.txt\ndoctor.json\ncheck.json\nshots/", retention-days: 7}
