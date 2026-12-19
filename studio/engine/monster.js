@@ -4,7 +4,7 @@ import { plastic } from "./core.js";
 import { jackOLantern, mesh } from "./props.js";
 
 const SKIN = () => plastic("#b08a2a", { rough: 0.7, env: 0.3 });
-function bone(len, r0, r1, mat) { const g = new THREE.Group(); const m = mesh(new THREE.CylinderGeometry(r1, r0, len, 14, 4), mat, 0, -len / 2, 0); g.add(m); const j = mesh(new THREE.SphereGeometry(r1 * 1.15, 14, 10), mat, 0, -len, 0); g.add(j); g.userData.end = -len; return g; }
+function bone(len, r0, r1, mat) { const g = new THREE.Group(); const m = mesh(new THREE.CylinderGeometry(r1, r0, len, 14, 4), mat, 0, -len / 2, 0); g.add(m); const j = mesh(new THREE.SphereGeometry(r1 * 0.95, 14, 10), mat, 0, -len, 0); g.add(j); g.userData.end = -len; return g; }
 function outline(root, color = 0xfff6dc, w = 1.045) { // inverted hull rim like the reference's white edge
   const mat = new THREE.MeshBasicMaterial({ color, side: THREE.BackSide });
   const list = []; root.traverse(o => { if (o.isMesh && !o.userData.noOutline) list.push(o); });
@@ -13,7 +13,7 @@ function outline(root, color = 0xfff6dc, w = 1.045) { // inverted hull rim like 
 export function monster() {
   const S = SKIN(); const root = new THREE.Group(); root.name = "monster";
   const hips = new THREE.Group(); hips.position.y = 8.2; root.add(hips);
-  const pelvis = mesh(new THREE.SphereGeometry(0.75, 20, 14), S); pelvis.scale.set(1.3, 0.8, 0.9); hips.add(pelvis);
+  const pelvis = mesh(new THREE.SphereGeometry(0.6, 20, 14), S); pelvis.scale.set(1.2, 0.7, 0.8); hips.add(pelvis);
   const spine = new THREE.Group(); hips.add(spine);
   // waist + ribcage + chest
   const waist = mesh(new THREE.CylinderGeometry(0.42, 0.55, 1.6, 16), S, 0, 0.9, 0); spine.add(waist);

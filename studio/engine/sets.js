@@ -48,7 +48,7 @@ export function yard(env) {
 export function moon(env) {
   const s = base("#020203", env, 0.1); s.add(new THREE.HemisphereLight(0xb0b4c8, 0x2a1a14, 0.7));
   s.add(skyShader({ top: "#000000", horizon: "#0a0a08", bottom: "#050403", cloud: "#8c8452", cover: 0.42, scale: 1.6 }));
-  const mtex = TEX.moon || null; const mn = new THREE.Mesh(new THREE.SphereGeometry(7, 64, 32), new THREE.MeshBasicMaterial({ map: mtex, color: mtex ? 0xe6e6e6 : 0xcfd0cc, fog: false, toneMapped: false }));
+  const mtex = TEX.moon || null; const mn = new THREE.Mesh(new THREE.SphereGeometry(7, 64, 32), new THREE.MeshBasicMaterial({ map: mtex, color: mtex ? 0xd6dde8 : 0xcfd0cc, fog: false, toneMapped: false }));
   mn.position.set(-3, 41, -120); mn.rotation.y = -Math.PI / 2; s.add(mn);
   const halo = cloudCard("#ffffff", 30, 30, 2, 0.12); halo.position.set(-3, 41, -121); s.add(halo);
   const roof = box(60, 1, 30, TEX.brick ? surface("brick", "#2f7c78", [12, 6], { rough: 0.9 }) : plastic(0xffffff, { map: groundTex("#4d5a6b", "#000", 5000, 3, 12), rough: 0.9 }), 0, 0, 0, 0); roof.rotation.x = 0.45; roof.position.set(4, -4, -8); s.add(roof);
@@ -151,7 +151,7 @@ export function shopExt(env, variant = "night") {
   const f2 = fence(70, 2.6); f2.position.set(-6.5, 0, -30); f2.rotation.y = Math.PI / 2; s.add(f2);
   for (const z of [-60, -36, -12, 12]) { const l = lamp(7.5, "#ffc860", 30); l.position.set(-13.6, 0, z); s.add(l); }
   for (let i = 0; i < 6; i++) { const t = lollipopTree(i % 2 ? "#2a1640" : "#3a1a10", 8, 3.4); t.position.set(-34 - (i % 2) * 6, 0, -70 + i * 22); s.add(t); t.add(bulbs(Array.from({ length: 10 }, (_, k) => new THREE.Vector3(Math.cos(k) * 3, 9 + Math.sin(k * 1.7) * 2, Math.sin(k) * 3)), ["#ff8a1c", "#b04bff"], 0.18, 7)); }
-  const ls = textPlate(["LINE", "STARTS", "HERE"], { w: 2.4, h: 2.4, bg: "#e8dcc0", fg: "#111" }); ls.position.set(-12.9, 3.6, -60); ls.rotation.y = -Math.PI / 2; s.add(ls); s.add(box(0.2, 3, 0.2, plastic("#111"), -12.9, 1.5, -60, 0));
+  const ls = textPlate(["LINE", "STARTS", "HERE"], { w: 2.4, h: 2.4, bg: "#e8dcc0", fg: "#111" }); ls.position.set(-12.9, 3.6, -67); ls.rotation.y = -Math.PI / 2; s.add(ls); s.add(box(0.2, 3, 0.2, plastic("#111"), -12.9, 1.5, -67, 0));
   if (sunset) { const hill = mesh(new THREE.SphereGeometry(80, 32, 16, 0, 7, 0, 1.2), plastic("#2a0e08", { rough: 1 }), 80, -55, -140); s.add(hill); }
   return { mood: sunset ? "sunset-ext" : "night-neon-ext", scene: s, look: { exposure: sunset ? 0.95 : 1.0, bloom: sunset ? 0.5 : 0.55, bloomThreshold: 0.8, sat: 1.3, tint: [1.08, 0.92, 0.85] } };
 }
