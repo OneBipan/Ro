@@ -4,7 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       job:    {description: "job folder under jobs/", default: "halloween20"}
-      shards: {description: "parallel render machines", default: "4"}
+      shards: {description: "parallel render machines", default: "6"}
+      mode:   {description: "preview = one test frame per shot only; full = preview gate, then the whole video", default: "full"}
+      force:  {description: "render even if the preview gate fails (true/false)", default: "false"}
 permissions: {contents: read}
 jobs:
   build:
@@ -23,7 +25,9 @@ jobs:
           curl -fsSL -o Creepster-Regular.ttf "$B/creepster/Creepster-Regular.ttf"
           curl -fsSL -o BebasNeue-Regular.ttf "$B/bebasneue/BebasNeue-Regular.ttf"
           ls -la
-      - run: node studio/tools/build.mjs jobs/${{ inputs.job }} build/${{ inputs.job }}
+      - run: |
+          node studio/tools/build.mjs jobs/${{ inputs.job }} build/${{ inputs.job }}
+          node studio/tools/build.mjs jobs/${{ inputs.job }} build/${{ inputs.job }}_preview preview
       - name: lint (static only, fast)
         timeout-minutes: 3
         run: cd build/${{ inputs.job }} && npx --prefix ../../studio hyperframes lint --json > ../lint.json 2>&1 || true; tail -c 1500 ../lint.json
@@ -37,8 +41,36 @@ jobs:
           P
       - uses: actions/upload-artifact@v4
         with: {name: build, path: "build/", retention-days: 3}
-  render:
+  preview:
     needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: studio}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22", cache: npm, cache-dependency-path: studio/package.json}
+      - run: cd studio && npm install --no-audit --no-fund
+      - uses: actions/cache@v4
+        with: {path: ~/chs, key: chrome-headless-shell-v1}
+      - name: browser + ffmpeg
+        run: |
+          [ -d ~/chs/chrome-headless-shell ] || npx -y @puppeteer/browsers install chrome-headless-shell@stable --path ~/chs > /dev/null
+          B=$(ls -d ~/chs/chrome-headless-shell/*/*/chrome-headless-shell | head -1); echo "HYPERFRAMES_BROWSER_PATH=$B" >> $GITHUB_ENV
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null && pip install -q numpy
+      - uses: actions/download-artifact@v4
+        with: {name: build, path: build}
+      - name: render one frame per shot
+        run: |
+          cd build/${{ inputs.job }}_preview
+          npx --prefix ../../studio hyperframes render --output ../../preview.mp4 --quality draft --workers auto --no-browser-gpu > ../../preview.log 2>&1 || { tail -60 ../../preview.log; exit 1; }
+      - name: preview gate (exposure + framing)
+        run: python3 studio/tools/preview_qa.py preview.mp4 preview.log build/${{ inputs.job }}_preview/preview.json preview_qa || [ "${{ inputs.force }}" = "true" ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: preview, path: "preview_qa/\npreview.mp4\npreview.log", retention-days: 7}
+  render:
+    needs: [build, preview]
+    if: ${{ inputs.mode == 'full' }}
     runs-on: ubuntu-latest
     strategy: {fail-fast: false, matrix: {r: "${{ fromJson(needs.build.outputs.ranges) }}"}}
     steps:

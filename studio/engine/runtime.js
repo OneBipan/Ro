@@ -22,7 +22,20 @@ export async function start(film, { W, H, fps }) {
   });
   for (const s of shots) { s.group.visible = true; renderer.compile(s.set.scene, s.cam); s.group.visible = false; }
   let active = null;
-  function renderAt(t) {
+  const V = new THREE.Vector3(); const logged = new Set();
+  function framing(cur) { // where each named actor's head lands on screen (NDC); crowd actors (c*) are ignored
+    const out = [];
+    for (const { obj, a, isM } of cur.actors) {
+      if (/^c[0-9]+$/.test(a.who) || a.offscreen) continue;
+      const head = isM ? obj.userData.head : obj.userData.headG; head.getWorldPosition(V); V.project(cur.cam);
+      const inF = Math.abs(V.x) <= 1 && Math.abs(V.y) <= 1 && V.z < 1 && V.z > -1;
+      out.push({ who: a.who, x: +V.x.toFixed(2), y: +V.y.toFixed(2), inFrame: inF, partial: !!a.partial });
+    }
+    return out;
+  }
+  const PREVIEW = window.__PREVIEW_TIMES || null;
+  function renderAt(tIn) {
+    const t = PREVIEW ? PREVIEW[Math.min(PREVIEW.length - 1, Math.floor(tIn * (window.__PREVIEW_FPS || 1) + 1e-6))] : tIn;
     let cur = shots[shots.length - 1]; for (const s of shots) if (t >= s.sh.t0 && t < s.sh.t1) { cur = s; break; }
     if (active && active !== cur) active.group.visible = false; cur.group.visible = true; active = cur;
     const lt = t - cur.sh.t0;
@@ -32,6 +45,7 @@ export async function start(film, { W, H, fps }) {
     cur.cam.position.set(P[0] + sx, P[1] + sy, P[2]); cur.cam.fov = F; cur.cam.up.set(...(cur.sh.up || [0, 1, 0])); cur.cam.lookAt(L[0], L[1], L[2]); cur.cam.updateProjectionMatrix();
     post.set(cur.set.scene, cur.cam, { ...cur.set.look, ...(cur.sh.look || {}) }, Math.round(t * fps));
     post.composer.render();
+    if (!logged.has(cur.sh.id)) { logged.add(cur.sh.id); console.warn("HF_FRAMING " + JSON.stringify({ shot: cur.sh.id, t: +t.toFixed(2), actors: framing(cur) })); }
   }
   return { renderAt };
 }

@@ -1,6 +1,6 @@
 // build.mjs JOB_DIR OUT_DIR — turns a job (job.json + film.js + assets) into a HyperFrames project.
 import fs from "node:fs"; import path from "node:path";
-const [jobDir, out] = process.argv.slice(2); const job = JSON.parse(fs.readFileSync(path.join(jobDir, "job.json"), "utf8"));
+const [jobDir, out, mode = "full"] = process.argv.slice(2); const PREVIEW = mode === "preview"; const job = JSON.parse(fs.readFileSync(path.join(jobDir, "job.json"), "utf8"));
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const cp = (a, b) => { fs.mkdirSync(path.dirname(b), { recursive: true }); fs.cpSync(a, b, { recursive: true }); };
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
@@ -14,8 +14,11 @@ cp(path.join(nm, "three/examples/jsm"), path.join(out, "assets/lib/addons"));
 cp(path.join(nm, "gsap/dist/gsap.min.js"), path.join(out, "assets/lib/gsap.min.js"));
 if (fs.existsSync(path.join(root, "fonts"))) cp(path.join(root, "fonts"), path.join(out, "assets/fonts"));
 // ---- captions: chunk text from the job, times re-derived from word timings (start of first word)
-const D = job.duration; let caps = [];
-if (job.captions) {
+let D = job.duration; let caps = []; let previewTimes = null; const PF = 2;
+if (PREVIEW) { // one frame per shot, at the middle of each shot, from the shot table in film.js
+  const film = fs.readFileSync(path.join(jobDir, job.film), "utf8"); const t0s = [...film.matchAll(/t0:\s*([0-9.]+),\s*t1:\s*([0-9.]+)/g)].map(m => [+m[1], +m[2]]);
+  previewTimes = t0s.map(([a, b]) => +(((a + b) / 2).toFixed(3))); D = previewTimes.length / PF; }
+if (job.captions && !PREVIEW) {
   const chunks = JSON.parse(fs.readFileSync(path.join(jobDir, job.captions.chunks), "utf8")).chunks;
   const words = JSON.parse(fs.readFileSync(path.join(jobDir, job.captions.words), "utf8")).flatMap(s => s.words);
   const norm = (w) => w.toLowerCase().replace(/[^a-z0-9']/g, "");
@@ -46,12 +49,12 @@ html,body{margin:0;background:#000}
 <script type="importmap">{"imports":{"three":"./assets/lib/three.module.js","three/addons/":"./assets/lib/addons/"}}</script>
 <script src="assets/lib/gsap.min.js"></script>
 </head><body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="${D}" data-width="${W}" data-height="${H}" data-fps="${job.fps}">
+<div id="root" data-composition-id="main" data-start="0" data-duration="${D}" data-width="${W}" data-height="${H}" data-fps="${PREVIEW ? PF : job.fps}">
   <canvas id="stage" width="${W}" height="${H}"></canvas>
 ${capHtml}
 </div>
 <script>
-  window.__timelines = window.__timelines || {};
+  window.__timelines = window.__timelines || {};${PREVIEW ? `\n  window.__PREVIEW_TIMES = ${JSON.stringify(previewTimes)}; window.__PREVIEW_FPS = ${PF};` : ""}
   const tl = gsap.timeline({ paused: true });
   ${capTl}
   tl.set({}, {}, ${D});
@@ -67,5 +70,6 @@ ${capHtml}
 </script>
 </body></html>`;
 fs.writeFileSync(path.join(out, "index.html"), html);
+if (PREVIEW) fs.writeFileSync(path.join(out, "preview.json"), JSON.stringify({ fps: PF, times: previewTimes }));
 fs.writeFileSync(path.join(out, "captions.resolved.json"), JSON.stringify(caps.map(c => ({ t: c.t, end: c.end, text: c.text })), null, 1));
 console.log(`built ${job.name}: ${caps.length} caption chunks, ${D}s ${W}x${H}@${job.fps}`);
