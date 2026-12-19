@@ -46,7 +46,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: studio}
+        with:
+          sparse-checkout: |
+            studio
+            jobs/${{ inputs.job }}
       - uses: actions/setup-node@v4
         with: {node-version: "22", cache: npm, cache-dependency-path: studio/package.json}
       - run: cd studio && npm install --no-audit --no-fund
