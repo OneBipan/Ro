@@ -12,7 +12,7 @@ const grass = (s = 8) => plastic(0xffffff, { map: groundTex("#3fae2a", "#0c3d08"
 
 // A — bright porch with lavender wall, white columns, jack-o'-lanterns
 export function porch(env) {
-  const s = base("#f4ead2", env, 0.9); s.add(new THREE.HemisphereLight(0xfff4e0, 0xc9b48a, 1.6)); sun(s, 0xfff0d0, 2.2, [10, 25, 22]);
+  const s = base("#f4ead2", env, 0.35); s.add(new THREE.HemisphereLight(0xfff4e0, 0x9a845a, 0.75)); sun(s, 0xfff0d0, 1.7, [10, 25, 22]);
   s.add(ground(60, 60, plastic("#e9dcc0", { rough: 0.8 })));
   const wall = box(30, 16, 0.6, plastic("#b9a8d8", { rough: 0.8 }), 0, 8, -6, 0); s.add(wall);
   s.add(box(7, 10, 0.3, plastic("#a996cf", { rough: 0.7 }), 0, 5, -5.6, 0.05)); // door panel
@@ -23,11 +23,11 @@ export function porch(env) {
   const p1 = jackOLantern({ r: 2.2, light: 6 }); p1.position.set(-6.5, 1.7, 7); p1.rotation.y = 0.4; s.add(p1);
   const p2 = jackOLantern({ r: 2.0, light: 6 }); p2.position.set(6.8, 1.6, 7.5); p2.rotation.y = -0.4; s.add(p2);
   const g1 = jackOLantern({ r: 0.9, lit: false, color: "#5f8f2a" }); g1.position.set(-4.5, 0.7, -3.5); s.add(g1);
-  return { scene: s, look: { exposure: 1.05, bloom: 0.45, sat: 1.15 } };
+  return { scene: s, look: { exposure: 0.85, bloom: 0.3, bloomThreshold: 0.92, sat: 1.15 } };
 }
 // B — sunny Halloween yard display under a magenta canopy
 export function yard(env) {
-  const s = base("#8fc8ff", env, 0.8); s.add(new THREE.HemisphereLight(0xe8f4ff, 0x4c7a2c, 1.4)); sun(s, 0xfff2d6, 2.8, [-15, 30, 18], 35);
+  const s = base("#8fc8ff", env, 0.35); s.add(new THREE.HemisphereLight(0xe8f4ff, 0x4c7a2c, 0.8)); sun(s, 0xfff2d6, 2.0, [-15, 30, 18], 35);
   s.add(ground(120, 120, grass(10)));
   const house = box(40, 18, 2, plastic(0xffffff, { map: bricks("#6d3fa8", "#b7a2d6", 9), rough: 0.85 }), 0, 9, -14, 0); s.add(house);
   const can = plastic("#c2187a", { rough: 0.7, side: THREE.DoubleSide });
@@ -42,7 +42,7 @@ export function yard(env) {
   s.add(bulbs(lineOf(new THREE.Vector3(-6.8, 11, 3.6), new THREE.Vector3(6.8, 11, 3.6), 14)));
   const t1 = lollipopTree("#e8a21c", 8, 3.5); t1.position.set(-18, 0, -8); s.add(t1);
   const t2 = lollipopTree("#3f9b4a", 7, 3); t2.position.set(17, 0, -9); s.add(t2);
-  return { scene: s, look: { exposure: 1.0, bloom: 0.3, sat: 1.2 } };
+  return { scene: s, look: { exposure: 0.88, bloom: 0.25, bloomThreshold: 0.92, sat: 1.2 } };
 }
 // C — night roof, chimney and full moon
 export function moon(env) {
@@ -95,8 +95,8 @@ export function street(env) {
 }
 // F — house interior: foyer with stairs and white door, dining room with carpet, table, fireplace, chandelier
 export function houseInt(env) {
-  const s = base("#d8c27a", env, 0.7); s.add(new THREE.HemisphereLight(0xfff2cf, 0x8a5a3a, 1.3)); sun(s, 0xfff0d8, 1.6, [10, 30, 25], 30);
-  const wallM = plastic("#e4c769", { rough: 0.9 });
+  const s = base("#d8c27a", env, 0.3); s.add(new THREE.HemisphereLight(0xfff2cf, 0x6a3a1a, 0.7)); sun(s, 0xfff0d8, 1.1, [10, 30, 25], 30);
+  const wallM = plastic("#cfa84a", { rough: 0.9 });
   const floor = ground(80, 80, plastic(0xffffff, { map: planks("#6b2a16", "#2a0f06", 10, 4), rough: 0.55 })); s.add(floor);
   const carpet = ground(26, 24, plastic(0xffffff, { map: groundTex("#d7c3a0", "#8a6a4a", 9000, 31, 6), rough: 1 })); carpet.position.set(22, 0.03, 0); s.add(carpet);
   s.add(box(80, 20, 0.6, wallM, 0, 10, -14, 0)); s.add(box(0.6, 20, 40, wallM, -20, 10, 0, 0)); s.add(box(80, 0.6, 40, plastic("#9d9a92"), 0, 20, 0, 0));
@@ -120,8 +120,8 @@ export function houseInt(env) {
   s.add(box(8, 7, 1.6, plastic("#f4f1e8", { rough: 0.6 }), 30, 3.5, -13, 0.06)); s.add(box(3.6, 3.4, 0.4, plastic("#111"), 30, 2, -12.2, 0.02)); s.add(box(9, 0.5, 2.2, plastic("#f4f1e8"), 30, 7.2, -12.9, 0.04));
   const ch = new THREE.Group(); ch.position.set(24, 17.5, -4); s.add(ch); ch.add(box(0.15, 3, 0.15, plastic("#c9a23a", { metal: 0.9, rough: 0.3 }), 0, 1.5, 0, 0));
   for (let i = 0; i < 6; i++) { const a = i / 6 * 6.28; ch.add(mesh(new THREE.CylinderGeometry(0.35, 0.25, 0.6, 10), plastic("#ffffff", { emissive: 0xfff0c0, ei: 1.5 }), Math.cos(a) * 1.6, -0.2, Math.sin(a) * 1.6)); }
-  const chl = new THREE.PointLight(0xfff0c8, 60, 40, 2); chl.position.set(24, 15, -4); s.add(chl);
-  return { scene: s, look: { exposure: 1.0, bloom: 0.35, sat: 1.15 } };
+  const chl = new THREE.PointLight(0xfff0c8, 30, 40, 2); chl.position.set(24, 15, -4); s.add(chl);
+  return { scene: s, look: { exposure: 0.82, bloom: 0.25, bloomThreshold: 0.92, sat: 1.15 } };
 }
 // G — Grimm's Costumes exterior at night (also sunset variant): neon sign, awning, queue fence, string lights, lamps
 export function shopExt(env, variant = "night") {
@@ -138,7 +138,7 @@ export function shopExt(env, variant = "night") {
   const shop = new THREE.Group(); shop.position.set(6, 0, 0); s.add(shop);
   shop.add(box(10, 22, 36, plastic(0xffffff, { map: planks("#3a2012", "#140802", 12, 8), rough: 0.8 }), 0, 11, 0, 0));
   const front = new THREE.Group(); front.position.set(-5.05, 0, 0); front.rotation.y = -Math.PI / 2; shop.add(front);
-  const neon = textPlate(["GRIMM'S COSTUMES"], { w: 22, h: 3.6, px: 2048, fg: "#ffb02a", font: "Creepster", weight: 400, neon: 2.6, glowColor: "#ff6a00", bg: "#1a0604", border: "#ff3a1a" }); neon.position.set(0, 15, 0.3); front.add(neon);
+  const neon = textPlate(["GRIMM'S COSTUMES"], { w: 22, h: 3.6, px: 2048, fg: "#ffb02a", font: "Creepster", weight: 400, neon: 1.3, glowColor: "#ff6a00", bg: "#1a0604", border: "#ff3a1a" }); neon.position.set(0, 15, 0.3); front.add(neon);
   const nl = new THREE.PointLight(0xff6a20, 120, 40, 2); nl.position.set(-8, 15, 0); s.add(nl);
   const aw = canvasTex(256, 64, (g, W, H) => { for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? "#111" : "#b3121a"; g.fillRect(i * W / 16, 0, W / 16, H); } });
   const awning = mesh(new THREE.BoxGeometry(30, 0.2, 3.5), plastic(0xffffff, { map: aw, rough: 0.8 }), 0, 11, 1.6); awning.rotation.x = 0.35; front.add(awning);
@@ -153,7 +153,7 @@ export function shopExt(env, variant = "night") {
   for (let i = 0; i < 6; i++) { const t = lollipopTree(i % 2 ? "#2a1640" : "#3a1a10", 8, 3.4); t.position.set(-34 - (i % 2) * 6, 0, -70 + i * 22); s.add(t); t.add(bulbs(Array.from({ length: 10 }, (_, k) => new THREE.Vector3(Math.cos(k) * 3, 9 + Math.sin(k * 1.7) * 2, Math.sin(k) * 3)), ["#ff8a1c", "#b04bff"], 0.18, 7)); }
   const ls = textPlate(["LINE", "STARTS", "HERE"], { w: 2.4, h: 2.4, bg: "#e8dcc0", fg: "#111" }); ls.position.set(-12.9, 3.6, -60); ls.rotation.y = -Math.PI / 2; s.add(ls); s.add(box(0.2, 3, 0.2, plastic("#111"), -12.9, 1.5, -60, 0));
   if (sunset) { const hill = mesh(new THREE.SphereGeometry(80, 32, 16, 0, 7, 0, 1.2), plastic("#2a0e08", { rough: 1 }), 80, -55, -140); s.add(hill); }
-  return { scene: s, look: { exposure: sunset ? 1.0 : 1.15, bloom: sunset ? 0.7 : 0.85, bloomThreshold: 0.7, sat: 1.3, tint: [1.08, 0.92, 0.85] } };
+  return { scene: s, look: { exposure: sunset ? 0.95 : 1.0, bloom: sunset ? 0.5 : 0.55, bloomThreshold: 0.8, sat: 1.3, tint: [1.08, 0.92, 0.85] } };
 }
 // H — shop interior: costume floor (masks wall, candle chandelier, mannequins) + counter, price board, STAFF ONLY
 export function shopInt(env, board = "base") {
@@ -169,7 +169,7 @@ export function shopInt(env, board = "base") {
   for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28; cand.add(mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.8, 8), plastic("#f0e6d0"), Math.cos(a) * 2.2, 0, Math.sin(a) * 2.2)); cand.add(mesh(new THREE.SphereGeometry(0.16, 8, 6), glow("#ffb030", 12), Math.cos(a) * 2.2, 0.55, Math.sin(a) * 2.2, false)); }
   cand.add(mesh(new THREE.TorusGeometry(2.2, 0.08, 6, 32), plastic("#2a1a10"), 0, -0.3, 0).rotateX(Math.PI / 2));
   const cl = new THREE.PointLight(0xffb040, 50, 25, 2); cl.position.set(-8, 16, -4); s.add(cl);
-  return { scene: s, look: { exposure: 1.1, bloom: 0.9, bloomThreshold: 0.65, sat: 1.25, tint: [1.12, 0.88, 0.8] }, board };
+  return { scene: s, look: { exposure: 1.0, bloom: 0.6, bloomThreshold: 0.75, sat: 1.25, tint: [1.12, 0.88, 0.8] }, board };
 }
 export function counterArea(s, boardKind = "base") {
   const g = new THREE.Group(); s.add(g);

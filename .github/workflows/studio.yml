@@ -24,8 +24,9 @@ jobs:
           curl -fsSL -o BebasNeue-Regular.ttf "$B/bebasneue/BebasNeue-Regular.ttf"
           ls -la
       - run: node studio/tools/build.mjs jobs/${{ inputs.job }} build/${{ inputs.job }}
-      - name: lint (hyperframes check)
-        run: cd build/${{ inputs.job }} && npx --prefix ../../studio hyperframes check --json > ../check.json 2>&1 || true; tail -c 3000 ../check.json
+      - name: lint (static only, fast)
+        timeout-minutes: 3
+        run: cd build/${{ inputs.job }} && npx --prefix ../../studio hyperframes lint --json > ../lint.json 2>&1 || true; tail -c 1500 ../lint.json
       - id: r
         name: shard ranges
         run: |
