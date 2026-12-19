@@ -52,7 +52,7 @@ function hair(kind, color) {
   if (kind === "shaggy") { for (let i = 0; i < 6; i++) { const x = -0.5 + i / 5; add(part(0.24, 0.55, 0.18, m, 0.06), x, 0.45, 0.6, 0.15, 0, x * 0.2); } add(part(1.3, 0.55, 1.1, m, 0.2), 0, 0.55, -0.05); }
   if (kind === "short") { add(part(1.3, 0.35, 1.25, m, 0.15), 0, 0.62, -0.02); add(part(1.25, 0.25, 0.2, m, 0.08), 0, 0.5, 0.58, -0.3); }
   if (kind === "long") { // centre part, locks behind shoulders, face clear
-    add(new THREE.Mesh(new THREE.SphereGeometry(0.74, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), m), 0, 0.22, -0.04).scale.set(1, 0.95, 1.02); add(part(0.62, 0.22, 0.2, m, 0.08), -0.3, 0.5, 0.6, 0.2, 0, 0.45); add(part(0.4, 0.2, 0.18, m, 0.08), 0.36, 0.52, 0.6, 0.2, 0, -0.3);
+    add(new THREE.Mesh(new THREE.SphereGeometry(0.74, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), m), 0, 0.22, -0.04).scale.set(1, 0.95, 1.02);
     for (let i = 0; i < 9; i++) { const x = -0.62 + i * 0.155; add(part(0.2, 2.0 + (i % 3) * 0.15, 0.22, m, 0.08), x, -0.55, -0.45 - Math.abs(x) * 0.1, 0.12, 0, x * 0.05); }
     add(part(0.22, 1.3, 0.35, m, 0.08), -0.68, -0.2, -0.05); add(part(0.22, 1.3, 0.35, m, 0.08), 0.68, -0.2, -0.05);
   }
