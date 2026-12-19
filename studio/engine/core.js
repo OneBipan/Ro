@@ -34,7 +34,7 @@ export function canvasTex(w, h, draw, opts = {}) {
   if (opts.repeat) { tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(opts.repeat[0], opts.repeat[1]); }
   return tx;
 }
-export const plastic = (color, o = {}) => new (o.sheen ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial)({ ...(o.sheen ? { sheen: o.sheen, sheenRoughness: 0.8, sheenColor: new THREE.Color(0xffffff) } : {}), ...(o.bumpMap ? { bumpMap: o.bumpMap, bumpScale: o.bumpScale ?? 0.5 } : {}), color, roughness: o.rough ?? 0.45, metalness: o.metal ?? 0, envMapIntensity: o.env ?? 0.6, map: o.map ?? null, transparent: !!o.transparent, opacity: o.opacity ?? 1, side: o.side ?? THREE.FrontSide, emissive: o.emissive ?? 0x000000, emissiveIntensity: o.ei ?? 1, emissiveMap: o.emap ?? null });
+export const plastic = (color, o = {}) => new (o.sheen ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial)({ ...(o.sheen ? { sheen: o.sheen, sheenRoughness: 0.85, sheenColor: new THREE.Color(o.sheenColor ?? 0x444444) } : {}), ...(o.bumpMap ? { bumpMap: o.bumpMap, bumpScale: o.bumpScale ?? 0.5 } : {}), color, roughness: o.rough ?? 0.45, metalness: o.metal ?? 0, envMapIntensity: o.env ?? 0.6, map: o.map ?? null, transparent: !!o.transparent, opacity: o.opacity ?? 1, side: o.side ?? THREE.FrontSide, emissive: o.emissive ?? 0x000000, emissiveIntensity: o.ei ?? 1, emissiveMap: o.emap ?? null });
 export const glow = (color, ei = 3) => new THREE.MeshStandardMaterial({ color: 0x000000, emissive: color, emissiveIntensity: ei, roughness: 1 });
 
 export function makeRenderer(canvas, W, H) {

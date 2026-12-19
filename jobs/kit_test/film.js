@@ -13,7 +13,7 @@ export const film = {
   cast, seed: "kit1",
   sets: { stage: { fn: "lineup", hdr: "day", hdrI: 0.9 } },
   shots: [
-    { id: 1, kind: "wide", subject: "leo", t0: 0.0, t1: 1.0, set: "stage", dutch: false, frame: [[0, { on: ["plaid", "leo", "mom", "max"], size: 0.5, at: [0, 0], yaw: 8, pitch: 6, fov: 50 }], [1, { on: ["plaid", "leo", "mom", "max"], size: 0.52, at: [0, 0], yaw: 8, pitch: 6, fov: 50 }]], actors: line },
+    { id: 1, kind: "wide", subject: "leo", t0: 0.0, t1: 1.0, set: "stage", dutch: false, frame: [[0, { on: ["plaid", "leo", "mom", "max"], size: 0.42, at: [0, 0], yaw: 8, pitch: 6, fov: 50 }], [1, { on: ["plaid", "leo", "mom", "max"], size: 0.44, at: [0, 0], yaw: 8, pitch: 6, fov: 50 }]], actors: line },
     { id: 2, kind: "face-cu", subject: "leo", t0: 1.0, t1: 2.0, set: "stage", dutch: false, frame: [[0, { on: ["leo"], size: 0.9, at: [0, -0.1], yaw: 20, pitch: 4, fov: 50 }], [1, { on: ["leo"], size: 0.92, at: [0, -0.1], yaw: 20, pitch: 4, fov: 50 }]], actors: line },
     { id: 3, kind: "face-cu", subject: "mom", t0: 2.0, t1: 3.0, set: "stage", dutch: false, frame: [[0, { on: ["mom"], size: 0.9, at: [0, -0.1], yaw: -25, pitch: 4, fov: 50 }], [1, { on: ["mom"], size: 0.92, at: [0, -0.1], yaw: -25, pitch: 4, fov: 50 }]], actors: line },
   ],
