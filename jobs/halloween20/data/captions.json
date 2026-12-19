@@ -1,0 +1,7690 @@
+{
+ "style": {
+  "font": "heavy rounded geometric sans, ALL CAPS (Montserrat Black / Gilroy Black look)",
+  "fill": "#FFFFFF (keyword per chunk)",
+  "shadow": "thin dark drop shadow/outline ~2px, rgba(0,0,0,0.7)",
+  "cap_height_frac": 0.045,
+  "cap_height_px": 58,
+  "x": "centre",
+  "y_center_frac": 0.63,
+  "y_center_px": 806,
+  "entry": "0.1 s horizontal motion-blur smear (slide in ~40px from left + directional blur 60px->0)",
+  "exit": "hard cut to next chunk",
+  "colours": {
+   "white": "#FFFFFF",
+   "red": "#E01515",
+   "orange": "#FF8A1C",
+   "yellow": "#FFD21F",
+   "cyan": "#3FD8FF",
+   "green": "#4CD137",
+   "grey": "#A8A8A8",
+   "brown": "#B5651D"
+  },
+  "rules": "red = danger/emotion, cyan = numbers/cold, yellow = description, orange = pumpkin/Halloween, brown = CARDBOARD, green = ALONE (doubt), grey = OLDER; specs override overview log"
+ },
+ "chunks": [
+  {
+   "t0": 0.0,
+   "t1": 0.86,
+   "text": "IN THIS TOWN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "IN",
+     "#FFFFFF"
+    ],
+    [
+     "THIS",
+     "#FFFFFF"
+    ],
+    [
+     "TOWN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "In this town,"
+  },
+  {
+   "t0": 0.86,
+   "t1": 1.06,
+   "text": "HALLOWEEN",
+   "key_word": "HALLOWEEN",
+   "key_colour": "orange",
+   "key_hex": "#FF8A1C",
+   "word_colours": [
+    [
+     "HALLOWEEN",
+     "#FF8A1C"
+    ]
+   ],
+   "vo_words": "Halloween"
+  },
+  {
+   "t0": 1.06,
+   "t1": 1.26,
+   "text": "IS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "IS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "is"
+  },
+  {
+   "t0": 1.26,
+   "t1": 1.58,
+   "text": "EXTREMELY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "EXTREMELY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "extremely"
+  },
+  {
+   "t0": 1.58,
+   "t1": 2.42,
+   "text": "DANGEROUS",
+   "key_word": "DANGEROUS",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "DANGEROUS",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "dangerous."
+  },
+  {
+   "t0": 2.42,
+   "t1": 2.94,
+   "text": "AT MIDNIGHT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "AT",
+     "#FFFFFF"
+    ],
+    [
+     "MIDNIGHT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "At midnight,"
+  },
+  {
+   "t0": 2.94,
+   "t1": 3.14,
+   "text": "MONSTERS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MONSTERS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "monsters"
+  },
+  {
+   "t0": 3.14,
+   "t1": 3.54,
+   "text": "WALK INTO",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WALK",
+     "#FFFFFF"
+    ],
+    [
+     "INTO",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "walk into"
+  },
+  {
+   "t0": 3.54,
+   "t1": 4.02,
+   "text": "EVERY HOUSE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "EVERY",
+     "#FFFFFF"
+    ],
+    [
+     "HOUSE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "every house"
+  },
+  {
+   "t0": 4.02,
+   "t1": 4.4,
+   "text": "AND CHECK",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "AND",
+     "#FFFFFF"
+    ],
+    [
+     "CHECK",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "and check"
+  },
+  {
+   "t0": 4.4,
+   "t1": 5.04,
+   "text": "EVERY KID",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "EVERY",
+     "#FFFFFF"
+    ],
+    [
+     "KID",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "every kid."
+  },
+  {
+   "t0": 5.04,
+   "t1": 5.24,
+   "text": "IF YOU'RE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "IF",
+     "#FFFFFF"
+    ],
+    [
+     "YOU'RE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "If you're"
+  },
+  {
+   "t0": 5.24,
+   "t1": 5.52,
+   "text": "WEARING A",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WEARING",
+     "#FFFFFF"
+    ],
+    [
+     "A",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "wearing a"
+  },
+  {
+   "t0": 5.52,
+   "t1": 5.96,
+   "text": "COSTUME",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "COSTUME",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "costume,"
+  },
+  {
+   "t0": 5.96,
+   "t1": 6.2,
+   "text": "THEY LEAVE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THEY",
+     "#FFFFFF"
+    ],
+    [
+     "LEAVE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "they leave"
+  },
+  {
+   "t0": 6.2,
+   "t1": 6.64,
+   "text": "YOU ALONE",
+   "key_word": "ALONE",
+   "key_colour": "green",
+   "key_hex": "#4CD137",
+   "word_colours": [
+    [
+     "YOU",
+     "#FFFFFF"
+    ],
+    [
+     "ALONE",
+     "#4CD137"
+    ]
+   ],
+   "vo_words": "you alone."
+  },
+  {
+   "t0": 6.64,
+   "t1": 6.84,
+   "text": "BUT IF",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BUT",
+     "#FFFFFF"
+    ],
+    [
+     "IF",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "But if"
+  },
+  {
+   "t0": 6.84,
+   "t1": 7.3,
+   "text": "YOU'RE NOT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "YOU'RE",
+     "#FFFFFF"
+    ],
+    [
+     "NOT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "you're not,"
+  },
+  {
+   "t0": 7.3,
+   "t1": 7.64,
+   "text": "THEY TAKE",
+   "key_word": "TAKE",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "THEY",
+     "#FFFFFF"
+    ],
+    [
+     "TAKE",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "they take"
+  },
+  {
+   "t0": 7.64,
+   "t1": 8.32,
+   "text": "YOU SO EVERY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "YOU",
+     "#FFFFFF"
+    ],
+    [
+     "SO",
+     "#FFFFFF"
+    ],
+    [
+     "EVERY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "you. So every"
+  },
+  {
+   "t0": 8.32,
+   "t1": 8.6,
+   "text": "YEAR",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "YEAR",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "year,"
+  },
+  {
+   "t0": 8.6,
+   "t1": 8.96,
+   "text": "THE WHOLE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "WHOLE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "the whole"
+  },
+  {
+   "t0": 8.96,
+   "t1": 9.48,
+   "text": "TOWN LINES",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TOWN",
+     "#FFFFFF"
+    ],
+    [
+     "LINES",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "town lines"
+  },
+  {
+   "t0": 9.48,
+   "t1": 9.94,
+   "text": "UP OUTSIDE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "UP",
+     "#FFFFFF"
+    ],
+    [
+     "OUTSIDE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "up outside"
+  },
+  {
+   "t0": 9.94,
+   "t1": 10.44,
+   "text": "MR GRIMM'S",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MR",
+     "#FFFFFF"
+    ],
+    [
+     "GRIMM'S",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Mr. Grimm's"
+  },
+  {
+   "t0": 10.44,
+   "t1": 10.64,
+   "text": "SHOP",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SHOP",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "shop"
+  },
+  {
+   "t0": 10.64,
+   "t1": 11.06,
+   "text": "BECAUSE HE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BECAUSE",
+     "#FFFFFF"
+    ],
+    [
+     "HE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "because he"
+  },
+  {
+   "t0": 11.06,
+   "t1": 11.46,
+   "text": "SELLS THE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SELLS",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "sells the"
+  },
+  {
+   "t0": 11.46,
+   "t1": 11.68,
+   "text": "BEST",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BEST",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "best"
+  },
+  {
+   "t0": 11.68,
+   "t1": 12.3,
+   "text": "COSTUMES IN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "COSTUMES",
+     "#FFFFFF"
+    ],
+    [
+     "IN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "costumes in"
+  },
+  {
+   "t0": 12.3,
+   "t1": 12.74,
+   "text": "TOWN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TOWN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "town."
+  },
+  {
+   "t0": 12.74,
+   "t1": 13.16,
+   "text": "THIS YEAR",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THIS",
+     "#FFFFFF"
+    ],
+    [
+     "YEAR",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "This year,"
+  },
+  {
+   "t0": 13.16,
+   "t1": 13.64,
+   "text": "MY MOM AND I",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MY",
+     "#FFFFFF"
+    ],
+    [
+     "MOM",
+     "#FFFFFF"
+    ],
+    [
+     "AND",
+     "#FFFFFF"
+    ],
+    [
+     "I",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "my mom and I"
+  },
+  {
+   "t0": 13.64,
+   "t1": 13.94,
+   "text": "WAITED IN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WAITED",
+     "#FFFFFF"
+    ],
+    [
+     "IN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "waited in"
+  },
+  {
+   "t0": 13.94,
+   "t1": 14.24,
+   "text": "THAT LINE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THAT",
+     "#FFFFFF"
+    ],
+    [
+     "LINE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "that line"
+  },
+  {
+   "t0": 14.24,
+   "t1": 14.64,
+   "text": "FOR THREE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "FOR",
+     "#FFFFFF"
+    ],
+    [
+     "THREE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "for three"
+  },
+  {
+   "t0": 14.64,
+   "t1": 15.14,
+   "text": "HOURS",
+   "key_word": "HOURS",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "HOURS",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "hours."
+  },
+  {
+   "t0": 15.14,
+   "t1": 15.5,
+   "text": "WHEN WE FINALLY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WHEN",
+     "#FFFFFF"
+    ],
+    [
+     "WE",
+     "#FFFFFF"
+    ],
+    [
+     "FINALLY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "When we finally"
+  },
+  {
+   "t0": 15.5,
+   "t1": 15.88,
+   "text": "GOT TO THE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "GOT",
+     "#FFFFFF"
+    ],
+    [
+     "TO",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "got to the"
+  },
+  {
+   "t0": 15.88,
+   "t1": 16.2,
+   "text": "FRONT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "FRONT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "front,"
+  },
+  {
+   "t0": 16.2,
+   "t1": 16.48,
+   "text": "MOM LOOKED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MOM",
+     "#FFFFFF"
+    ],
+    [
+     "LOOKED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Mom looked"
+  },
+  {
+   "t0": 16.48,
+   "t1": 16.84,
+   "text": "AT THE PRICE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "AT",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "PRICE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "at the price"
+  },
+  {
+   "t0": 16.84,
+   "t1": 17.2,
+   "text": "TAG",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TAG",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "tag,"
+  },
+  {
+   "t0": 17.2,
+   "t1": 17.6,
+   "text": "AND HER FACE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "AND",
+     "#FFFFFF"
+    ],
+    [
+     "HER",
+     "#FFFFFF"
+    ],
+    [
+     "FACE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "and her face"
+  },
+  {
+   "t0": 17.6,
+   "t1": 18.28,
+   "text": "WENT PALE",
+   "key_word": "PALE",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "WENT",
+     "#FFFFFF"
+    ],
+    [
+     "PALE",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "went pale."
+  },
+  {
+   "t0": 18.28,
+   "t1": 18.86,
+   "text": "LAST YEAR",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "LAST",
+     "#FFFFFF"
+    ],
+    [
+     "YEAR",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Last year,"
+  },
+  {
+   "t0": 18.86,
+   "t1": 19.08,
+   "text": "THESE WERE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THESE",
+     "#FFFFFF"
+    ],
+    [
+     "WERE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "these were"
+  },
+  {
+   "t0": 19.08,
+   "t1": 19.5,
+   "text": "HALF THIS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HALF",
+     "#FFFFFF"
+    ],
+    [
+     "THIS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "half this"
+  },
+  {
+   "t0": 19.5,
+   "t1": 19.94,
+   "text": "PRICE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "PRICE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "price,"
+  },
+  {
+   "t0": 19.94,
+   "t1": 20.38,
+   "text": "SHE SAID",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SHE",
+     "#FFFFFF"
+    ],
+    [
+     "SAID",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "she said."
+  },
+  {
+   "t0": 20.38,
+   "t1": 20.6,
+   "text": "TIMES",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TIMES",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Times"
+  },
+  {
+   "t0": 20.6,
+   "t1": 21.24,
+   "text": "CHANGE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "CHANGE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "change,"
+  },
+  {
+   "t0": 21.24,
+   "t1": 21.58,
+   "text": "MR GRIMM",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MR",
+     "#FFFFFF"
+    ],
+    [
+     "GRIMM",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Mr. Grimm"
+  },
+  {
+   "t0": 21.58,
+   "t1": 22.06,
+   "text": "SMILED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SMILED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "smiled."
+  },
+  {
+   "t0": 22.06,
+   "t1": 22.32,
+   "text": "THAT'S NOT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THAT'S",
+     "#FFFFFF"
+    ],
+    [
+     "NOT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "That's not"
+  },
+  {
+   "t0": 22.32,
+   "t1": 22.9,
+   "text": "FAIR I",
+   "key_word": "FAIR",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "FAIR",
+     "#E01515"
+    ],
+    [
+     "I",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "fair, I"
+  },
+  {
+   "t0": 22.9,
+   "t1": 23.22,
+   "text": "YELLED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "YELLED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "yelled."
+  },
+  {
+   "t0": 23.22,
+   "t1": 23.42,
+   "text": "KIDS ARE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "KIDS",
+     "#FFFFFF"
+    ],
+    [
+     "ARE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Kids are"
+  },
+  {
+   "t0": 23.42,
+   "t1": 23.72,
+   "text": "GOING TO GET",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "GOING",
+     "#FFFFFF"
+    ],
+    [
+     "TO",
+     "#FFFFFF"
+    ],
+    [
+     "GET",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "going to get"
+  },
+  {
+   "t0": 23.72,
+   "t1": 24.18,
+   "text": "TAKEN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TAKEN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "taken."
+  },
+  {
+   "t0": 24.18,
+   "t1": 24.58,
+   "text": "EVERYONE IN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "EVERYONE",
+     "#FFFFFF"
+    ],
+    [
+     "IN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Everyone in"
+  },
+  {
+   "t0": 24.58,
+   "t1": 24.94,
+   "text": "LINE WENT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "LINE",
+     "#FFFFFF"
+    ],
+    [
+     "WENT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "line went"
+  },
+  {
+   "t0": 24.94,
+   "t1": 25.38,
+   "text": "QUIET",
+   "key_word": "QUIET",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "QUIET",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "quiet."
+  },
+  {
+   "t0": 25.38,
+   "t1": 25.72,
+   "text": "MR GRIM",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MR",
+     "#FFFFFF"
+    ],
+    [
+     "GRIM",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Mr. Grimm"
+  },
+  {
+   "t0": 25.72,
+   "t1": 26.14,
+   "text": "LEANED OVER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "LEANED",
+     "#FFFFFF"
+    ],
+    [
+     "OVER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "leaned over"
+  },
+  {
+   "t0": 26.14,
+   "t1": 26.64,
+   "text": "THE COUNTER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "COUNTER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "the counter."
+  },
+  {
+   "t0": 26.64,
+   "t1": 26.94,
+   "text": "THEN FOR",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THEN",
+     "#FFFFFF"
+    ],
+    [
+     "FOR",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Then, for"
+  },
+  {
+   "t0": 26.94,
+   "t1": 27.62,
+   "text": "YOUR FAMILY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "YOUR",
+     "#FFFFFF"
+    ],
+    [
+     "FAMILY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "your family,"
+  },
+  {
+   "t0": 27.62,
+   "t1": 27.92,
+   "text": "THE PRICE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "PRICE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "the price"
+  },
+  {
+   "t0": 27.92,
+   "t1": 28.48,
+   "text": "JUST DOUBLED",
+   "key_word": "DOUBLED",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "JUST",
+     "#FFFFFF"
+    ],
+    [
+     "DOUBLED",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "just doubled."
+  },
+  {
+   "t0": 28.48,
+   "t1": 29.24,
+   "text": "MOM ONLY HAD",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MOM",
+     "#FFFFFF"
+    ],
+    [
+     "ONLY",
+     "#FFFFFF"
+    ],
+    [
+     "HAD",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Mom only had"
+  },
+  {
+   "t0": 29.24,
+   "t1": 29.74,
+   "text": "ENOUGH MONEY FOR",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "ENOUGH",
+     "#FFFFFF"
+    ],
+    [
+     "MONEY",
+     "#FFFFFF"
+    ],
+    [
+     "FOR",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "enough money for"
+  },
+  {
+   "t0": 29.74,
+   "t1": 30.46,
+   "text": "ONE COSTUME",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "ONE",
+     "#FFFFFF"
+    ],
+    [
+     "COSTUME",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "one costume,"
+  },
+  {
+   "t0": 30.46,
+   "t1": 30.76,
+   "text": "A TINY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "A",
+     "#FFFFFF"
+    ],
+    [
+     "TINY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "a tiny"
+  },
+  {
+   "t0": 30.76,
+   "t1": 31.34,
+   "text": "PUMPKIN FOR",
+   "key_word": "PUMPKIN",
+   "key_colour": "orange",
+   "key_hex": "#FF8A1C",
+   "word_colours": [
+    [
+     "PUMPKIN",
+     "#FF8A1C"
+    ],
+    [
+     "FOR",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "pumpkin, for"
+  },
+  {
+   "t0": 31.34,
+   "t1": 31.94,
+   "text": "MAX AS WE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MAX",
+     "#FFFFFF"
+    ],
+    [
+     "AS",
+     "#FFFFFF"
+    ],
+    [
+     "WE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Max. As we"
+  },
+  {
+   "t0": 31.94,
+   "t1": 32.44,
+   "text": "WALKED OUT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WALKED",
+     "#FFFFFF"
+    ],
+    [
+     "OUT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "walked out,"
+  },
+  {
+   "t0": 32.44,
+   "t1": 32.98,
+   "text": "GRIM CALLED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "GRIM",
+     "#FFFFFF"
+    ],
+    [
+     "CALLED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Mr. Grimm called"
+  },
+  {
+   "t0": 32.98,
+   "t1": 33.46,
+   "text": "AFTER ME",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "AFTER",
+     "#FFFFFF"
+    ],
+    [
+     "ME",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "after me."
+  },
+  {
+   "t0": 33.46,
+   "t1": 33.82,
+   "text": "GOOD LUCK ON",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "GOOD",
+     "#FFFFFF"
+    ],
+    [
+     "LUCK",
+     "#FFFFFF"
+    ],
+    [
+     "ON",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Good luck on"
+  },
+  {
+   "t0": 33.82,
+   "t1": 34.26,
+   "text": "HALLOWEEN",
+   "key_word": "HALLOWEEN",
+   "key_colour": "orange",
+   "key_hex": "#FF8A1C",
+   "word_colours": [
+    [
+     "HALLOWEEN",
+     "#FF8A1C"
+    ]
+   ],
+   "vo_words": "Halloween,"
+  },
+  {
+   "t0": 34.26,
+   "t1": 34.64,
+   "text": "LEO",
+   "key_word": "LEO",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "LEO",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "Leo."
+  },
+  {
+   "t0": 34.64,
+   "t1": 34.92,
+   "text": "WHEN I GOT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WHEN",
+     "#FFFFFF"
+    ],
+    [
+     "I",
+     "#FFFFFF"
+    ],
+    [
+     "GOT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "When I got"
+  },
+  {
+   "t0": 34.92,
+   "t1": 35.6,
+   "text": "HOME ALL I",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HOME",
+     "#FFFFFF"
+    ],
+    [
+     "ALL",
+     "#FFFFFF"
+    ],
+    [
+     "I",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "home, all I"
+  },
+  {
+   "t0": 35.6,
+   "t1": 36.06,
+   "text": "HAD LEFT WAS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HAD",
+     "#FFFFFF"
+    ],
+    [
+     "LEFT",
+     "#FFFFFF"
+    ],
+    [
+     "WAS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "had left was"
+  },
+  {
+   "t0": 36.06,
+   "t1": 36.38,
+   "text": "AN OLD",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "AN",
+     "#FFFFFF"
+    ],
+    [
+     "OLD",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "an old"
+  },
+  {
+   "t0": 36.38,
+   "t1": 36.74,
+   "text": "CARDBOARD",
+   "key_word": "CARDBOARD",
+   "key_colour": "brown",
+   "key_hex": "#B5651D",
+   "word_colours": [
+    [
+     "CARDBOARD",
+     "#B5651D"
+    ]
+   ],
+   "vo_words": "cardboard"
+  },
+  {
+   "t0": 36.74,
+   "t1": 37.28,
+   "text": "BOX",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BOX",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "box."
+  },
+  {
+   "t0": 37.28,
+   "t1": 37.48,
+   "text": "SO I",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SO",
+     "#FFFFFF"
+    ],
+    [
+     "I",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "So I"
+  },
+  {
+   "t0": 37.48,
+   "t1": 37.68,
+   "text": "CUT OUT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "CUT",
+     "#FFFFFF"
+    ],
+    [
+     "OUT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "cut out"
+  },
+  {
+   "t0": 37.68,
+   "t1": 38.04,
+   "text": "TWO EYE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TWO",
+     "#FFFFFF"
+    ],
+    [
+     "EYE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "two eye"
+  },
+  {
+   "t0": 38.04,
+   "t1": 38.5,
+   "text": "HOLES AND",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HOLES",
+     "#FFFFFF"
+    ],
+    [
+     "AND",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "holes and"
+  },
+  {
+   "t0": 38.5,
+   "t1": 38.8,
+   "text": "HOPED IT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HOPED",
+     "#FFFFFF"
+    ],
+    [
+     "IT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "hoped it"
+  },
+  {
+   "t0": 38.8,
+   "t1": 39.0,
+   "text": "WOULD BE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WOULD",
+     "#FFFFFF"
+    ],
+    [
+     "BE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "would be"
+  },
+  {
+   "t0": 39.0,
+   "t1": 39.38,
+   "text": "ENOUGH",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "ENOUGH",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "enough."
+  },
+  {
+   "t0": 39.38,
+   "t1": 39.88,
+   "text": "AT MIDNIGHT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "AT",
+     "#FFFFFF"
+    ],
+    [
+     "MIDNIGHT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "At midnight,"
+  },
+  {
+   "t0": 39.88,
+   "t1": 40.08,
+   "text": "OUR FRONT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "OUR",
+     "#FFFFFF"
+    ],
+    [
+     "FRONT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "our The front"
+  },
+  {
+   "t0": 40.08,
+   "t1": 40.72,
+   "text": "DOOR SLOWLY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "DOOR",
+     "#FFFFFF"
+    ],
+    [
+     "SLOWLY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "door slowly"
+  },
+  {
+   "t0": 40.72,
+   "t1": 40.98,
+   "text": "CREAKED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "CREAKED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "creaked"
+  },
+  {
+   "t0": 40.98,
+   "t1": 41.32,
+   "text": "OPEN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "OPEN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "open."
+  },
+  {
+   "t0": 41.32,
+   "t1": 41.72,
+   "text": "A GIANT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "A",
+     "#FFFFFF"
+    ],
+    [
+     "GIANT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "A giant"
+  },
+  {
+   "t0": 41.72,
+   "t1": 42.08,
+   "text": "MONSTER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MONSTER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "monster"
+  },
+  {
+   "t0": 42.08,
+   "t1": 42.52,
+   "text": "WITH LONG",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WITH",
+     "#FFFFFF"
+    ],
+    [
+     "LONG",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "with long"
+  },
+  {
+   "t0": 42.52,
+   "t1": 42.82,
+   "text": "CLAWS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "CLAWS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "claws"
+  },
+  {
+   "t0": 42.82,
+   "t1": 43.4,
+   "text": "WALKED IN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WALKED",
+     "#FFFFFF"
+    ],
+    [
+     "IN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "walked in."
+  },
+  {
+   "t0": 43.4,
+   "t1": 43.78,
+   "text": "IT LOOKED AT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "IT",
+     "#FFFFFF"
+    ],
+    [
+     "LOOKED",
+     "#FFFFFF"
+    ],
+    [
+     "AT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "It looked at"
+  },
+  {
+   "t0": 43.78,
+   "t1": 44.18,
+   "text": "MAX IN HIS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MAX",
+     "#FFFFFF"
+    ],
+    [
+     "IN",
+     "#FFFFFF"
+    ],
+    [
+     "HIS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Max in his"
+  },
+  {
+   "t0": 44.18,
+   "t1": 44.38,
+   "text": "PUMPKIN",
+   "key_word": "PUMPKIN",
+   "key_colour": "orange",
+   "key_hex": "#FF8A1C",
+   "word_colours": [
+    [
+     "PUMPKIN",
+     "#FF8A1C"
+    ]
+   ],
+   "vo_words": "pumpkin"
+  },
+  {
+   "t0": 44.38,
+   "t1": 44.76,
+   "text": "COSTUME",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "COSTUME",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "costume"
+  },
+  {
+   "t0": 44.76,
+   "t1": 45.16,
+   "text": "AND WALKED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "AND",
+     "#FFFFFF"
+    ],
+    [
+     "WALKED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "and walked"
+  },
+  {
+   "t0": 45.16,
+   "t1": 45.64,
+   "text": "PAST HIM",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "PAST",
+     "#FFFFFF"
+    ],
+    [
+     "HIM",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "past him."
+  },
+  {
+   "t0": 45.64,
+   "t1": 45.84,
+   "text": "THEN IT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THEN",
+     "#FFFFFF"
+    ],
+    [
+     "IT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Then it"
+  },
+  {
+   "t0": 45.84,
+   "t1": 46.16,
+   "text": "STOPPED IN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "STOPPED",
+     "#FFFFFF"
+    ],
+    [
+     "IN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "stopped in"
+  },
+  {
+   "t0": 46.16,
+   "t1": 46.58,
+   "text": "FRONT OF ME",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "FRONT",
+     "#FFFFFF"
+    ],
+    [
+     "OF",
+     "#FFFFFF"
+    ],
+    [
+     "ME",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "front of me."
+  },
+  {
+   "t0": 46.58,
+   "t1": 47.02,
+   "text": "IT POKED MY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "IT",
+     "#FFFFFF"
+    ],
+    [
+     "POKED",
+     "#FFFFFF"
+    ],
+    [
+     "MY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "It poked my"
+  },
+  {
+   "t0": 47.02,
+   "t1": 47.68,
+   "text": "BOX WITH ONE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BOX",
+     "#FFFFFF"
+    ],
+    [
+     "WITH",
+     "#FFFFFF"
+    ],
+    [
+     "ONE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "box with one"
+  },
+  {
+   "t0": 47.68,
+   "t1": 48.32,
+   "text": "LONG CLAW",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "LONG",
+     "#FFFFFF"
+    ],
+    [
+     "CLAW",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "long claw."
+  },
+  {
+   "t0": 48.32,
+   "t1": 48.86,
+   "text": "RIP",
+   "key_word": "RIP",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "RIP",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "",
+   "sfx": true
+  },
+  {
+   "t0": 48.86,
+   "t1": 49.46,
+   "text": "MY FACE WAS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MY",
+     "#FFFFFF"
+    ],
+    [
+     "FACE",
+     "#FFFFFF"
+    ],
+    [
+     "WAS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "My face was"
+  },
+  {
+   "t0": 49.46,
+   "t1": 49.96,
+   "text": "SHOWING THE",
+   "key_word": "SHOWING",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "SHOWING",
+     "#E01515"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "showing! the"
+  },
+  {
+   "t0": 49.96,
+   "t1": 50.2,
+   "text": "MONSTER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MONSTER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "monster"
+  },
+  {
+   "t0": 50.2,
+   "t1": 50.78,
+   "text": "ROARED AND",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "ROARED",
+     "#FFFFFF"
+    ],
+    [
+     "AND",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "roared and"
+  },
+  {
+   "t0": 50.78,
+   "t1": 51.38,
+   "text": "LUNGED AT ME",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "LUNGED",
+     "#FFFFFF"
+    ],
+    [
+     "AT",
+     "#FFFFFF"
+    ],
+    [
+     "ME",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "lunged at me."
+  },
+  {
+   "t0": 51.38,
+   "t1": 51.82,
+   "text": "I DOVE UNDER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "I",
+     "#FFFFFF"
+    ],
+    [
+     "DOVE",
+     "#FFFFFF"
+    ],
+    [
+     "UNDER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "I dove under"
+  },
+  {
+   "t0": 51.82,
+   "t1": 52.3,
+   "text": "THE TABLE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "TABLE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "the table."
+  },
+  {
+   "t0": 52.3,
+   "t1": 52.68,
+   "text": "ITS CLAWS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "ITS",
+     "#FFFFFF"
+    ],
+    [
+     "CLAWS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Its claws"
+  },
+  {
+   "t0": 52.68,
+   "t1": 52.96,
+   "text": "RIPPED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "RIPPED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "ripped"
+  },
+  {
+   "t0": 52.96,
+   "t1": 53.24,
+   "text": "RIGHT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "RIGHT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "right"
+  },
+  {
+   "t0": 53.24,
+   "t1": 53.54,
+   "text": "THROUGH THE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THROUGH",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "through the"
+  },
+  {
+   "t0": 53.54,
+   "t1": 53.94,
+   "text": "WOOD",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WOOD",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "wood."
+  },
+  {
+   "t0": 53.94,
+   "t1": 54.68,
+   "text": "LEAVE HIM ALONE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "LEAVE",
+     "#FFFFFF"
+    ],
+    [
+     "HIM",
+     "#FFFFFF"
+    ],
+    [
+     "ALONE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Leave him alone!"
+  },
+  {
+   "t0": 54.68,
+   "t1": 54.92,
+   "text": "MAX",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MAX",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Max"
+  },
+  {
+   "t0": 54.92,
+   "t1": 55.18,
+   "text": "SCREAMED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SCREAMED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "screamed"
+  },
+  {
+   "t0": 55.18,
+   "t1": 55.72,
+   "text": "AND THREW",
+   "key_word": "THREW",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "AND",
+     "#FFFFFF"
+    ],
+    [
+     "THREW",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "and threw"
+  },
+  {
+   "t0": 55.72,
+   "t1": 56.12,
+   "text": "HIS CANDY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HIS",
+     "#FFFFFF"
+    ],
+    [
+     "CANDY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "his candy"
+  },
+  {
+   "t0": 56.12,
+   "t1": 56.48,
+   "text": "BUCKET AT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BUCKET",
+     "#FFFFFF"
+    ],
+    [
+     "AT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "bucket at"
+  },
+  {
+   "t0": 56.48,
+   "t1": 56.9,
+   "text": "ITS HEAD",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "ITS",
+     "#FFFFFF"
+    ],
+    [
+     "HEAD",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "his head."
+  },
+  {
+   "t0": 56.9,
+   "t1": 57.26,
+   "text": "THAT WAS ALL",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THAT",
+     "#FFFFFF"
+    ],
+    [
+     "WAS",
+     "#FFFFFF"
+    ],
+    [
+     "ALL",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "That was all"
+  },
+  {
+   "t0": 57.26,
+   "t1": 57.74,
+   "text": "I NEEDED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "I",
+     "#FFFFFF"
+    ],
+    [
+     "NEEDED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "I needed."
+  },
+  {
+   "t0": 57.74,
+   "t1": 58.02,
+   "text": "JUMPED",
+   "key_word": "JUMPED",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "JUMPED",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "I jumped"
+  },
+  {
+   "t0": 58.02,
+   "t1": 58.3,
+   "text": "THROUGH THE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THROUGH",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "through the"
+  },
+  {
+   "t0": 58.3,
+   "t1": 58.5,
+   "text": "WINDOW",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WINDOW",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "window"
+  },
+  {
+   "t0": 58.5,
+   "t1": 59.08,
+   "text": "RAN",
+   "key_word": "RAN",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "RAN",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "and ran."
+  },
+  {
+   "t0": 59.08,
+   "t1": 59.66,
+   "text": "BUT OUTSIDE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BUT",
+     "#FFFFFF"
+    ],
+    [
+     "OUTSIDE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "But outside,"
+  },
+  {
+   "t0": 59.66,
+   "t1": 59.98,
+   "text": "THE STREETS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "STREETS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "the streets"
+  },
+  {
+   "t0": 59.98,
+   "t1": 60.58,
+   "text": "WERE FULL OF",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WERE",
+     "#FFFFFF"
+    ],
+    [
+     "FULL",
+     "#FFFFFF"
+    ],
+    [
+     "OF",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "were full of"
+  },
+  {
+   "t0": 60.58,
+   "t1": 61.1,
+   "text": "MONSTERS",
+   "key_word": "MONSTERS",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "MONSTERS",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "monsters."
+  },
+  {
+   "t0": 61.1,
+   "t1": 61.66,
+   "text": "I RAN INTO AN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "I",
+     "#FFFFFF"
+    ],
+    [
+     "RAN",
+     "#FFFFFF"
+    ],
+    [
+     "INTO",
+     "#FFFFFF"
+    ],
+    [
+     "AN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "I ran into an"
+  },
+  {
+   "t0": 61.66,
+   "t1": 62.0,
+   "text": "ALLEY AND",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "ALLEY",
+     "#FFFFFF"
+    ],
+    [
+     "AND",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "alley and"
+  },
+  {
+   "t0": 62.0,
+   "t1": 62.44,
+   "text": "HID BEHIND A",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HID",
+     "#FFFFFF"
+    ],
+    [
+     "BEHIND",
+     "#FFFFFF"
+    ],
+    [
+     "A",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "hid behind a"
+  },
+  {
+   "t0": 62.44,
+   "t1": 63.12,
+   "text": "TRASH CAN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TRASH",
+     "#FFFFFF"
+    ],
+    [
+     "CAN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "trash can."
+  },
+  {
+   "t0": 63.12,
+   "t1": 63.52,
+   "text": "SILENCE",
+   "key_word": "SILENCE",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "SILENCE",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "Silence."
+  },
+  {
+   "t0": 63.52,
+   "t1": 63.96,
+   "text": "THEN A CLAW",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THEN",
+     "#FFFFFF"
+    ],
+    [
+     "A",
+     "#FFFFFF"
+    ],
+    [
+     "CLAW",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Then a claw"
+  },
+  {
+   "t0": 63.96,
+   "t1": 64.42,
+   "text": "GRABBED MY",
+   "key_word": "GRABBED",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "GRABBED",
+     "#E01515"
+    ],
+    [
+     "MY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "grabbed my"
+  },
+  {
+   "t0": 64.42,
+   "t1": 64.78,
+   "text": "ANKLE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "ANKLE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "ankle."
+  },
+  {
+   "t0": 64.78,
+   "t1": 65.08,
+   "text": "THE MONSTER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "MONSTER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "The monster"
+  },
+  {
+   "t0": 65.08,
+   "t1": 65.54,
+   "text": "DRAGGED ME",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "DRAGGED",
+     "#FFFFFF"
+    ],
+    [
+     "ME",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "dragged me"
+  },
+  {
+   "t0": 65.54,
+   "t1": 65.96,
+   "text": "ALL THE WAY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "ALL",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "WAY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "all the way"
+  },
+  {
+   "t0": 65.96,
+   "t1": 66.54,
+   "text": "TO MR GRIMM'S",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TO",
+     "#FFFFFF"
+    ],
+    [
+     "MR",
+     "#FFFFFF"
+    ],
+    [
+     "GRIMM'S",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "to Mr. Grimm's"
+  },
+  {
+   "t0": 66.54,
+   "t1": 66.98,
+   "text": "SHOP AND",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SHOP",
+     "#FFFFFF"
+    ],
+    [
+     "AND",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "shop and"
+  },
+  {
+   "t0": 66.98,
+   "t1": 67.3,
+   "text": "THREW ME",
+   "key_word": "THREW",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "THREW",
+     "#E01515"
+    ],
+    [
+     "ME",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "threw me"
+  },
+  {
+   "t0": 67.3,
+   "t1": 67.58,
+   "text": "INTO A",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "INTO",
+     "#FFFFFF"
+    ],
+    [
+     "A",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "into a"
+  },
+  {
+   "t0": 67.58,
+   "t1": 68.3,
+   "text": "BACK ROOM",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BACK",
+     "#FFFFFF"
+    ],
+    [
+     "ROOM",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "back room."
+  },
+  {
+   "t0": 68.3,
+   "t1": 68.52,
+   "text": "DOZENS OF",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "DOZENS",
+     "#FFFFFF"
+    ],
+    [
+     "OF",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Dozens of"
+  },
+  {
+   "t0": 68.52,
+   "t1": 68.78,
+   "text": "MONSTERS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MONSTERS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "monsters"
+  },
+  {
+   "t0": 68.78,
+   "t1": 68.98,
+   "text": "WERE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WERE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "were"
+  },
+  {
+   "t0": 68.98,
+   "t1": 69.38,
+   "text": "STANDING IN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "STANDING",
+     "#FFFFFF"
+    ],
+    [
+     "IN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "standing in"
+  },
+  {
+   "t0": 69.38,
+   "t1": 69.58,
+   "text": "ROWS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "ROWS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "rows."
+  },
+  {
+   "t0": 69.58,
+   "t1": 70.12,
+   "text": "THEN THE ONE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THEN",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "ONE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Then the one"
+  },
+  {
+   "t0": 70.12,
+   "t1": 70.56,
+   "text": "THAT TOOK ME",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THAT",
+     "#FFFFFF"
+    ],
+    [
+     "TOOK",
+     "#FFFFFF"
+    ],
+    [
+     "ME",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "that took me"
+  },
+  {
+   "t0": 70.56,
+   "t1": 70.96,
+   "text": "REACHED UP",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "REACHED",
+     "#FFFFFF"
+    ],
+    [
+     "UP",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "reached up"
+  },
+  {
+   "t0": 70.96,
+   "t1": 71.36,
+   "text": "AND PULLED",
+   "key_word": "PULLED",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "AND",
+     "#FFFFFF"
+    ],
+    [
+     "PULLED",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "and pulled"
+  },
+  {
+   "t0": 71.36,
+   "t1": 71.84,
+   "text": "OFF ITS OWN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "OFF",
+     "#FFFFFF"
+    ],
+    [
+     "ITS",
+     "#FFFFFF"
+    ],
+    [
+     "OWN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "off its own"
+  },
+  {
+   "t0": 71.84,
+   "t1": 72.28,
+   "text": "HEAD",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HEAD",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "head."
+  },
+  {
+   "t0": 72.28,
+   "t1": 72.6,
+   "text": "UNDERNEATH",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "UNDERNEATH",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Underneath"
+  },
+  {
+   "t0": 72.6,
+   "t1": 73.14,
+   "text": "WAS A CRYING",
+   "key_word": "CRYING",
+   "key_colour": "cyan",
+   "key_hex": "#3FD8FF",
+   "word_colours": [
+    [
+     "WAS",
+     "#FFFFFF"
+    ],
+    [
+     "A",
+     "#FFFFFF"
+    ],
+    [
+     "CRYING",
+     "#3FD8FF"
+    ]
+   ],
+   "vo_words": "was a crying"
+  },
+  {
+   "t0": 73.14,
+   "t1": 73.6,
+   "text": "KID",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "KID",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "kid."
+  },
+  {
+   "t0": 73.6,
+   "t1": 74.18,
+   "text": "I'M SO SORRY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "I'M",
+     "#FFFFFF"
+    ],
+    [
+     "SO",
+     "#FFFFFF"
+    ],
+    [
+     "SORRY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "I'm sorry."
+  },
+  {
+   "t0": 74.18,
+   "t1": 74.64,
+   "text": "HE WHISPERED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HE",
+     "#FFFFFF"
+    ],
+    [
+     "WHISPERED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "He whispered."
+  },
+  {
+   "t0": 74.64,
+   "t1": 75.06,
+   "text": "HE MAKES US",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HE",
+     "#FFFFFF"
+    ],
+    [
+     "MAKES",
+     "#FFFFFF"
+    ],
+    [
+     "US",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "He makes us"
+  },
+  {
+   "t0": 75.06,
+   "t1": 75.48,
+   "text": "DO IT",
+   "key_word": "DO IT",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "DO",
+     "#E01515"
+    ],
+    [
+     "IT",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "do it."
+  },
+  {
+   "t0": 75.48,
+   "t1": 76.14,
+   "text": "ONE BY ONE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "ONE",
+     "#FFFFFF"
+    ],
+    [
+     "BY",
+     "#FFFFFF"
+    ],
+    [
+     "ONE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "One by one,"
+  },
+  {
+   "t0": 76.14,
+   "t1": 76.4,
+   "text": "THE OTHER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "OTHER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "the other"
+  },
+  {
+   "t0": 76.4,
+   "t1": 76.68,
+   "text": "MONSTERS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MONSTERS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "monsters"
+  },
+  {
+   "t0": 76.68,
+   "t1": 77.02,
+   "text": "TOOK OFF",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TOOK",
+     "#FFFFFF"
+    ],
+    [
+     "OFF",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "took off"
+  },
+  {
+   "t0": 77.02,
+   "t1": 77.36,
+   "text": "THEIR HEADS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THEIR",
+     "#FFFFFF"
+    ],
+    [
+     "HEADS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "their heads"
+  },
+  {
+   "t0": 77.36,
+   "t1": 77.76,
+   "text": "TOO",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TOO",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "too."
+  },
+  {
+   "t0": 77.76,
+   "t1": 77.96,
+   "text": "THEY WERE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THEY",
+     "#FFFFFF"
+    ],
+    [
+     "WERE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "They were"
+  },
+  {
+   "t0": 77.96,
+   "t1": 78.64,
+   "text": "ALL KIDS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "ALL",
+     "#FFFFFF"
+    ],
+    [
+     "KIDS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "all kids."
+  },
+  {
+   "t0": 78.64,
+   "t1": 79.04,
+   "text": "EVERY KID",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "EVERY",
+     "#FFFFFF"
+    ],
+    [
+     "KID",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Every kid"
+  },
+  {
+   "t0": 79.04,
+   "t1": 79.5,
+   "text": "WHO WAS EVER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WHO",
+     "#FFFFFF"
+    ],
+    [
+     "WAS",
+     "#FFFFFF"
+    ],
+    [
+     "EVER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "who was ever"
+  },
+  {
+   "t0": 79.5,
+   "t1": 79.86,
+   "text": "TAKEN ON",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TAKEN",
+     "#FFFFFF"
+    ],
+    [
+     "ON",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "taken on"
+  },
+  {
+   "t0": 79.86,
+   "t1": 80.44,
+   "text": "HALLOWEEN",
+   "key_word": "HALLOWEEN",
+   "key_colour": "orange",
+   "key_hex": "#FF8A1C",
+   "word_colours": [
+    [
+     "HALLOWEEN",
+     "#FF8A1C"
+    ]
+   ],
+   "vo_words": "Halloween."
+  },
+  {
+   "t0": 80.44,
+   "t1": 80.76,
+   "text": "MISTER GRIM",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MISTER",
+     "#FFFFFF"
+    ],
+    [
+     "GRIM",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Mr. Grimm"
+  },
+  {
+   "t0": 80.76,
+   "t1": 81.14,
+   "text": "WASN'T JUST",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WASN'T",
+     "#FFFFFF"
+    ],
+    [
+     "JUST",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "wasn't just"
+  },
+  {
+   "t0": 81.14,
+   "t1": 81.88,
+   "text": "TAKING KIDS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TAKING",
+     "#FFFFFF"
+    ],
+    [
+     "KIDS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "taking kids."
+  },
+  {
+   "t0": 81.88,
+   "t1": 82.08,
+   "text": "HE WAS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HE",
+     "#FFFFFF"
+    ],
+    [
+     "WAS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "He was"
+  },
+  {
+   "t0": 82.08,
+   "t1": 82.28,
+   "text": "TURNING",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TURNING",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "turning"
+  },
+  {
+   "t0": 82.28,
+   "t1": 82.62,
+   "text": "THEM INTO",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THEM",
+     "#FFFFFF"
+    ],
+    [
+     "INTO",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "them into"
+  },
+  {
+   "t0": 82.62,
+   "t1": 82.82,
+   "text": "HIS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HIS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "his"
+  },
+  {
+   "t0": 82.82,
+   "t1": 83.1,
+   "text": "MONSTERS",
+   "key_word": "MONSTERS",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "MONSTERS",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "monster."
+  },
+  {
+   "t0": 83.1,
+   "t1": 83.44,
+   "text": "THEN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THEN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Then"
+  },
+  {
+   "t0": 83.44,
+   "t1": 83.88,
+   "text": "MR GRIMM",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MR",
+     "#FFFFFF"
+    ],
+    [
+     "GRIMM",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Mr. Grimm"
+  },
+  {
+   "t0": 83.88,
+   "t1": 84.48,
+   "text": "WALKED IN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WALKED",
+     "#FFFFFF"
+    ],
+    [
+     "IN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "walked in,"
+  },
+  {
+   "t0": 84.48,
+   "t1": 84.82,
+   "text": "HOLDING A",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HOLDING",
+     "#FFFFFF"
+    ],
+    [
+     "A",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "holding a"
+  },
+  {
+   "t0": 84.82,
+   "t1": 85.24,
+   "text": "BIG GLASS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BIG",
+     "#FFFFFF"
+    ],
+    [
+     "GLASS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "big glass"
+  },
+  {
+   "t0": 85.24,
+   "t1": 85.78,
+   "text": "JAR",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "JAR",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "jar."
+  },
+  {
+   "t0": 85.78,
+   "t1": 85.98,
+   "text": "IT WAS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "IT",
+     "#FFFFFF"
+    ],
+    [
+     "WAS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "It was"
+  },
+  {
+   "t0": 85.98,
+   "t1": 86.22,
+   "text": "GLOWING",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "GLOWING",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "glowing"
+  },
+  {
+   "t0": 86.22,
+   "t1": 86.86,
+   "text": "ORANGE DO",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "ORANGE",
+     "#FFFFFF"
+    ],
+    [
+     "DO",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "orange. Do"
+  },
+  {
+   "t0": 86.86,
+   "t1": 87.06,
+   "text": "YOU KNOW",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "YOU",
+     "#FFFFFF"
+    ],
+    [
+     "KNOW",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "you know"
+  },
+  {
+   "t0": 87.06,
+   "t1": 87.6,
+   "text": "WHAT THIS IS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WHAT",
+     "#FFFFFF"
+    ],
+    [
+     "THIS",
+     "#FFFFFF"
+    ],
+    [
+     "IS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "what this is,"
+  },
+  {
+   "t0": 87.6,
+   "t1": 87.94,
+   "text": "LEO",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "LEO",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Leo?"
+  },
+  {
+   "t0": 87.94,
+   "t1": 88.56,
+   "text": "HE SMILED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HE",
+     "#FFFFFF"
+    ],
+    [
+     "SMILED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "He smiled."
+  },
+  {
+   "t0": 88.56,
+   "t1": 89.44,
+   "text": "IT'S FEAR",
+   "key_word": "FEAR",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "IT'S",
+     "#FFFFFF"
+    ],
+    [
+     "FEAR",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "It's fear."
+  },
+  {
+   "t0": 89.44,
+   "t1": 89.64,
+   "text": "EVERY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "EVERY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Every"
+  },
+  {
+   "t0": 89.64,
+   "t1": 89.88,
+   "text": "SCREAM IN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SCREAM",
+     "#FFFFFF"
+    ],
+    [
+     "IN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "scream in"
+  },
+  {
+   "t0": 89.88,
+   "t1": 90.24,
+   "text": "THIS TOWN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THIS",
+     "#FFFFFF"
+    ],
+    [
+     "TOWN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "this town"
+  },
+  {
+   "t0": 90.24,
+   "t1": 90.7,
+   "text": "ENDS UP",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "ENDS",
+     "#FFFFFF"
+    ],
+    [
+     "UP",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "ends up"
+  },
+  {
+   "t0": 90.7,
+   "t1": 91.4,
+   "text": "RIGHT HERE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "RIGHT",
+     "#FFFFFF"
+    ],
+    [
+     "HERE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "right here."
+  },
+  {
+   "t0": 91.4,
+   "t1": 91.64,
+   "text": "HE DRANK",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HE",
+     "#FFFFFF"
+    ],
+    [
+     "DRANK",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "He drank"
+  },
+  {
+   "t0": 91.64,
+   "t1": 92.08,
+   "text": "FROM IT AND",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "FROM",
+     "#FFFFFF"
+    ],
+    [
+     "IT",
+     "#FFFFFF"
+    ],
+    [
+     "AND",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "from it, and"
+  },
+  {
+   "t0": 92.08,
+   "t1": 92.44,
+   "text": "HIS EYES",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HIS",
+     "#FFFFFF"
+    ],
+    [
+     "EYES",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "his eyes"
+  },
+  {
+   "t0": 92.44,
+   "t1": 92.76,
+   "text": "FLASHED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "FLASHED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "flashed"
+  },
+  {
+   "t0": 92.76,
+   "t1": 93.24,
+   "text": "YELLOW",
+   "key_word": "YELLOW",
+   "key_colour": "yellow",
+   "key_hex": "#FFD21F",
+   "word_colours": [
+    [
+     "YELLOW",
+     "#FFD21F"
+    ]
+   ],
+   "vo_words": "yellow."
+  },
+  {
+   "t0": 93.24,
+   "t1": 93.48,
+   "text": "AND WHOEVER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "AND",
+     "#FFFFFF"
+    ],
+    [
+     "WHOEVER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "And whoever"
+  },
+  {
+   "t0": 93.48,
+   "t1": 93.96,
+   "text": "DRINKS IT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "DRINKS",
+     "#FFFFFF"
+    ],
+    [
+     "IT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "drinks it"
+  },
+  {
+   "t0": 93.96,
+   "t1": 94.32,
+   "text": "BECOMES THE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BECOMES",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "becomes the"
+  },
+  {
+   "t0": 94.32,
+   "t1": 94.52,
+   "text": "MOST",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MOST",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "most"
+  },
+  {
+   "t0": 94.52,
+   "t1": 94.82,
+   "text": "POWERFUL",
+   "key_word": "POWERFUL",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "POWERFUL",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "powerful"
+  },
+  {
+   "t0": 94.82,
+   "t1": 95.28,
+   "text": "THING IN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THING",
+     "#FFFFFF"
+    ],
+    [
+     "IN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "thing in"
+  },
+  {
+   "t0": 95.28,
+   "t1": 95.9,
+   "text": "THIS TOWN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THIS",
+     "#FFFFFF"
+    ],
+    [
+     "TOWN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "this town."
+  },
+  {
+   "t0": 95.9,
+   "t1": 96.1,
+   "text": "THEN HE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THEN",
+     "#FFFFFF"
+    ],
+    [
+     "HE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Then he"
+  },
+  {
+   "t0": 96.1,
+   "t1": 96.36,
+   "text": "THREW A",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THREW",
+     "#FFFFFF"
+    ],
+    [
+     "A",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "threw a"
+  },
+  {
+   "t0": 96.36,
+   "t1": 96.56,
+   "text": "MONSTER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MONSTER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "monster"
+  },
+  {
+   "t0": 96.56,
+   "t1": 97.02,
+   "text": "SUIT AT MY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SUIT",
+     "#FFFFFF"
+    ],
+    [
+     "AT",
+     "#FFFFFF"
+    ],
+    [
+     "MY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "suit at my"
+  },
+  {
+   "t0": 97.02,
+   "t1": 97.38,
+   "text": "FEET",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "FEET",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "feet."
+  },
+  {
+   "t0": 97.38,
+   "t1": 97.88,
+   "text": "PUT IT ON",
+   "key_word": "PUT IT ON",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "PUT",
+     "#E01515"
+    ],
+    [
+     "IT",
+     "#E01515"
+    ],
+    [
+     "ON",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "Put it on!"
+  },
+  {
+   "t0": 97.88,
+   "t1": 98.22,
+   "text": "NOW YOU",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "NOW",
+     "#FFFFFF"
+    ],
+    [
+     "YOU",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Now you"
+  },
+  {
+   "t0": 98.22,
+   "t1": 99.0,
+   "text": "WORK FOR ME",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WORK",
+     "#FFFFFF"
+    ],
+    [
+     "FOR",
+     "#FFFFFF"
+    ],
+    [
+     "ME",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "work for me!"
+  },
+  {
+   "t0": 99.0,
+   "t1": 99.36,
+   "text": "NO!!",
+   "key_word": "NO!!",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "NO!!",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "No!"
+  },
+  {
+   "t0": 99.36,
+   "t1": 99.88,
+   "text": "I SAID HIS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "I",
+     "#FFFFFF"
+    ],
+    [
+     "SAID",
+     "#FFFFFF"
+    ],
+    [
+     "HIS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "I said. His"
+  },
+  {
+   "t0": 99.88,
+   "t1": 100.16,
+   "text": "SMILE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SMILE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "smile"
+  },
+  {
+   "t0": 100.16,
+   "t1": 100.78,
+   "text": "DISAPPEARED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "DISAPPEARED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "disappeared."
+  },
+  {
+   "t0": 100.78,
+   "t1": 101.2,
+   "text": "FINE THEN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "FINE",
+     "#FFFFFF"
+    ],
+    [
+     "THEN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Fine. Then"
+  },
+  {
+   "t0": 101.2,
+   "t1": 101.44,
+   "text": "I'LL GO",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "I'LL",
+     "#FFFFFF"
+    ],
+    [
+     "GO",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "I'll go"
+  },
+  {
+   "t0": 101.44,
+   "t1": 101.72,
+   "text": "TAKE YOUR",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TAKE",
+     "#FFFFFF"
+    ],
+    [
+     "YOUR",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "take your"
+  },
+  {
+   "t0": 101.72,
+   "t1": 101.92,
+   "text": "BROTHER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BROTHER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "brother"
+  },
+  {
+   "t0": 101.92,
+   "t1": 102.5,
+   "text": "INSTEAD",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "INSTEAD",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "instead."
+  },
+  {
+   "t0": 102.5,
+   "t1": 102.8,
+   "text": "HE SET THE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HE",
+     "#FFFFFF"
+    ],
+    [
+     "SET",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "He set the"
+  },
+  {
+   "t0": 102.8,
+   "t1": 103.3,
+   "text": "JAR DOWN AND",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "JAR",
+     "#FFFFFF"
+    ],
+    [
+     "DOWN",
+     "#FFFFFF"
+    ],
+    [
+     "AND",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "jar down and"
+  },
+  {
+   "t0": 103.3,
+   "t1": 103.64,
+   "text": "WALKED TOWARD",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WALKED",
+     "#FFFFFF"
+    ],
+    [
+     "TOWARD",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "walked toward"
+  },
+  {
+   "t0": 103.64,
+   "t1": 104.1,
+   "text": "THE DOOR",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "DOOR",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "the door."
+  },
+  {
+   "t0": 104.1,
+   "t1": 104.78,
+   "text": "NOT MAX I",
+   "key_word": "NOT MAX",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "NOT",
+     "#E01515"
+    ],
+    [
+     "MAX",
+     "#E01515"
+    ],
+    [
+     "I",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Not Max! I"
+  },
+  {
+   "t0": 104.78,
+   "t1": 105.14,
+   "text": "GRABBED THE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "GRABBED",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "grabbed the"
+  },
+  {
+   "t0": 105.14,
+   "t1": 105.92,
+   "text": "JAR AND RAN",
+   "key_word": "RAN",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "JAR",
+     "#FFFFFF"
+    ],
+    [
+     "AND",
+     "#FFFFFF"
+    ],
+    [
+     "RAN",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "jar and ran."
+  },
+  {
+   "t0": 105.92,
+   "t1": 106.18,
+   "text": "GIVE THAT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "GIVE",
+     "#FFFFFF"
+    ],
+    [
+     "THAT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Give that"
+  },
+  {
+   "t0": 106.18,
+   "t1": 107.04,
+   "text": "BACK MISS MR",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BACK",
+     "#FFFFFF"
+    ],
+    [
+     "MISS",
+     "#FFFFFF"
+    ],
+    [
+     "MR",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "back! Mr."
+  },
+  {
+   "t0": 107.04,
+   "t1": 107.5,
+   "text": "GRIM ROARED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "GRIM",
+     "#FFFFFF"
+    ],
+    [
+     "ROARED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Grimm roared."
+  },
+  {
+   "t0": 107.5,
+   "t1": 107.9,
+   "text": "HE CHASED ME",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HE",
+     "#FFFFFF"
+    ],
+    [
+     "CHASED",
+     "#FFFFFF"
+    ],
+    [
+     "ME",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "He chased me"
+  },
+  {
+   "t0": 107.9,
+   "t1": 108.16,
+   "text": "THROUGH THE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THROUGH",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "through the"
+  },
+  {
+   "t0": 108.16,
+   "t1": 108.44,
+   "text": "SHOP",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SHOP",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "shop,"
+  },
+  {
+   "t0": 108.44,
+   "t1": 108.78,
+   "text": "SMASHING",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SMASHING",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "smashing"
+  },
+  {
+   "t0": 108.78,
+   "t1": 109.04,
+   "text": "THROUGH",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THROUGH",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "through"
+  },
+  {
+   "t0": 109.04,
+   "t1": 109.42,
+   "text": "RACKS OF",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "RACKS",
+     "#FFFFFF"
+    ],
+    [
+     "OF",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "racks of"
+  },
+  {
+   "t0": 109.42,
+   "t1": 109.92,
+   "text": "COSTUMES",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "COSTUMES",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "costumes."
+  },
+  {
+   "t0": 109.92,
+   "t1": 110.28,
+   "text": "WITH EVERY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WITH",
+     "#FFFFFF"
+    ],
+    [
+     "EVERY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "With every"
+  },
+  {
+   "t0": 110.28,
+   "t1": 110.76,
+   "text": "STEP HE GOT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "STEP",
+     "#FFFFFF"
+    ],
+    [
+     "HE",
+     "#FFFFFF"
+    ],
+    [
+     "GOT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "step, he got"
+  },
+  {
+   "t0": 110.76,
+   "t1": 111.16,
+   "text": "BIGGER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BIGGER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "bigger."
+  },
+  {
+   "t0": 111.16,
+   "t1": 111.58,
+   "text": "I RAN UP THE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "I",
+     "#FFFFFF"
+    ],
+    [
+     "RAN",
+     "#FFFFFF"
+    ],
+    [
+     "UP",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "I ran up the"
+  },
+  {
+   "t0": 111.58,
+   "t1": 112.08,
+   "text": "STAIRS ALL",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "STAIRS",
+     "#FFFFFF"
+    ],
+    [
+     "ALL",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "stairs, all"
+  },
+  {
+   "t0": 112.08,
+   "t1": 112.36,
+   "text": "THE WAY TO",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "WAY",
+     "#FFFFFF"
+    ],
+    [
+     "TO",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "the way to"
+  },
+  {
+   "t0": 112.36,
+   "t1": 112.6,
+   "text": "ROOF",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "ROOF",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "the roof."
+  },
+  {
+   "t0": 112.6,
+   "t1": 113.6,
+   "text": "DEAD END MR",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "DEAD",
+     "#FFFFFF"
+    ],
+    [
+     "END",
+     "#FFFFFF"
+    ],
+    [
+     "MR",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Dead end! Mr."
+  },
+  {
+   "t0": 113.6,
+   "t1": 113.84,
+   "text": "GRIM BURST",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "GRIM",
+     "#FFFFFF"
+    ],
+    [
+     "BURST",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Grimm burst"
+  },
+  {
+   "t0": 113.84,
+   "t1": 114.12,
+   "text": "THROUGH THE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THROUGH",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "through the"
+  },
+  {
+   "t0": 114.12,
+   "t1": 114.48,
+   "text": "DOOR BEHIND",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "DOOR",
+     "#FFFFFF"
+    ],
+    [
+     "BEHIND",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "door behind"
+  },
+  {
+   "t0": 114.48,
+   "t1": 114.82,
+   "text": "ME",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "ME",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "me."
+  },
+  {
+   "t0": 114.82,
+   "t1": 115.22,
+   "text": "HE WAS HUGE",
+   "key_word": "HUGE",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "HE",
+     "#FFFFFF"
+    ],
+    [
+     "WAS",
+     "#FFFFFF"
+    ],
+    [
+     "HUGE",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "He was huge"
+  },
+  {
+   "t0": 115.22,
+   "t1": 115.96,
+   "text": "NOW GIVE ME",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "NOW",
+     "#FFFFFF"
+    ],
+    [
+     "GIVE",
+     "#FFFFFF"
+    ],
+    [
+     "ME",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "now. Give me"
+  },
+  {
+   "t0": 115.96,
+   "t1": 117.02,
+   "text": "THE JAR BOY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "JAR",
+     "#FFFFFF"
+    ],
+    [
+     "BOY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "the jar, boy!"
+  },
+  {
+   "t0": 117.02,
+   "t1": 117.6,
+   "text": "HE GROWLED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HE",
+     "#FFFFFF"
+    ],
+    [
+     "GROWLED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "He growled."
+  },
+  {
+   "t0": 117.6,
+   "t1": 117.94,
+   "text": "IF I GAVE IT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "IF",
+     "#FFFFFF"
+    ],
+    [
+     "I",
+     "#FFFFFF"
+    ],
+    [
+     "GAVE",
+     "#FFFFFF"
+    ],
+    [
+     "IT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "If I gave it"
+  },
+  {
+   "t0": 117.94,
+   "t1": 118.26,
+   "text": "BACK",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BACK",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "back,"
+  },
+  {
+   "t0": 118.26,
+   "t1": 118.5,
+   "text": "HE'D TAKE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HE'D",
+     "#FFFFFF"
+    ],
+    [
+     "TAKE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "he'd take"
+  },
+  {
+   "t0": 118.5,
+   "t1": 119.2,
+   "text": "MAX SO I DID",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MAX",
+     "#FFFFFF"
+    ],
+    [
+     "SO",
+     "#FFFFFF"
+    ],
+    [
+     "I",
+     "#FFFFFF"
+    ],
+    [
+     "DID",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Max. So I did"
+  },
+  {
+   "t0": 119.2,
+   "t1": 119.48,
+   "text": "THE ONLY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "ONLY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "the only"
+  },
+  {
+   "t0": 119.48,
+   "t1": 119.8,
+   "text": "THING I",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THING",
+     "#FFFFFF"
+    ],
+    [
+     "I",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "thing I"
+  },
+  {
+   "t0": 119.8,
+   "t1": 120.12,
+   "text": "COULD",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "COULD",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "could."
+  },
+  {
+   "t0": 120.12,
+   "t1": 120.7,
+   "text": "I DRANK IT",
+   "key_word": "I DRANK IT",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "I",
+     "#E01515"
+    ],
+    [
+     "DRANK",
+     "#E01515"
+    ],
+    [
+     "IT",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "I drank it."
+  },
+  {
+   "t0": 120.7,
+   "t1": 121.22,
+   "text": "EVERY LAST",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "EVERY",
+     "#FFFFFF"
+    ],
+    [
+     "LAST",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Every last"
+  },
+  {
+   "t0": 121.22,
+   "t1": 121.76,
+   "text": "DROP",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "DROP",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "drop,"
+  },
+  {
+   "t0": 121.76,
+   "t1": 121.96,
+   "text": "POWER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "POWER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "power"
+  },
+  {
+   "t0": 121.96,
+   "t1": 122.2,
+   "text": "RUSHED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "RUSHED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "rushed"
+  },
+  {
+   "t0": 122.2,
+   "t1": 122.52,
+   "text": "THROUGH MY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THROUGH",
+     "#FFFFFF"
+    ],
+    [
+     "MY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "through my"
+  },
+  {
+   "t0": 122.52,
+   "t1": 123.2,
+   "text": "BODY COLD",
+   "key_word": "COLD",
+   "key_colour": "cyan",
+   "key_hex": "#3FD8FF",
+   "word_colours": [
+    [
+     "BODY",
+     "#FFFFFF"
+    ],
+    [
+     "COLD",
+     "#3FD8FF"
+    ]
+   ],
+   "vo_words": "body. Cold."
+  },
+  {
+   "t0": 123.2,
+   "t1": 123.9,
+   "text": "BURNING",
+   "key_word": "BURNING",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "BURNING",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "",
+   "sfx": true
+  },
+  {
+   "t0": 123.96,
+   "t1": 124.2,
+   "text": "STRONGER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "STRONGER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Stronger"
+  },
+  {
+   "t0": 124.2,
+   "t1": 124.52,
+   "text": "THAN ANYTHING",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THAN",
+     "#FFFFFF"
+    ],
+    [
+     "ANYTHING",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "than anything"
+  },
+  {
+   "t0": 124.52,
+   "t1": 124.94,
+   "text": "I'D EVER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "I'D",
+     "#FFFFFF"
+    ],
+    [
+     "EVER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "I'd ever"
+  },
+  {
+   "t0": 124.94,
+   "t1": 125.36,
+   "text": "FELT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "FELT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "felt."
+  },
+  {
+   "t0": 125.36,
+   "t1": 125.74,
+   "text": "MR GRIMM",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MR",
+     "#FFFFFF"
+    ],
+    [
+     "GRIMM",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Mr. Grimm"
+  },
+  {
+   "t0": 125.74,
+   "t1": 126.2,
+   "text": "SCREAMED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SCREAMED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "screamed."
+  },
+  {
+   "t0": 126.2,
+   "t1": 126.72,
+   "text": "WITHOUT THE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WITHOUT",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Without the"
+  },
+  {
+   "t0": 126.72,
+   "t1": 127.18,
+   "text": "FEAR HE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "FEAR",
+     "#FFFFFF"
+    ],
+    [
+     "HE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "fear he"
+  },
+  {
+   "t0": 127.18,
+   "t1": 127.42,
+   "text": "STARTED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "STARTED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "started"
+  },
+  {
+   "t0": 127.42,
+   "t1": 127.76,
+   "text": "SHRINKING",
+   "key_word": "SHRINKING",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "SHRINKING",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "shrinking"
+  },
+  {
+   "t0": 127.76,
+   "t1": 128.24,
+   "text": "HIS HUMAN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HIS",
+     "#FFFFFF"
+    ],
+    [
+     "HUMAN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "his human"
+  },
+  {
+   "t0": 128.24,
+   "t1": 128.74,
+   "text": "FACE SLID",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "FACE",
+     "#FFFFFF"
+    ],
+    [
+     "SLID",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "face slid"
+  },
+  {
+   "t0": 128.74,
+   "t1": 129.2,
+   "text": "OFF AND FELL",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "OFF",
+     "#FFFFFF"
+    ],
+    [
+     "AND",
+     "#FFFFFF"
+    ],
+    [
+     "FELL",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "off and fell"
+  },
+  {
+   "t0": 129.2,
+   "t1": 129.4,
+   "text": "TO THE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TO",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "to the"
+  },
+  {
+   "t0": 129.4,
+   "t1": 129.66,
+   "text": "GROUND",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "GROUND",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "ground"
+  },
+  {
+   "t0": 129.66,
+   "t1": 130.04,
+   "text": "UNDERNEATH",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "UNDERNEATH",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "underneath"
+  },
+  {
+   "t0": 130.04,
+   "t1": 130.46,
+   "text": "WAS YELLOW",
+   "key_word": "YELLOW",
+   "key_colour": "yellow",
+   "key_hex": "#FFD21F",
+   "word_colours": [
+    [
+     "WAS",
+     "#FFFFFF"
+    ],
+    [
+     "YELLOW",
+     "#FFD21F"
+    ]
+   ],
+   "vo_words": "was yellow"
+  },
+  {
+   "t0": 130.46,
+   "t1": 130.82,
+   "text": "SKIN",
+   "key_word": "SKIN",
+   "key_colour": "yellow",
+   "key_hex": "#FFD21F",
+   "word_colours": [
+    [
+     "SKIN",
+     "#FFD21F"
+    ]
+   ],
+   "vo_words": "skin"
+  },
+  {
+   "t0": 130.82,
+   "t1": 131.56,
+   "text": "YELLOW EYES",
+   "key_word": "YELLOW EYES",
+   "key_colour": "yellow",
+   "key_hex": "#FFD21F",
+   "word_colours": [
+    [
+     "YELLOW",
+     "#FFD21F"
+    ],
+    [
+     "EYES",
+     "#FFD21F"
+    ]
+   ],
+   "vo_words": "Yellow eyes"
+  },
+  {
+   "t0": 131.56,
+   "t1": 131.94,
+   "text": "AND SHARP",
+   "key_word": "SHARP",
+   "key_colour": "yellow",
+   "key_hex": "#FFD21F",
+   "word_colours": [
+    [
+     "AND",
+     "#FFFFFF"
+    ],
+    [
+     "SHARP",
+     "#FFD21F"
+    ]
+   ],
+   "vo_words": "and sharp"
+  },
+  {
+   "t0": 131.94,
+   "t1": 132.2,
+   "text": "TEETH",
+   "key_word": "TEETH",
+   "key_colour": "yellow",
+   "key_hex": "#FFD21F",
+   "word_colours": [
+    [
+     "TEETH",
+     "#FFD21F"
+    ]
+   ],
+   "vo_words": "teeth"
+  },
+  {
+   "t0": 132.2,
+   "t1": 132.56,
+   "text": "AND HE WAS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "AND",
+     "#FFFFFF"
+    ],
+    [
+     "HE",
+     "#FFFFFF"
+    ],
+    [
+     "WAS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "and he was"
+  },
+  {
+   "t0": 132.56,
+   "t1": 132.76,
+   "text": "GETTING",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "GETTING",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "getting"
+  },
+  {
+   "t0": 132.76,
+   "t1": 133.02,
+   "text": "WEAKER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WEAKER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "weaker"
+  },
+  {
+   "t0": 133.02,
+   "t1": 133.68,
+   "text": "OLDER UNTIL",
+   "key_word": "OLDER",
+   "key_colour": "grey",
+   "key_hex": "#A8A8A8",
+   "word_colours": [
+    [
+     "OLDER",
+     "#A8A8A8"
+    ],
+    [
+     "UNTIL",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "older until"
+  },
+  {
+   "t0": 133.68,
+   "t1": 134.14,
+   "text": "HE WAS JUST A",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HE",
+     "#FFFFFF"
+    ],
+    [
+     "WAS",
+     "#FFFFFF"
+    ],
+    [
+     "JUST",
+     "#FFFFFF"
+    ],
+    [
+     "A",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "he was just a"
+  },
+  {
+   "t0": 134.14,
+   "t1": 134.4,
+   "text": "TINY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TINY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "tiny"
+  },
+  {
+   "t0": 134.4,
+   "t1": 135.0,
+   "text": "SHAKING OLD",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SHAKING",
+     "#FFFFFF"
+    ],
+    [
+     "OLD",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "shaking old"
+  },
+  {
+   "t0": 135.0,
+   "t1": 135.5,
+   "text": "MONSTER ON",
+   "key_word": "MONSTER",
+   "key_colour": "yellow",
+   "key_hex": "#FFD21F",
+   "word_colours": [
+    [
+     "MONSTER",
+     "#FFD21F"
+    ],
+    [
+     "ON",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "monster on"
+  },
+  {
+   "t0": 135.5,
+   "t1": 135.84,
+   "text": "THE FLOOR",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "FLOOR",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "the floor"
+  },
+  {
+   "t0": 135.84,
+   "t1": 136.62,
+   "text": "PLEASE HE",
+   "key_word": "PLEASE",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "PLEASE",
+     "#E01515"
+    ],
+    [
+     "HE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Please he"
+  },
+  {
+   "t0": 136.62,
+   "t1": 136.86,
+   "text": "BEGGED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BEGGED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "begged"
+  },
+  {
+   "t0": 136.86,
+   "t1": 137.6,
+   "text": "GIVE IT BACK",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "GIVE",
+     "#FFFFFF"
+    ],
+    [
+     "IT",
+     "#FFFFFF"
+    ],
+    [
+     "BACK",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "give it back."
+  },
+  {
+   "t0": 137.6,
+   "t1": 137.84,
+   "text": "I WALKED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "I",
+     "#FFFFFF"
+    ],
+    [
+     "WALKED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "I walked"
+  },
+  {
+   "t0": 137.84,
+   "t1": 138.04,
+   "text": "BACK",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BACK",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "back"
+  },
+  {
+   "t0": 138.04,
+   "t1": 138.42,
+   "text": "DOWNSTAIRS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "DOWNSTAIRS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "downstairs."
+  },
+  {
+   "t0": 138.42,
+   "t1": 138.88,
+   "text": "THE KIDS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "KIDS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "The kids"
+  },
+  {
+   "t0": 138.88,
+   "t1": 139.14,
+   "text": "WERE ALL",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WERE",
+     "#FFFFFF"
+    ],
+    [
+     "ALL",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "were all"
+  },
+  {
+   "t0": 139.14,
+   "t1": 139.58,
+   "text": "STARING AT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "STARING",
+     "#FFFFFF"
+    ],
+    [
+     "AT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "staring at"
+  },
+  {
+   "t0": 139.58,
+   "t1": 140.12,
+   "text": "ME SCARED",
+   "key_word": "SCARED",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "ME",
+     "#FFFFFF"
+    ],
+    [
+     "SCARED",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "me scared"
+  },
+  {
+   "t0": 140.12,
+   "t1": 140.7,
+   "text": "I CAME HERE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "I",
+     "#FFFFFF"
+    ],
+    [
+     "CAME",
+     "#FFFFFF"
+    ],
+    [
+     "HERE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "I came here"
+  },
+  {
+   "t0": 140.7,
+   "t1": 141.06,
+   "text": "TO SET THEM",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TO",
+     "#FFFFFF"
+    ],
+    [
+     "SET",
+     "#FFFFFF"
+    ],
+    [
+     "THEM",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "to set them"
+  },
+  {
+   "t0": 141.06,
+   "t1": 141.28,
+   "text": "FREE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "FREE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "free,"
+  },
+  {
+   "t0": 141.28,
+   "t1": 141.7,
+   "text": "BUT I COULD",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BUT",
+     "#FFFFFF"
+    ],
+    [
+     "I",
+     "#FFFFFF"
+    ],
+    [
+     "COULD",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "but I could"
+  },
+  {
+   "t0": 141.7,
+   "t1": 142.14,
+   "text": "FEEL THEIR",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "FEEL",
+     "#FFFFFF"
+    ],
+    [
+     "THEIR",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "feel their"
+  },
+  {
+   "t0": 142.14,
+   "t1": 142.42,
+   "text": "FEAR",
+   "key_word": "FEAR",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "FEAR",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "fear"
+  },
+  {
+   "t0": 142.42,
+   "t1": 142.72,
+   "text": "AND IT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "AND",
+     "#FFFFFF"
+    ],
+    [
+     "IT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "and it"
+  },
+  {
+   "t0": 142.72,
+   "t1": 143.3,
+   "text": "TASTED SO",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TASTED",
+     "#FFFFFF"
+    ],
+    [
+     "SO",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "tasted so"
+  },
+  {
+   "t0": 143.3,
+   "t1": 143.58,
+   "text": "GOOD",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "GOOD",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "good"
+  },
+  {
+   "t0": 143.58,
+   "t1": 143.8,
+   "text": "I",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "I",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "I"
+  },
+  {
+   "t0": 143.8,
+   "t1": 144.26,
+   "text": "WENT BACK UP",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WENT",
+     "#FFFFFF"
+    ],
+    [
+     "BACK",
+     "#FFFFFF"
+    ],
+    [
+     "UP",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "went back up"
+  },
+  {
+   "t0": 144.26,
+   "t1": 144.62,
+   "text": "PICKED UP A",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "PICKED",
+     "#FFFFFF"
+    ],
+    [
+     "UP",
+     "#FFFFFF"
+    ],
+    [
+     "A",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "picked up a"
+  },
+  {
+   "t0": 144.62,
+   "t1": 144.84,
+   "text": "MONSTER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MONSTER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "monster"
+  },
+  {
+   "t0": 144.84,
+   "t1": 145.34,
+   "text": "SUIT AND",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SUIT",
+     "#FFFFFF"
+    ],
+    [
+     "AND",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "suit and"
+  },
+  {
+   "t0": 145.34,
+   "t1": 145.82,
+   "text": "THREW IT AT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THREW",
+     "#FFFFFF"
+    ],
+    [
+     "IT",
+     "#FFFFFF"
+    ],
+    [
+     "AT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "threw it at"
+  },
+  {
+   "t0": 145.82,
+   "t1": 146.12,
+   "text": "MR GRIMM",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MR",
+     "#FFFFFF"
+    ],
+    [
+     "GRIMM",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "mr. Grimm"
+  },
+  {
+   "t0": 146.12,
+   "t1": 146.9,
+   "text": "PUT IT ON I",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "PUT",
+     "#FFFFFF"
+    ],
+    [
+     "IT",
+     "#FFFFFF"
+    ],
+    [
+     "ON",
+     "#FFFFFF"
+    ],
+    [
+     "I",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "put it on I"
+  },
+  {
+   "t0": 146.9,
+   "t1": 147.7,
+   "text": "NOW YOU WORK",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "NOW",
+     "#FFFFFF"
+    ],
+    [
+     "YOU",
+     "#FFFFFF"
+    ],
+    [
+     "WORK",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "said now you work"
+  },
+  {
+   "t0": 147.7,
+   "t1": 148.08,
+   "text": "FOR ME",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "FOR",
+     "#FFFFFF"
+    ],
+    [
+     "ME",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "for me"
+  },
+  {
+   "t0": 148.08,
+   "t1": 148.5,
+   "text": "HE CRAWLED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HE",
+     "#FFFFFF"
+    ],
+    [
+     "CRAWLED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "He crawled"
+  },
+  {
+   "t0": 148.5,
+   "t1": 148.78,
+   "text": "INTO THE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "INTO",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "into the"
+  },
+  {
+   "t0": 148.78,
+   "t1": 148.98,
+   "text": "SUIT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SUIT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "suit"
+  },
+  {
+   "t0": 148.98,
+   "t1": 149.36,
+   "text": "SHAKING",
+   "key_word": "SHAKING",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "SHAKING",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "shaking"
+  },
+  {
+   "t0": 149.36,
+   "t1": 149.7,
+   "text": "AND HE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "AND",
+     "#FFFFFF"
+    ],
+    [
+     "HE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "and he"
+  },
+  {
+   "t0": 149.7,
+   "t1": 150.0,
+   "text": "WALKED OUT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "WALKED",
+     "#FFFFFF"
+    ],
+    [
+     "OUT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "walked out"
+  },
+  {
+   "t0": 150.0,
+   "t1": 150.36,
+   "text": "THE DOOR TO",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "DOOR",
+     "#FFFFFF"
+    ],
+    [
+     "TO",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "the door to"
+  },
+  {
+   "t0": 150.36,
+   "t1": 150.9,
+   "text": "SCARE KIDS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SCARE",
+     "#FFFFFF"
+    ],
+    [
+     "KIDS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "scare kids"
+  },
+  {
+   "t0": 150.9,
+   "t1": 151.46,
+   "text": "JUST LIKE HE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "JUST",
+     "#FFFFFF"
+    ],
+    [
+     "LIKE",
+     "#FFFFFF"
+    ],
+    [
+     "HE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Just like he"
+  },
+  {
+   "t0": 151.46,
+   "t1": 151.92,
+   "text": "MADE US DO",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MADE",
+     "#FFFFFF"
+    ],
+    [
+     "US",
+     "#FFFFFF"
+    ],
+    [
+     "DO",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "made us do"
+  },
+  {
+   "t0": 151.92,
+   "t1": 152.2,
+   "text": "THEN I",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THEN",
+     "#FFFFFF"
+    ],
+    [
+     "I",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "then I"
+  },
+  {
+   "t0": 152.2,
+   "t1": 152.46,
+   "text": "PICKED UP",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "PICKED",
+     "#FFFFFF"
+    ],
+    [
+     "UP",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "picked up"
+  },
+  {
+   "t0": 152.46,
+   "t1": 152.76,
+   "text": "HIS HUMAN",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HIS",
+     "#FFFFFF"
+    ],
+    [
+     "HUMAN",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "his human"
+  },
+  {
+   "t0": 152.76,
+   "t1": 153.3,
+   "text": "FACE OFF THE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "FACE",
+     "#FFFFFF"
+    ],
+    [
+     "OFF",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "face off the"
+  },
+  {
+   "t0": 153.3,
+   "t1": 153.54,
+   "text": "FLOOR",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "FLOOR",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "floor"
+  },
+  {
+   "t0": 153.54,
+   "t1": 154.14,
+   "text": "AND PUT IT ON",
+   "key_word": "PUT IT ON",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "AND",
+     "#FFFFFF"
+    ],
+    [
+     "PUT",
+     "#E01515"
+    ],
+    [
+     "IT",
+     "#E01515"
+    ],
+    [
+     "ON",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "and put it on"
+  },
+  {
+   "t0": 154.14,
+   "t1": 154.52,
+   "text": "THE NEXT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "NEXT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "the next"
+  },
+  {
+   "t0": 154.52,
+   "t1": 154.78,
+   "text": "MORNING",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MORNING",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "morning"
+  },
+  {
+   "t0": 154.78,
+   "t1": 155.24,
+   "text": "THE WHOLE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "WHOLE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "The whole"
+  },
+  {
+   "t0": 155.24,
+   "t1": 155.8,
+   "text": "TOWN LINED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TOWN",
+     "#FFFFFF"
+    ],
+    [
+     "LINED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "town lined"
+  },
+  {
+   "t0": 155.8,
+   "t1": 156.2,
+   "text": "UP OUTSIDE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "UP",
+     "#FFFFFF"
+    ],
+    [
+     "OUTSIDE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "up outside"
+  },
+  {
+   "t0": 156.2,
+   "t1": 156.56,
+   "text": "THE SHOP",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "THE",
+     "#FFFFFF"
+    ],
+    [
+     "SHOP",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "the shop"
+  },
+  {
+   "t0": 156.56,
+   "t1": 156.9,
+   "text": "AND AT THE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "AND",
+     "#FFFFFF"
+    ],
+    [
+     "AT",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "and at the"
+  },
+  {
+   "t0": 156.9,
+   "t1": 157.16,
+   "text": "FRONT OF THE",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "FRONT",
+     "#FFFFFF"
+    ],
+    [
+     "OF",
+     "#FFFFFF"
+    ],
+    [
+     "THE",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "front of the"
+  },
+  {
+   "t0": 157.16,
+   "t1": 157.58,
+   "text": "LINE WAS A",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "LINE",
+     "#FFFFFF"
+    ],
+    [
+     "WAS",
+     "#FFFFFF"
+    ],
+    [
+     "A",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "line was a"
+  },
+  {
+   "t0": 157.58,
+   "t1": 157.94,
+   "text": "LITTLE BOY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "LITTLE",
+     "#FFFFFF"
+    ],
+    [
+     "BOY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "little boy"
+  },
+  {
+   "t0": 157.94,
+   "t1": 158.32,
+   "text": "IN A PUMPKIN",
+   "key_word": "PUMPKIN",
+   "key_colour": "orange",
+   "key_hex": "#FF8A1C",
+   "word_colours": [
+    [
+     "IN",
+     "#FFFFFF"
+    ],
+    [
+     "A",
+     "#FFFFFF"
+    ],
+    [
+     "PUMPKIN",
+     "#FF8A1C"
+    ]
+   ],
+   "vo_words": "in a pumpkin"
+  },
+  {
+   "t0": 158.32,
+   "t1": 159.12,
+   "text": "COSTUME MAX",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "COSTUME",
+     "#FFFFFF"
+    ],
+    [
+     "MAX",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "costume max"
+  },
+  {
+   "t0": 159.12,
+   "t1": 159.62,
+   "text": "HIS EYES",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HIS",
+     "#FFFFFF"
+    ],
+    [
+     "EYES",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "His eyes"
+  },
+  {
+   "t0": 159.62,
+   "t1": 159.98,
+   "text": "WERE RED",
+   "key_word": "RED",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "WERE",
+     "#FFFFFF"
+    ],
+    [
+     "RED",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "were red"
+  },
+  {
+   "t0": 159.98,
+   "t1": 160.46,
+   "text": "FROM CRYING",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "FROM",
+     "#FFFFFF"
+    ],
+    [
+     "CRYING",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "from crying"
+  },
+  {
+   "t0": 160.46,
+   "t1": 160.9,
+   "text": "MISTER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "MISTER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "mr."
+  },
+  {
+   "t0": 160.9,
+   "t1": 161.5,
+   "text": "HE SAID MY",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HE",
+     "#FFFFFF"
+    ],
+    [
+     "SAID",
+     "#FFFFFF"
+    ],
+    [
+     "MY",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "He said my"
+  },
+  {
+   "t0": 161.5,
+   "t1": 161.86,
+   "text": "BIG BROTHER",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "BIG",
+     "#FFFFFF"
+    ],
+    [
+     "BROTHER",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "big brother"
+  },
+  {
+   "t0": 161.86,
+   "t1": 162.26,
+   "text": "GOT TAKEN",
+   "key_word": "TAKEN",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "GOT",
+     "#FFFFFF"
+    ],
+    [
+     "TAKEN",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "got taken"
+  },
+  {
+   "t0": 162.26,
+   "t1": 162.7,
+   "text": "LAST NIGHT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "LAST",
+     "#FFFFFF"
+    ],
+    [
+     "NIGHT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "last night."
+  },
+  {
+   "t0": 162.7,
+   "t1": 162.94,
+   "text": "HAVE YOU",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HAVE",
+     "#FFFFFF"
+    ],
+    [
+     "YOU",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Have you"
+  },
+  {
+   "t0": 162.94,
+   "t1": 163.36,
+   "text": "SEEN HIM?",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SEEN",
+     "#FFFFFF"
+    ],
+    [
+     "HIM?",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "seen him?"
+  },
+  {
+   "t0": 163.36,
+   "t1": 163.68,
+   "text": "HIS NAME IS",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "HIS",
+     "#FFFFFF"
+    ],
+    [
+     "NAME",
+     "#FFFFFF"
+    ],
+    [
+     "IS",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "His name is"
+  },
+  {
+   "t0": 163.68,
+   "t1": 163.92,
+   "text": "LEO",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "LEO",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "Leo"
+  },
+  {
+   "t0": 163.92,
+   "t1": 164.4,
+   "text": "I LEANED",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "I",
+     "#FFFFFF"
+    ],
+    [
+     "LEANED",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "I leaned"
+  },
+  {
+   "t0": 164.4,
+   "t1": 165.12,
+   "text": "DOWN AND",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "DOWN",
+     "#FFFFFF"
+    ],
+    [
+     "AND",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "down and"
+  },
+  {
+   "t0": 165.12,
+   "t1": 165.88,
+   "text": "SMILED LEO",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "SMILED",
+     "#FFFFFF"
+    ],
+    [
+     "LEO",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "smiled Leo."
+  },
+  {
+   "t0": 165.88,
+   "t1": 166.58,
+   "text": "I SAID HE'S",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "I",
+     "#FFFFFF"
+    ],
+    [
+     "SAID",
+     "#FFFFFF"
+    ],
+    [
+     "HE'S",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "I said he's"
+  },
+  {
+   "t0": 166.58,
+   "t1": 166.82,
+   "text": "GONE",
+   "key_word": "GONE",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "GONE",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "gone"
+  },
+  {
+   "t0": 166.82,
+   "t1": 167.24,
+   "text": "AND IF YOU",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "AND",
+     "#FFFFFF"
+    ],
+    [
+     "IF",
+     "#FFFFFF"
+    ],
+    [
+     "YOU",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "And if you"
+  },
+  {
+   "t0": 167.24,
+   "t1": 167.46,
+   "text": "DON'T WANT",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "DON'T",
+     "#FFFFFF"
+    ],
+    [
+     "WANT",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "don't want"
+  },
+  {
+   "t0": 167.46,
+   "t1": 167.8,
+   "text": "TO BECOME A",
+   "key_word": "",
+   "key_colour": "white",
+   "key_hex": "#FFFFFF",
+   "word_colours": [
+    [
+     "TO",
+     "#FFFFFF"
+    ],
+    [
+     "BECOME",
+     "#FFFFFF"
+    ],
+    [
+     "A",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "to become a"
+  },
+  {
+   "t0": 167.8,
+   "t1": 168.3,
+   "text": "MONSTER TOO",
+   "key_word": "MONSTER",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "MONSTER",
+     "#E01515"
+    ],
+    [
+     "TOO",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "monster too,"
+  },
+  {
+   "t0": 168.3,
+   "t1": 168.78,
+   "text": "LIKE AND",
+   "key_word": "LIKE",
+   "key_colour": "cyan",
+   "key_hex": "#3FD8FF",
+   "word_colours": [
+    [
+     "LIKE",
+     "#3FD8FF"
+    ],
+    [
+     "AND",
+     "#FFFFFF"
+    ]
+   ],
+   "vo_words": "like and"
+  },
+  {
+   "t0": 168.78,
+   "t1": 169.383,
+   "text": "SUBSCRIBE",
+   "key_word": "SUBSCRIBE",
+   "key_colour": "red",
+   "key_hex": "#E01515",
+   "word_colours": [
+    [
+     "SUBSCRIBE",
+     "#E01515"
+    ]
+   ],
+   "vo_words": "subscribe"
+  }
+ ]
+}

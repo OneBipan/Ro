@@ -1,0 +1,85 @@
+name: studio
+# One job folder in, one finished video out. Every tool is installed here, on GitHub's machines.
+on:
+  workflow_dispatch:
+    inputs:
+      job:    {description: "job folder under jobs/", default: "halloween20"}
+      shards: {description: "parallel render machines", default: "4"}
+permissions: {contents: read}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs: {ranges: "${{ steps.r.outputs.ranges }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22", cache: npm, cache-dependency-path: studio/package.json}
+      - run: cd studio && npm install --no-audit --no-fund
+      - name: fonts (OFL, Google Fonts repo)
+        run: |
+          mkdir -p studio/fonts; cd studio/fonts
+          B=https://raw.githubusercontent.com/google/fonts/main/ofl
+          curl -fsSL -o Montserrat.ttf "$B/montserrat/Montserrat%5Bwght%5D.ttf"
+          curl -fsSL -o Creepster-Regular.ttf "$B/creepster/Creepster-Regular.ttf"
+          curl -fsSL -o BebasNeue-Regular.ttf "$B/bebasneue/BebasNeue-Regular.ttf"
+          ls -la
+      - run: node studio/tools/build.mjs jobs/${{ inputs.job }} build/${{ inputs.job }}
+      - name: lint (hyperframes check)
+        run: cd build/${{ inputs.job }} && npx --prefix ../../studio hyperframes check --json > ../check.json 2>&1 || true; tail -c 3000 ../check.json
+      - id: r
+        name: shard ranges
+        run: |
+          python3 - <<'P' >> $GITHUB_OUTPUT
+          import json; j=json.load(open("jobs/${{ inputs.job }}/job.json")); n=int("${{ inputs.shards }}"); D=j["duration"]; fps=j["fps"]
+          fr=round(D*fps); cuts=[round(fr*i/n) for i in range(n+1)]
+          print("ranges="+json.dumps([{"i":i,"s":cuts[i]/fps,"e":cuts[i+1]/fps} for i in range(n)]))
+          P
+      - uses: actions/upload-artifact@v4
+        with: {name: build, path: "build/", retention-days: 3}
+  render:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy: {fail-fast: false, matrix: {r: "${{ fromJson(needs.build.outputs.ranges) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: studio}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22", cache: npm, cache-dependency-path: studio/package.json}
+      - run: cd studio && npm install --no-audit --no-fund
+      - uses: actions/cache@v4
+        with: {path: ~/chs, key: chrome-headless-shell-v1}
+      - name: browser + ffmpeg
+        run: |
+          [ -d ~/chs/chrome-headless-shell ] || npx -y @puppeteer/browsers install chrome-headless-shell@stable --path ~/chs > /dev/null
+          B=$(ls -d ~/chs/chrome-headless-shell/*/*/chrome-headless-shell | head -1); echo "HYPERFRAMES_BROWSER_PATH=$B" >> $GITHUB_ENV
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+      - uses: actions/download-artifact@v4
+        with: {name: build, path: build}
+      - name: render shard ${{ matrix.r.i }} (${{ matrix.r.s }}-${{ matrix.r.e }} s)
+        run: |
+          cd build/${{ inputs.job }}
+          t0=$(date +%s)
+          npx --prefix ../../studio hyperframes render --output ../../shard_${{ matrix.r.i }}.mp4 --start ${{ matrix.r.s }} --end ${{ matrix.r.e }} --quality delivery --workers auto --no-browser-gpu > ../../render_${{ matrix.r.i }}.log 2>&1 || { tail -60 ../../render_${{ matrix.r.i }}.log; exit 1; }
+          echo "WALL=$(( $(date +%s) - t0 ))" | tee -a ../../render_${{ matrix.r.i }}.log
+          grep -E "ENGINE_FAIL|pageerror|Uncaught|capture [0-9]" ../../render_${{ matrix.r.i }}.log | head -20 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "shard-${{ matrix.r.i }}", path: "shard_${{ matrix.r.i }}.mp4\nrender_${{ matrix.r.i }}.log", retention-days: 3}
+  join:
+    needs: [build, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "shard-*", merge-multiple: true, path: shards}
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null && pip install -q numpy
+      - name: join shards
+        run: |
+          ls shards/*.mp4 | sort -V | sed "s/^/file '/; s/$/'/" > list.txt; cat list.txt
+          mkdir -p out; ffmpeg -v error -f concat -safe 0 -i list.txt -c copy -movflags +faststart out/${{ inputs.job }}.mp4
+          for f in shards/render_*.log; do grep -h "WALL=" $f; done
+      - name: QA
+        run: python3 studio/tools/qa.py out/${{ inputs.job }}.mp4 jobs/${{ inputs.job }} out/qa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "${{ inputs.job }}-final", path: "out/", retention-days: 14}
