@@ -1,13 +1,19 @@
 {
-  "name": "halloween20",
-  "title": "Halloween replica, first 20 seconds (three.js)",
-  "duration": 20.0,
-  "fps": 30,
-  "width": 1080,
-  "height": 1920,
-  "film": "film.js",
-  "captions": {"chunks": "data/captions.json", "words": "data/words.json", "y": 0.63, "size": 118},
-  "audio": null,
-  "shards": 4,
-  "notes": "Voice is third-party (Ryex) and stays out of this public repo. Audio is muxed outside GitHub until a private key exists."
+ "name": "halloween20",
+ "title": "Halloween replica, first 20 seconds (three.js)",
+ "duration": 20.0,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "film": "film.js",
+ "captions": {
+  "chunks": "data/captions.json",
+  "words": "data/words.json",
+  "y": 0.63,
+  "size": 118
+ },
+ "audio": "private/voice20.mp3",
+ "shards": 4,
+ "notes": "User OK (2026-12-19) to keep test reference stills + 20 s voice in this public repo.",
+ "reference": "ref"
 }

@@ -65,9 +65,32 @@ jobs:
           npx --prefix ../../studio hyperframes render --output ../../preview.mp4 --quality draft --workers auto --no-browser-gpu > ../../preview.log 2>&1 || { tail -60 ../../preview.log; exit 1; }
       - name: preview gate (exposure + framing)
         run: python3 studio/tools/preview_qa.py preview.mp4 preview.log build/${{ inputs.job }}_preview/preview.json preview_qa || [ "${{ inputs.force }}" = "true" ]
+      - name: match the reference (colour + light per shot), then rebuild graded
+        run: |
+          pip install -q pillow
+          REF=$(python3 -c "import json;print(json.load(open('jobs/${{ inputs.job }}/job.json')).get('reference') or '')")
+          mkdir -p learned
+          if [ -n "$REF" ]; then
+            python3 studio/tools/refmatch.py preview.mp4 build/${{ inputs.job }}_preview/preview.json jobs/${{ inputs.job }}/$REF jobs/${{ inputs.job }} match_before --apply
+            # install node deps for the rebuild (fonts came with the build artifact)
+            cp -r build/${{ inputs.job }}/assets/fonts studio/fonts
+            node studio/tools/build.mjs jobs/${{ inputs.job }} build/${{ inputs.job }}
+            node studio/tools/build.mjs jobs/${{ inputs.job }} build/${{ inputs.job }}_preview preview
+            cd build/${{ inputs.job }}_preview && npx --prefix ../../studio hyperframes render --output ../../preview2.mp4 --quality draft --workers auto --no-browser-gpu > ../../preview2.log 2>&1; cd ../..
+            python3 studio/tools/refmatch.py preview2.mp4 build/${{ inputs.job }}_preview/preview.json jobs/${{ inputs.job }}/$REF jobs/${{ inputs.job }} match_after
+            cp jobs/${{ inputs.job }}/grade.json match_after/match.json learned/
+            echo "BEFORE $(python3 -c "import json;d=json.load(open('match_before/match.json'));print(d['mean_ssim'],d['mean_dE'])")  AFTER $(python3 -c "import json;d=json.load(open('match_after/match.json'));print(d['mean_ssim'],d['mean_dE'])")"
+            python3 studio/tools/learned.py preview2.log learned
+          else
+            python3 studio/tools/learned.py preview.log learned
+          fi
+      - uses: actions/upload-artifact@v4
+        with: {name: build-final, path: "build/${{ inputs.job }}/", retention-days: 3}
+      - uses: actions/upload-artifact@v4
+        with: {name: learned, path: "learned/", retention-days: 30}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: preview, path: "preview_qa/\npreview.mp4\npreview.log", retention-days: 7}
+        with: {name: preview, path: "preview_qa/\npreview.mp4\npreview2.mp4\npreview.log\nmatch_before/\nmatch_after/", retention-days: 7}
   render:
     needs: [build, preview]
     if: ${{ inputs.mode == 'full' }}
@@ -87,7 +110,7 @@ jobs:
           B=$(ls -d ~/chs/chrome-headless-shell/*/*/chrome-headless-shell | head -1); echo "HYPERFRAMES_BROWSER_PATH=$B" >> $GITHUB_ENV
           sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
       - uses: actions/download-artifact@v4
-        with: {name: build, path: build}
+        with: {name: build-final, path: "build/${{ inputs.job }}"}
       - name: render shard ${{ matrix.r.i }} (${{ matrix.r.s }}-${{ matrix.r.e }} s)
         run: |
           cd build/${{ inputs.job }}
@@ -111,6 +134,12 @@ jobs:
           ls shards/*.mp4 | sort -V | sed "s/^/file '/; s/$/'/" > list.txt; cat list.txt
           mkdir -p out; ffmpeg -v error -f concat -safe 0 -i list.txt -c copy -movflags +faststart out/${{ inputs.job }}.mp4
           for f in shards/render_*.log; do grep -h "WALL=" $f; done
+      - name: add the voice (if the job has one)
+        run: |
+          A=$(python3 -c "import json;print(json.load(open('jobs/${{ inputs.job }}/job.json')).get('audio') or '')")
+          if [ -n "$A" ]; then ffmpeg -v error -y -i out/${{ inputs.job }}.mp4 -i jobs/${{ inputs.job }}/$A -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart out/tmp.mp4 && mv out/tmp.mp4 out/${{ inputs.job }}.mp4; fi
+          ffmpeg -v error -y -i out/${{ inputs.job }}.mp4 -c:v libx264 -crf 20 -preset medium -pix_fmt yuv420p -c:a copy -movflags +faststart out/${{ inputs.job }}_share.mp4
+          ls -la out
       - name: QA
         run: python3 studio/tools/qa.py out/${{ inputs.job }}.mp4 jobs/${{ inputs.job }} out/qa
       - uses: actions/upload-artifact@v4

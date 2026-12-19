@@ -1,0 +1,20 @@
+name: approve
+# Run after the user approves a video: GitHub saves what that run learned into studio/library and commits it.
+on:
+  workflow_dispatch:
+    inputs:
+      job:    {description: "job folder under jobs/", default: "halloween20"}
+      run_id: {description: "the studio run whose video was approved"}
+permissions: {contents: write, actions: read}
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: learned, path: learned, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}"}
+      - run: python3 studio/tools/promote.py jobs/${{ inputs.job }} learned
+      - name: commit library
+        run: |
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add studio/library && git commit -m "library: learned from approved ${{ inputs.job }} (run ${{ inputs.run_id }})" && git push || echo "nothing new"
