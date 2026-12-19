@@ -66,7 +66,7 @@ export async function start(film, { W, H, fps }) {
   const RC = new THREE.Raycaster(); const BB = new THREE.Box3(); const C3 = new THREE.Vector3();
   function subjectsOf(cur, on) { const names = Array.isArray(on) ? on : [on]; return cur.actors.filter(x => names.includes(x.a.who)); }
   function frameCam(cur, lt) {
-    const sh = cur.sh; const spec = poseAt(sh.frame.map(([k, v]) => [k, { ...v, on: undefined }]), lt); const on = sh.frame[0][1].on || sh.subject; const subs = subjectsOf(cur, on);
+    const sh = cur.sh; const spec = poseAt(sh.frame.map(([k, v]) => [k, { ...v, on: undefined }]), lt, true); const on = sh.frame[0][1].on || sh.subject; const subs = subjectsOf(cur, on);
     if (!subs.length) return null;
     if (!cur.fc) { // measure the subject once, at the shot's first pose: centre offset from the feet and height
       BB.makeEmpty(); for (const x of subs) BB.expandByObject(x.obj); const c = BB.getCenter(new THREE.Vector3()); const H = BB.max.y - BB.min.y;
@@ -91,6 +91,18 @@ export async function start(film, { W, H, fps }) {
     const hits = RC.intersectObjects(cur.set.scene.children, true);
     for (const h of hits) { let o = h.object; let inActor = false; for (let q = o; q; q = q.parent) if (q === cur.group) { inActor = true; break; } if (inActor || !o.visible || o.isSprite) continue; if (o.geometry && o.geometry.type === "SphereGeometry" && o.geometry.parameters.radius > 100) continue; o.visible = false; culled.push(o); }
   }
+  // measured craft (library/craft_measured.json via film.craft or window.__CRAFT): ~1 shot in 3 carries a slow dutch roll
+  const CRAFT = window.__CRAFT || {}; const RS = CRAFT.camera?.roll || { share_ge2deg: 0.37, rate_deg_per_s: { median: 3.3 } };
+  const hash = (str) => { let h = 2166136261; for (const c of String(str)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
+  function dutch(sh) { if (sh.dutch === false || sh.shake) return 0; if (typeof sh.dutch === "number") return sh.dutch; const r = hash(sh.id + (film.seed || "")); if (r > RS.share_ge2deg) return 0; return (r < RS.share_ge2deg / 2 ? -1 : 1) * RS.rate_deg_per_s.median; }
+  function camQA(cur, target) { // ray from the lens to the subject's head must reach it; nothing within 0.3 m of the lens
+    const res = { shot: cur.sh.id, culled: culled.map(o => o.name || o.geometry?.type || "mesh").slice(0, 6), blocked: false, near: false };
+    if (target) { const dv = target.clone().sub(cur.cam.position); const dist = dv.length(); RC.set(cur.cam.position, dv.normalize()); RC.far = dist - 0.3;
+      const hit = RC.intersectObjects(cur.set.scene.children, true).find(h => h.object.visible && !h.object.isSprite && !(h.object.geometry?.type === "SphereGeometry" && h.object.geometry.parameters.radius > 100));
+      if (hit) { let inA = false; for (let q = hit.object; q; q = q.parent) if (q === cur.group) inA = true; if (!inA) { res.blocked = true; res.by = hit.object.name || hit.object.geometry?.type; } } }
+    const fwd = new THREE.Vector3(); cur.cam.getWorldDirection(fwd); RC.set(cur.cam.position, fwd); RC.far = 0.3 * 4;
+    if (RC.intersectObjects(cur.set.scene.children, true).some(h => h.object.visible)) res.near = true;
+    return res; }
   const PREVIEW = window.__PREVIEW_TIMES || null;
   function renderAt(tIn) {
     const t = PREVIEW ? PREVIEW[Math.min(PREVIEW.length - 1, Math.floor(tIn * (window.__PREVIEW_FPS || 1) + 1e-6))] : tIn;
@@ -112,17 +124,17 @@ export async function start(film, { W, H, fps }) {
     post.set(cur.set.scene, cur.cam, lk, Math.round(t * fps));
     const tq = performance.now(); post.composer.render(); renderer.getContext().finish(); console.warn("HF_TIME " + JSON.stringify({ shot: cur.sh.id, sub: lk.sub, ms: Math.round(performance.now() - tq) }));
     for (const s of cur.set.suns) s.position.copy(s.userData.base);
-    if (!logged.has(cur.sh.id)) { logged.add(cur.sh.id); console.warn("HF_FRAMING " + JSON.stringify({ shot: cur.sh.id, t: +t.toFixed(2), actors: framing(cur) })); console.warn("HF_CAMSTAT " + JSON.stringify(camstat(cur))); }
+    if (!logged.has(cur.sh.id)) { logged.add(cur.sh.id); console.warn("HF_FRAMING " + JSON.stringify({ shot: cur.sh.id, t: +t.toFixed(2), actors: framing(cur) })); console.warn("HF_CAMSTAT " + JSON.stringify(camstat(cur))); console.warn("HF_CAMQA " + JSON.stringify(camQA(cur, target))); }
   }
   function poseShot(cur, lt, t) {
     for (const { obj, a, isM } of cur.actors) { const p = poseAt(a.keys, lt); if (isM) poseMonster(obj, p, lt); else applyPose(obj, p, lt); }
     let P, L, F, target = null, roll = 0;
     const fcm = cur.sh.frame ? frameCam(cur, lt) : null;
     if (fcm) { P = fcm.p.toArray(); L = fcm.l.toArray(); F = fcm.fov; target = fcm.target; roll = fcm.roll; }
-    else { P = track(cur.sh.cam.map(([k, v, e]) => [k, v.p, e]), lt); L = track(cur.sh.cam.map(([k, v, e]) => [k, v.l, e]), lt); F = track(cur.sh.cam.map(([k, v, e]) => [k, v.fov ?? 50, e]), lt);
+    else { P = track(cur.sh.cam.map(([k, v, e]) => [k, v.p, e || "linear"]), lt); L = track(cur.sh.cam.map(([k, v, e]) => [k, v.l, e || "linear"]), lt); F = track(cur.sh.cam.map(([k, v, e]) => [k, v.fov ?? 50, e || "linear"]), lt);
       const main = cur.actors.find(x => x.a.who === cur.sh.subject); if (main) { const hd = main.isM ? main.obj.userData.head : main.obj.userData.headG; target = hd.getWorldPosition(new THREE.Vector3()); } }
     const shake = cur.sh.shake || 0; const sx = shake * Math.sin(t * 37.1) * 0.05, sy = shake * Math.sin(t * 29.7 + 1) * 0.05;
-    cur.cam.position.set(P[0] + sx, P[1] + sy, P[2]); cur.cam.fov = F; cur.cam.up.set(...(cur.sh.up || [0, 1, 0])); cur.cam.lookAt(L[0], L[1], L[2]); if (roll) cur.cam.rotateZ(roll * Math.PI / 180); cur.cam.updateProjectionMatrix();
+    cur.cam.position.set(P[0] + sx, P[1] + sy, P[2]); cur.cam.fov = F; cur.cam.up.set(...(cur.sh.up || [0, 1, 0])); cur.cam.lookAt(L[0], L[1], L[2]); roll += dutch(cur.sh) * lt; if (roll) cur.cam.rotateZ(roll * Math.PI / 180); cur.cam.updateProjectionMatrix();
     return target;
   }
   return { renderAt };

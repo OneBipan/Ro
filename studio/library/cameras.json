@@ -1,1 +1,33 @@
-{}
+{
+ "_measured_default": {
+  "fov": 70,
+  "push": 0.127,
+  "interp": "linear",
+  "dist": 5,
+  "up": 0,
+  "yaw": 0,
+  "note": "priors from craft_measured.json; approved runs override per kind"
+ },
+ "face-cu": {
+  "fov": 50,
+  "push": 0.127,
+  "dist": 2.2,
+  "up": 0,
+  "yaw": 0
+ },
+ "wide": {
+  "fov": 85,
+  "push": 0.08,
+  "dist": 12,
+  "up": 1.5,
+  "yaw": 0
+ },
+ "crash-push": {
+  "fov": 60,
+  "push": 1.2,
+  "dist": 3,
+  "up": 0,
+  "yaw": 0,
+  "ease": "out"
+ }
+}

@@ -28,6 +28,13 @@ for i in range(len(lum)):
             if not a["inFrame"] and not a["partial"]: issues.append(f"shot {i+1}: {a['who']} head off-screen at ({a['x']},{a['y']})")
     else: r["actors"] = "no framing log"
     rows.append(r)
+for line in open(log, errors="ignore"):
+    m = re.search(r"HF_CAMQA (\{.*\})", line)
+    if m:
+        try: q = json.loads(m.group(1))
+        except Exception: continue
+        if q.get("blocked"): issues.append(f"shot {q['shot']}: camera view to subject blocked by {q.get('by')}")
+        if q.get("near"): issues.append(f"shot {q['shot']}: geometry closer than 0.3 m in front of the lens")
 if len(frames) < n: issues.append(f"framing log missing for {n-len(frames)} shots")
 cols = 8; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-vf", f"scale=270:480,tile={cols}x{(n+cols-1)//cols}", "-frames:v", "1", os.path.join(out, "preview_sheet.jpg")], check=True)
 rep = {"shots": rows, "issues": issues, "pass": not issues}

@@ -119,10 +119,10 @@ export function applyPose(av, p, t) {
   if (p.tint !== undefined) av.traverse(o => { if (o.isMesh && o.material && o.material !== u.faceMat && o.material.color && !o.userData.keep) { o.material = o.material.clone(); } });
 }
 // keyed pose: keys = {t: [[t, {...}], ...]} merged; numeric fields interpolate, face steps
-export function poseAt(keys, t) {
+export function poseAt(keys, t, linear = false) {
   let a = keys[0], b = null; for (const k of keys) { if (k[0] <= t) a = k; else { b = k; break; } }
   if (!b) return a[1];
-  const k = (t - a[0]) / (b[0] - a[0]); const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const k = (t - a[0]) / (b[0] - a[0]); const e = (linear || b[1].ease === "linear") ? k : b[1].ease === "out" ? 1 - Math.pow(1 - k, 3) : (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
   const out = { ...a[1] };
   for (const key of Object.keys(b[1])) { const va = a[1][key], vb = b[1][key]; if (typeof vb === "number" && typeof va === "number") out[key] = va + (vb - va) * e; else if (Array.isArray(vb) && Array.isArray(va)) out[key] = vb.map((x, i) => (va[i] ?? 0) + (x - (va[i] ?? 0)) * e); else if (key !== "face") out[key] = va ?? vb; }
   out.face = a[1].face; return out;
