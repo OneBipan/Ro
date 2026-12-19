@@ -54,6 +54,7 @@ html,body{margin:0;background:#000}
 ${capHtml}
 </div>
 <script>
+  window.__GRADE = ${fs.existsSync(path.join(jobDir, "grade.json")) ? fs.readFileSync(path.join(jobDir, "grade.json"), "utf8") : "{}"};
   window.__timelines = window.__timelines || {};${PREVIEW ? `\n  window.__PREVIEW_TIMES = ${JSON.stringify(previewTimes)}; window.__PREVIEW_FPS = ${PF};` : ""}
   const tl = gsap.timeline({ paused: true });
   ${capTl}

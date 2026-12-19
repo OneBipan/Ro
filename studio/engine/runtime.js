@@ -43,7 +43,9 @@ export async function start(film, { W, H, fps }) {
     const P = track(cur.sh.cam.map(([k, v, e]) => [k, v.p, e]), lt), L = track(cur.sh.cam.map(([k, v, e]) => [k, v.l, e]), lt), F = track(cur.sh.cam.map(([k, v, e]) => [k, v.fov ?? 50, e]), lt);
     const shake = cur.sh.shake || 0; const sx = shake * Math.sin(t * 37.1) * 0.05, sy = shake * Math.sin(t * 29.7 + 1) * 0.05;
     cur.cam.position.set(P[0] + sx, P[1] + sy, P[2]); cur.cam.fov = F; cur.cam.up.set(...(cur.sh.up || [0, 1, 0])); cur.cam.lookAt(L[0], L[1], L[2]); cur.cam.updateProjectionMatrix();
-    post.set(cur.set.scene, cur.cam, { ...cur.set.look, ...(cur.sh.look || {}) }, Math.round(t * fps));
+    const lk = { ...cur.set.look, ...(cur.sh.look || {}) }; const g = (window.__GRADE || {})[String(shots.indexOf(cur) + 1)];
+    if (g) { lk.exposure = (lk.exposure ?? 1) * g.exposure; const tn = lk.tint || [1, 1, 1]; lk.tint = tn.map((x, i) => x * g.tint[i]); lk.sat = (lk.sat ?? 1.15) * g.sat; }
+    post.set(cur.set.scene, cur.cam, lk, Math.round(t * fps));
     post.composer.render();
     if (!logged.has(cur.sh.id)) { logged.add(cur.sh.id); console.warn("HF_FRAMING " + JSON.stringify({ shot: cur.sh.id, t: +t.toFixed(2), actors: framing(cur) })); }
   }
