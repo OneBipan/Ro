@@ -25,6 +25,12 @@ jobs:
           curl -fsSL -o Creepster-Regular.ttf "$B/creepster/Creepster-Regular.ttf"
           curl -fsSL -o BebasNeue-Regular.ttf "$B/bebasneue/BebasNeue-Regular.ttf"
           ls -la
+      - uses: actions/cache@v4
+        with:
+          path: studio/tex
+          key: textures-v1-${{ hashFiles('studio/tools/textures.py') }}
+      - name: textures (CC0 ambientCG + NASA moon)
+        run: pip install -q pillow && python3 studio/tools/textures.py studio/tex
       - run: |
           node studio/tools/build.mjs jobs/${{ inputs.job }} build/${{ inputs.job }}
           node studio/tools/build.mjs jobs/${{ inputs.job }} build/${{ inputs.job }}_preview preview
@@ -76,7 +82,7 @@ jobs:
           if [ -n "$REF" ]; then
             python3 studio/tools/refmatch.py preview.mp4 build/${{ inputs.job }}_preview/preview.json jobs/${{ inputs.job }}/$REF jobs/${{ inputs.job }} match_before --apply
             # install node deps for the rebuild (fonts came with the build artifact)
-            cp -r build/${{ inputs.job }}/assets/fonts studio/fonts
+            cp -r build/${{ inputs.job }}/assets/fonts studio/fonts; cp -r build/${{ inputs.job }}/assets/tex studio/tex
             node studio/tools/build.mjs jobs/${{ inputs.job }} build/${{ inputs.job }}
             node studio/tools/build.mjs jobs/${{ inputs.job }} build/${{ inputs.job }}_preview preview
             cd build/${{ inputs.job }}_preview && npx --prefix ../../studio hyperframes render --output ../../preview2.mp4 --quality draft --workers auto --no-browser-gpu > ../../preview2.log 2>&1; cd ../..

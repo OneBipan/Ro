@@ -13,6 +13,7 @@ cp(path.join(nm, "three/build/three.core.js"), path.join(out, "assets/lib/three.
 cp(path.join(nm, "three/examples/jsm"), path.join(out, "assets/lib/addons"));
 cp(path.join(nm, "gsap/dist/gsap.min.js"), path.join(out, "assets/lib/gsap.min.js"));
 if (fs.existsSync(path.join(root, "fonts"))) cp(path.join(root, "fonts"), path.join(out, "assets/fonts"));
+if (fs.existsSync(path.join(root, "tex"))) cp(path.join(root, "tex"), path.join(out, "assets/tex"));
 // ---- captions: chunk text from the job, times re-derived from word timings (start of first word)
 let D = job.duration; let caps = []; let previewTimes = null; const PF = 2;
 if (PREVIEW) { // one frame per shot, at the middle of each shot, from the shot table in film.js

@@ -72,3 +72,34 @@ export function makeComposer(renderer, W, H) {
     },
   };
 }
+
+// ---- surface detail textures (grey, mean ~0.5) from assets/tex; colour is multiplied on top so one texture serves any world
+export const TEX = {};
+export async function preloadTex(names) {
+  const L = new THREE.TextureLoader();
+  await Promise.all(names.map(async (n) => { try { const t = await L.loadAsync(`assets/tex/${n}.jpg`); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; TEX[n] = t; } catch (e) { console.warn("tex missing", n); } }));
+}
+// surface(name, colour, [repeatX, repeatY], opts) — textured material; falls back to flat colour when the texture is absent
+export function surface(name, color, rep = [4, 4], o = {}) {
+  const base = TEX[name]; const m = plastic(color, o);
+  if (base) { const t = base.clone(); t.needsUpdate = true; t.repeat.set(rep[0], rep[1]); m.map = t; m.color = new THREE.Color(color).multiplyScalar(o.gain ?? 1.85); }
+  return m;
+}
+// procedural sky dome: gradient + fbm clouds + optional sun/moon glow. All deterministic (no time input).
+export function skyShader({ top = "#1a0805", horizon = "#8a3a22", bottom = "#2a1208", cloud = "#c06a3a", cover = 0.55, scale = 2.2, sunDir = null, sunColor = "#fff2c0", sunSize = 0.06, sunGlow = 0.6, radius = 900 } = {}) {
+  const u = { uTop: { value: new THREE.Color(top) }, uHor: { value: new THREE.Color(horizon) }, uBot: { value: new THREE.Color(bottom) }, uCloud: { value: new THREE.Color(cloud) }, uCover: { value: cover }, uScale: { value: scale },
+    uSun: { value: new THREE.Vector3(...(sunDir || [0, -1, 0])).normalize() }, uSunOn: { value: sunDir ? 1 : 0 }, uSunCol: { value: new THREE.Color(sunColor) }, uSunSize: { value: sunSize }, uSunGlow: { value: sunGlow } };
+  const mat = new THREE.ShaderMaterial({ uniforms: u, side: THREE.BackSide, depthWrite: false, fog: false,
+    vertexShader: "varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+    fragmentShader: `uniform vec3 uTop,uHor,uBot,uCloud,uSun,uSunCol; uniform float uCover,uScale,uSunOn,uSunSize,uSunGlow; varying vec3 vD;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+    float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
+    float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<6;i++){ v+=a*n(p); p*=2.03; a*=.5; } return v; }
+    void main(){ vec3 d=normalize(vD); float y=d.y;
+      vec3 col = y>0. ? mix(uHor, uTop, pow(clamp(y,0.,1.),.55)) : mix(uHor, uBot, clamp(-y*4.,0.,1.));
+      if (y>-.02) { vec2 p = d.xz/(y+.18)*uScale; float c = smoothstep(1.-uCover, 1.-uCover+.35, fbm(p)); float sh = fbm(p+vec2(.35,.2));
+        vec3 cc = uCloud*(.55+.75*sh); col = mix(col, cc, c*smoothstep(-.02,.12,y)); }
+      if (uSunOn>.5) { float a = max(dot(d,uSun),0.); col += uSunCol*(smoothstep(1.-uSunSize*.25,1.-uSunSize*.2,a)*6. + pow(a, 18.)*uSunGlow*2. + pow(a,3.)*uSunGlow*.5); }
+      gl_FragColor = vec4(col,1.); }` });
+  return new THREE.Mesh(new THREE.SphereGeometry(radius, 48, 24), mat);
+}

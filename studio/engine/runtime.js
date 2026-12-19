@@ -1,6 +1,6 @@
 // Shot player: builds every set once, instantiates each shot's actors, and renders the frame for time t.
 import * as THREE from "three";
-import { makeRenderer, makeComposer, envTexture, track } from "./core.js";
+import { makeRenderer, makeComposer, envTexture, track, preloadTex } from "./core.js";
 import { avatar, applyPose, poseAt, preloadFaces } from "./kit.js";
 import { monster, poseMonster } from "./monster.js";
 import * as SETS from "./sets.js";
@@ -8,6 +8,7 @@ import * as SETS from "./sets.js";
 export async function start(film, { W, H, fps }) {
   for (const [fam, file, desc] of film.fonts || []) { try { const f = new FontFace(fam, `url(assets/fonts/${file})`, desc || {}); await f.load(); document.fonts.add(f); } catch (e) { console.warn("font", fam, e); } }
   await preloadFaces(film.faces || []);
+  await preloadTex(film.textures || ["brick", "grass", "carpet", "asphalt", "woodfloor", "planks", "concrete", "moon"]);
   const canvas = document.getElementById("stage");
   const renderer = makeRenderer(canvas, W, H); const env = envTexture(renderer);
   const post = makeComposer(renderer, W, H);

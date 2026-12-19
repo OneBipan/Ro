@@ -42,10 +42,10 @@ for i, t in enumerate(times):
     rows.append(r)
     if apply:
         g = grade.get(str(i + 1), {"exposure": 1.0, "tint": [1, 1, 1], "sat": 1.0})
-        k = 0.85  # damped step so repeated passes converge instead of overshooting
-        g["exposure"] = round(float(np.clip(g["exposure"] * expo ** k, 0.3, 3.0)), 3)
-        g["tint"] = [round(float(np.clip(x * y ** k, 0.5, 1.8)), 3) for x, y in zip(g["tint"], tint)]
-        g["sat"] = round(float(np.clip(g["sat"] * sat ** k, 0.5, 2.0)), 3); grade[str(i + 1)] = g
+        k = 0.5  # damped step so repeated passes converge instead of overshooting
+        g["exposure"] = round(float(np.clip(g["exposure"] * expo ** k, 0.75, 1.35)), 3)
+        g["tint"] = [round(float(np.clip(x * y ** k, 0.9, 1.1)), 3) for x, y in zip(g["tint"], tint)]
+        g["sat"] = round(float(np.clip(g["sat"] * sat ** k, 0.85, 1.2)), 3); grade[str(i + 1)] = g
 if apply: json.dump(grade, open(grade_p, "w"), indent=1)
 side = np.concatenate([np.concatenate([A[i], B[i]], 1) for i in range(len(times))], 0)
 from PIL import Image; Image.fromarray((side * 255).astype(np.uint8)).save(os.path.join(out, "ours_vs_ref.jpg"), quality=85)

@@ -1,6 +1,6 @@
 // Sets for the Halloween job. Each returns {scene, look}. Y up, studs, ground at y=0.
 import * as THREE from "three";
-import { plastic, glow, canvasTex, rng } from "./core.js";
+import { plastic, glow, canvasTex, rng, surface, skyShader, TEX } from "./core.js";
 import { box, mesh, jackOLantern, bulbs, lineOf, textPlate, lollipopTree, lamp, fence, groundTex, planks, bricks, pumpkinGeo } from "./props.js";
 
 function base(bg, env, envI = 0.6) { const s = new THREE.Scene(); s.background = new THREE.Color(bg); s.environment = env; s.environmentIntensity = envI; return s; }
@@ -8,13 +8,13 @@ function sun(scene, color, I, pos, area = 30) { const d = new THREE.DirectionalL
 function skyDome(stops, r = 400) { const tx = canvasTex(4, 512, (g, W, H) => { const gr = g.createLinearGradient(0, 0, 0, H); stops.forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, W, H); }); const m = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 16), new THREE.MeshBasicMaterial({ map: tx, side: THREE.BackSide, depthWrite: false, fog: false })); return m; }
 function cloudCard(color, w, h, seed, opacity = 0.85) { const tx = canvasTex(512, 256, (g, W, H) => { const R = rng(seed); for (let i = 0; i < 60; i++) { const x = W * (0.15 + R() * 0.7), y = H * (0.35 + R() * 0.35), r = 30 + R() * 60; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, color); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.globalAlpha = 0.35; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } }); return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tx, transparent: true, opacity, depthWrite: false, fog: false })); }
 const ground = (w, d, mat) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat); m.rotation.x = -Math.PI / 2; m.receiveShadow = true; return m; };
-const grass = (s = 8) => plastic(0xffffff, { map: groundTex("#3fae2a", "#0c3d08", 6000, 11, s), rough: 0.95 });
+const grass = (s = 8) => TEX.grass ? surface("grass", "#3f9a2a", [s * 2, s * 2], { rough: 0.95 }) : plastic(0xffffff, { map: groundTex("#3fae2a", "#0c3d08", 6000, 11, s), rough: 0.95 });
 
 // A — bright porch with lavender wall, white columns, jack-o'-lanterns
 export function porch(env) {
   const s = base("#f4ead2", env, 0.35); s.add(new THREE.HemisphereLight(0xfff4e0, 0x9a845a, 0.75)); sun(s, 0xfff0d0, 1.7, [10, 25, 22]);
-  s.add(ground(60, 60, plastic("#e9dcc0", { rough: 0.8 })));
-  const wall = box(30, 16, 0.6, plastic("#b9a8d8", { rough: 0.8 }), 0, 8, -6, 0); s.add(wall);
+  s.add(ground(60, 60, surface("concrete", "#eadfc6", [6, 6], { rough: 0.8 })));
+  const wall = box(30, 16, 0.6, surface("planks", "#a893d8", [3, 2], { rough: 0.8, gain: 1.6 }), 0, 8, -6, 0); s.add(wall);
   s.add(box(7, 10, 0.3, plastic("#a996cf", { rough: 0.7 }), 0, 5, -5.6, 0.05)); // door panel
   s.add(box(30, 1.2, 1, plastic("#f6f2e8"), 0, 15.5, -5.5, 0.05));
   for (const x of [-7, 7]) { s.add(box(1.4, 14, 1.4, plastic("#fbfaf4"), x, 7, -1, 0.06)); s.add(box(2, 0.8, 2, plastic("#fbfaf4"), x, 14.2, -1, 0.06)); }
@@ -27,9 +27,9 @@ export function porch(env) {
 }
 // B — sunny Halloween yard display under a magenta canopy
 export function yard(env) {
-  const s = base("#8fc8ff", env, 0.35); s.add(new THREE.HemisphereLight(0xe8f4ff, 0x4c7a2c, 0.8)); sun(s, 0xfff2d6, 2.0, [-15, 30, 18], 35);
+  const s = base("#e07a2a", env, 0.35); s.add(skyShader({ top: "#d8561a", horizon: "#ffb24a", bottom: "#6a3a12", cloud: "#ff9a40", cover: 0.5 })); s.add(new THREE.HemisphereLight(0xffd8a0, 0x4c5a2c, 0.85)); sun(s, 0xffd8a0, 2.0, [-15, 30, 18], 35);
   s.add(ground(120, 120, grass(10)));
-  const house = box(40, 18, 2, plastic(0xffffff, { map: bricks("#6d3fa8", "#b7a2d6", 9), rough: 0.85 }), 0, 9, -14, 0); s.add(house);
+  const house = box(40, 18, 2, TEX.brick ? surface("brick", "#6a3aa8", [8, 4], { rough: 0.85 }) : plastic(0xffffff, { map: bricks("#6d3fa8", "#b7a2d6", 9), rough: 0.85 }), 0, 9, -14, 0); s.add(house);
   const can = plastic("#c2187a", { rough: 0.7, side: THREE.DoubleSide });
   const roof = mesh(new THREE.ConeGeometry(10, 3, 4, 1, true), can, 0, 13.6, -3); roof.rotation.y = Math.PI / 4; s.add(roof);
   for (const [x, z] of [[-6.5, -9.5], [6.5, -9.5], [-6.5, 3.5], [6.5, 3.5]]) { const p = box(0.6, 12, 0.6, plastic("#4a2c17", { rough: 0.95 }), x, 6, z, 0.12); p.rotation.z = (x > 0 ? 1 : -1) * 0.02; s.add(p); }
@@ -46,17 +46,18 @@ export function yard(env) {
 }
 // C — night roof, chimney and full moon
 export function moon(env) {
-  const s = base("#050506", env, 0.1); s.add(new THREE.HemisphereLight(0x9aa4c8, 0x1a1a1a, 0.5));
-  const mtx = canvasTex(512, 512, (g, W) => { g.fillStyle = "#cfd0cc"; g.beginPath(); g.arc(256, 256, 250, 0, 7); g.fill(); const R = rng(21); for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(80,80,80,${0.15 + R() * 0.3})`; g.beginPath(); g.arc(80 + R() * 350, 80 + R() * 350, 8 + R() * 40, 0, 7); g.fill(); } });
-  const mn = new THREE.Mesh(new THREE.CircleGeometry(7, 64), new THREE.MeshBasicMaterial({ map: mtx, color: 0xffffff })); mn.position.set(0, 40, -120); s.add(mn);
-  const halo = cloudCard("#ffffff", 40, 40, 2, 0.15); halo.position.set(0, 40, -121); s.add(halo);
-  [[-28, 30, -100, "#5c5a2a"], [22, 36, -105, "#4a4a22"], [-10, 26, -95, "#3d3d20"]].forEach(([x, y, z, c], i) => { const cc = cloudCard(c, 60, 22, 30 + i, 0.9); cc.position.set(x, y, z); s.add(cc); });
-  const roof = box(60, 1, 30, plastic(0xffffff, { map: groundTex("#4d5a6b", "#000", 5000, 3, 12), rough: 0.9 }), 0, 0, 0, 0); roof.rotation.x = 0.45; roof.position.set(0, -4, -8); s.add(roof);
-  const ch = box(6, 18, 6, plastic(0xffffff, { map: bricks("#8a2f22", "#3a2a24", 4), rough: 0.9 }), -12, 2, -2, 0); s.add(ch);
-  const tree = mesh(new THREE.IcosahedronGeometry(14, 0), plastic("#d4501c", { rough: 0.8 }), 26, 22, -40); tree.material.flatShading = true; s.add(tree);
-  const rim = new THREE.DirectionalLight(0xb8c4ff, 0.9); rim.position.set(0, 40, -100); s.add(rim);
-  const warm = new THREE.PointLight(0xff8a3a, 60, 60, 2); warm.position.set(20, 0, 5); s.add(warm);
-  return { mood: "night-sky", scene: s, look: { exposure: 1.0, bloom: 0.5, sat: 1.1 } };
+  const s = base("#020203", env, 0.1); s.add(new THREE.HemisphereLight(0xb0b4c8, 0x2a1a14, 0.7));
+  s.add(skyShader({ top: "#000000", horizon: "#0a0a08", bottom: "#050403", cloud: "#8c8452", cover: 0.42, scale: 1.6 }));
+  const mtex = TEX.moon || null; const mn = new THREE.Mesh(new THREE.SphereGeometry(7, 64, 32), new THREE.MeshBasicMaterial({ map: mtex, color: mtex ? 0xf2f0ea : 0xcfd0cc, fog: false }));
+  mn.position.set(-3, 41, -120); mn.rotation.y = -Math.PI / 2; s.add(mn);
+  const halo = cloudCard("#ffffff", 30, 30, 2, 0.12); halo.position.set(-3, 41, -121); s.add(halo);
+  const roof = box(60, 1, 30, TEX.brick ? surface("brick", "#2f7c78", [12, 6], { rough: 0.9 }) : plastic(0xffffff, { map: groundTex("#4d5a6b", "#000", 5000, 3, 12), rough: 0.9 }), 0, 0, 0, 0); roof.rotation.x = 0.45; roof.position.set(4, -4, -8); s.add(roof);
+  const ch = box(8, 18, 8, TEX.brick ? surface("brick", "#a8341f", [2, 4], { rough: 0.9 }) : plastic(0xffffff, { map: bricks("#8a2f22", "#3a2a24", 4), rough: 0.9 }), -13, 2, -2, 0); s.add(ch);
+  const tree = mesh(new THREE.IcosahedronGeometry(16, 0), plastic("#e2521a", { rough: 0.85 }), 24, 34, -42); tree.material.flatShading = true; s.add(tree);
+  const tree2 = mesh(new THREE.IcosahedronGeometry(10, 0), plastic("#d8481a", { rough: 0.85 }), 30, 18, -30); tree2.material.flatShading = true; s.add(tree2);
+  const key = new THREE.DirectionalLight(0xfff0d8, 1.4); key.position.set(-10, 30, 40); s.add(key);
+  const warm = new THREE.PointLight(0xff8a3a, 120, 70, 2); warm.position.set(-6, 6, 10); s.add(warm);
+  return { mood: "night-sky", scene: s, look: { exposure: 1.15, bloom: 0.35, bloomThreshold: 0.9, sat: 1.1 } };
 }
 // D/E — dusk suburban street with pink houses, magenta windows and a brick house with a garage
 function house(color, w = 12, d = 10, h = 7, win = "#ff3fd0") {
@@ -69,24 +70,23 @@ function house(color, w = 12, d = 10, h = 7, win = "#ff3fd0") {
 }
 export function street(env) {
   const s = base("#3a1712", env, 0.35);
-  s.add(skyDome([[0, "#2a0e0c"], [0.35, "#5b2318"], [0.5, "#8a3a22"], [1, "#2a1a14"]]));
-  [[-60, 70, -180, "#4a1d14"], [40, 80, -170, "#3a1410"], [0, 60, -160, "#6a2a1a"]].forEach(([x, y, z, c], i) => { const cc = cloudCard(c, 160, 60, 50 + i, 0.95); cc.position.set(x, y, z); s.add(cc); });
+  s.add(skyShader({ top: "#3a0e08", horizon: "#9a3a20", bottom: "#2a1208", cloud: "#8a3020", cover: 0.62, scale: 1.8 }));
   s.fog = new THREE.Fog("#4a2418", 60, 220);
   s.add(new THREE.HemisphereLight(0xff9a70, 0x2a3a1a, 0.9)); sun(s, 0xff9e6a, 1.4, [-40, 30, -30], 60);
   s.add(ground(400, 400, grass(40)));
-  const road = ground(16, 400, plastic(0xffffff, { map: groundTex("#2b2b2e", "#888", 4000, 2, 20), rough: 0.9 })); road.position.y = 0.02; s.add(road);
+  const road = ground(16, 400, TEX.asphalt ? surface("asphalt", "#2e2e30", [3, 75], { rough: 0.9 }) : plastic(0xffffff, { map: groundTex("#2b2b2e", "#888", 4000, 2, 20), rough: 0.9 })); road.position.y = 0.02; s.add(road);
   for (let z = -200; z < 200; z += 6) { s.add(box(0.18, 0.02, 3.5, glow("#e8c21a", 0.4), -0.25, 0.05, z, 0)); s.add(box(0.18, 0.02, 3.5, glow("#e8c21a", 0.4), 0.25, 0.05, z, 0)); }
   for (const x of [-7.6, 7.6]) s.add(box(0.15, 0.02, 400, plastic("#e8e8e8"), x, 0.05, 0, 0));
-  for (const x of [-10.5, 10.5]) s.add(box(4, 0.3, 400, plastic("#b9b5ac", { rough: 0.9 }), x, 0.15, 0, 0));
+  for (const x of [-10.5, 10.5]) s.add(box(4, 0.3, 400, surface("concrete", "#c2b8a4", [1, 100], { rough: 0.9 }), x, 0.15, 0, 0));
   const colors = ["#e89aa0", "#f2a8b0", "#d98a95", "#e8b0a0", "#9fd0a0"];
-  for (let i = 0; i < 9; i++) { const zz = -150 + i * 28; for (const side of [-1, 1]) { const h = house(colors[(i + (side > 0)) % 5]); h.position.set(side * 28, 0, zz); h.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2; s.add(h); const tr = lollipopTree(i % 2 ? "#3fb0a0" : "#4caf50", 6, 2.6); tr.position.set(side * 17, 0, zz + 10); s.add(tr); } }
+  for (let i = 0; i < 9; i++) { const zz = -150 + i * 28; for (const side of [-1, 1]) { if (side > 0 && (i === 5 || i === 6)) continue; const h = house(colors[(i + (side > 0)) % 5]); h.position.set(side * 28, 0, zz); h.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2; s.add(h); const tr = lollipopTree(i % 2 ? "#3fb0a0" : "#4caf50", 6, 2.6); tr.position.set(side * 17, 0, zz + 10); s.add(tr); } }
   // the brick house (shot 5): on the right, near the camera start
-  const bh = new THREE.Group(); bh.position.set(30, 0, 30); bh.rotation.y = -Math.PI / 2; s.add(bh);
-  bh.add(box(16, 9, 12, plastic(0xffffff, { map: bricks("#9a3d2a", "#d0c0b0", 6), rough: 0.9 }), 0, 4.5, 0, 0));
+  const bh = new THREE.Group(); bh.position.set(32, 0, 4); bh.rotation.y = -Math.PI / 2; s.add(bh);
+  bh.add(box(16, 9, 12, (TEX.brick ? surface("brick", "#9a3d2a", [4, 2], { rough: 0.9 }) : plastic(0xffffff, { map: bricks("#9a3d2a", "#d0c0b0", 6), rough: 0.9 })), 0, 4.5, 0, 0));
   const r2 = mesh(new THREE.ConeGeometry(11, 6, 4), plastic("#585862", { rough: 0.9 }), 0, 12, 0); r2.rotation.y = Math.PI / 4; r2.scale.set(1, 1, 0.8); bh.add(r2);
   bh.add(box(3, 2.4, 0.2, glow("#ff9a2a", 3), -4, 5, 6.1, 0)); bh.add(box(3, 2.4, 0.2, glow("#ff9a2a", 3), 4, 5, 6.1, 0)); bh.add(box(2.4, 2.4, 0.2, glow("#ff9a2a", 3), 0, 10.5, 4.2, 0));
   bh.add(box(2.2, 4.4, 0.2, plastic("#f1eee6"), 0, 2.2, 6.1, 0.03));
-  bh.add(box(10, 7, 10, plastic(0xffffff, { map: bricks("#9a3d2a", "#d0c0b0", 7), rough: 0.9 }), 13, 3.5, 1, 0)); bh.add(box(8, 5.5, 0.2, plastic("#e9e0c8", { rough: 0.6 }), 13, 2.75, 6.1, 0.02));
+  bh.add(box(10, 7, 10, (TEX.brick ? surface("brick", "#9a3d2a", [3, 2], { rough: 0.9 }) : plastic(0xffffff, { map: bricks("#9a3d2a", "#d0c0b0", 7), rough: 0.9 })), 13, 3.5, 1, 0)); bh.add(box(8, 5.5, 0.2, plastic("#e9e0c8", { rough: 0.6 }), 13, 2.75, 6.1, 0.02));
   bh.add(bulbs(lineOf(new THREE.Vector3(-8, 8.8, 6.4), new THREE.Vector3(18, 6.8, 6.4), 24), ["#ff8a1c"], 0.14, 7));
   const drive = ground(8, 18, plastic("#bdb8ad", { rough: 0.9 })); drive.position.set(13, 0.03, 15); bh.add(drive);
   const yt = lollipopTree("#e8d020", 8, 3.6); yt.position.set(-12, 0, 6); bh.add(yt);
@@ -97,8 +97,8 @@ export function street(env) {
 export function houseInt(env) {
   const s = base("#d8c27a", env, 0.3); s.add(new THREE.HemisphereLight(0xfff2cf, 0x6a3a1a, 0.7)); sun(s, 0xfff0d8, 1.1, [10, 30, 25], 30);
   const wallM = plastic("#cfa84a", { rough: 0.9 });
-  const floor = ground(80, 80, plastic(0xffffff, { map: planks("#6b2a16", "#2a0f06", 10, 4), rough: 0.55 })); s.add(floor);
-  const carpet = ground(26, 24, plastic(0xffffff, { map: groundTex("#d7c3a0", "#8a6a4a", 9000, 31, 6), rough: 1 })); carpet.position.set(22, 0.03, 0); s.add(carpet);
+  const floor = ground(80, 80, TEX.woodfloor ? surface("woodfloor", "#7a2c16", [8, 8], { rough: 0.5 }) : plastic(0xffffff, { map: planks("#6b2a16", "#2a0f06", 10, 4), rough: 0.55 })); s.add(floor);
+  const carpet = ground(26, 24, TEX.carpet ? surface("carpet", "#c8b88a", [5, 5], { rough: 1 }) : plastic(0xffffff, { map: groundTex("#d7c3a0", "#8a6a4a", 9000, 31, 6), rough: 1 })); carpet.position.set(22, 0.03, 0); s.add(carpet);
   s.add(box(80, 20, 0.6, wallM, 0, 10, -14, 0)); s.add(box(0.6, 20, 40, wallM, -20, 10, 0, 0)); s.add(box(80, 0.6, 40, plastic("#9d9a92"), 0, 20, 0, 0));
   s.add(box(80, 0.8, 0.2, plastic("#ffffff"), 0, 0.4, -13.6, 0)); s.add(box(0.2, 0.8, 40, plastic("#ffffff"), -19.6, 0.4, 0, 0));
   // white 6-panel door
@@ -127,16 +127,16 @@ export function houseInt(env) {
 export function shopExt(env, variant = "night") {
   const sunset = variant === "sunset";
   const s = base(sunset ? "#b8401a" : "#1a0705", env, sunset ? 0.5 : 0.2);
-  s.add(skyDome(sunset ? [[0, "#4a0e08"], [0.3, "#c2401a"], [0.45, "#ff9a3a"], [0.52, "#ffd27a"], [1, "#2a0a06"]] : [[0, "#0a0303"], [0.4, "#2a0a06"], [0.5, "#5a1a0c"], [1, "#120505"]]));
+  s.add(sunset ? skyShader({ top: "#b8401a", horizon: "#ffb04a", bottom: "#3a1208", cloud: "#ff8a3a", cover: 0.58, scale: 1.7, sunDir: [-0.17, 0.32, 0.93], sunColor: "#fff4d8", sunSize: 0.12, sunGlow: 1.6 }) : skyShader({ top: "#2a0805", horizon: "#b8401a", bottom: "#1a0604", cloud: "#e0602a", cover: 0.6, scale: 1.7 }));
   s.fog = new THREE.Fog(sunset ? "#a8401c" : "#2a0a06", 40, 180);
   s.add(new THREE.HemisphereLight(sunset ? 0xffa070 : 0xff7040, 0x1a0a08, sunset ? 1.2 : 0.55));
-  if (sunset) { sun(s, 0xffb070, 2.2, [60, 18, -80], 60); const sg = mesh(new THREE.SphereGeometry(8, 24, 16), glow("#fff2c0", 8), 120, 30, -240, false); s.add(sg); }
-  s.add(ground(400, 400, grass(30))); const road = ground(16, 400, plastic(0xffffff, { map: groundTex("#262628", "#777", 4000, 7, 20), rough: 0.85 })); road.position.set(-22, 0.02, 0); s.add(road);
+  if (sunset) { sun(s, 0xffb070, 2.2, [-20, 20, 100], 90); }
+  s.add(ground(400, 400, grass(30))); const road = ground(16, 400, TEX.asphalt ? surface("asphalt", "#2a2a2c", [3, 75], { rough: 0.85 }) : plastic(0xffffff, { map: groundTex("#262628", "#777", 4000, 7, 20), rough: 0.85 })); road.position.set(-22, 0.02, 0); s.add(road);
   for (let z = -200; z < 200; z += 6) s.add(box(0.2, 0.02, 3.5, glow("#e8c21a", 0.5), -14.4, 0.05, z, 0));
-  const walk = ground(9, 400, plastic("#9c968c", { rough: 0.9 })); walk.position.set(-9, 0.04, 0); s.add(walk);
+  const walk = ground(9, 400, surface("concrete", "#a49c8e", [2, 90], { rough: 0.9 })); walk.position.set(-9, 0.04, 0); s.add(walk);
   // shop facade (front faces -X, towards the street)
   const shop = new THREE.Group(); shop.position.set(6, 0, 0); s.add(shop);
-  shop.add(box(10, 22, 36, plastic(0xffffff, { map: planks("#3a2012", "#140802", 12, 8), rough: 0.8 }), 0, 11, 0, 0));
+  shop.add(box(10, 22, 36, TEX.planks ? surface("planks", "#3a2012", [3, 4], { rough: 0.8 }) : plastic(0xffffff, { map: planks("#3a2012", "#140802", 12, 8), rough: 0.8 }), 0, 11, 0, 0));
   const front = new THREE.Group(); front.position.set(-5.05, 0, 0); front.rotation.y = -Math.PI / 2; shop.add(front);
   const neon = textPlate(["GRIMM'S COSTUMES"], { w: 22, h: 3.6, px: 2048, fg: "#ffb02a", font: "Creepster", weight: 400, neon: 1.3, glowColor: "#ff6a00", bg: "#1a0604", border: "#ff3a1a" }); neon.position.set(0, 15, 0.3); front.add(neon);
   const nl = new THREE.PointLight(0xff6a20, 120, 40, 2); nl.position.set(-8, 15, 0); s.add(nl);
@@ -158,8 +158,8 @@ export function shopExt(env, variant = "night") {
 // H — shop interior: costume floor (masks wall, candle chandelier, mannequins) + counter, price board, STAFF ONLY
 export function shopInt(env, board = "base") {
   const s = base("#1a0504", env, 0.25); s.add(new THREE.HemisphereLight(0xff6a4a, 0x200806, 0.6));
-  s.add(ground(80, 80, plastic(0xffffff, { map: planks("#3a1208", "#120402", 10, 6), rough: 0.5 })));
-  const wall = plastic(0xffffff, { map: bricks("#3a1410", "#1a0806", 12), rough: 0.9 });
+  s.add(ground(80, 80, TEX.woodfloor ? surface("woodfloor", "#3a1208", [8, 8], { rough: 0.5 }) : plastic(0xffffff, { map: planks("#3a1208", "#120402", 10, 6), rough: 0.5 })));
+  const wall = TEX.brick ? surface("brick", "#3a1410", [10, 3], { rough: 0.9 }) : plastic(0xffffff, { map: bricks("#3a1410", "#1a0806", 12), rough: 0.9 });
   s.add(box(80, 24, 0.6, wall, 0, 12, -16, 0)); s.add(box(0.6, 24, 60, wall, -22, 12, 0, 0)); s.add(box(0.6, 24, 60, wall, 22, 12, 0, 0)); s.add(box(80, 0.6, 60, plastic("#140403"), 0, 22, 0, 0));
   for (const [x, z] of [[-10, -6], [6, -6], [-10, 8], [6, 8]]) { s.add(mesh(new THREE.SphereGeometry(0.9, 16, 10), glow("#ffe060", 9), x, 21, z, false)); const L = new THREE.PointLight(0xffc860, 70, 30, 2); L.position.set(x, 19.5, z); s.add(L); }
   // --- costume floor (z > 0 region, x < 0)
