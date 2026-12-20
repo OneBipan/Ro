@@ -23,7 +23,7 @@ def palette(p, night):
     return pal
 
 
-def _mountains(d, R, pal, night, rings=3, spread=1.0):
+def _mountains(d, R, pal, night, rings=3, spread=1.0, max_z=25):
     col = pal['mountains'] if night else pal['mountains_day']
     for ring in range(rings):
         dist = (60 + ring * 22) * spread
@@ -31,7 +31,7 @@ def _mountains(d, R, pal, night, rings=3, spread=1.0):
         for i in range(n):
             u = -pi * .95 + 1.9 * pi * i / n + R.uniform(-.08, .08)
             x = sin(u) * dist; z = -cos(u) * dist * .85 - 10
-            if z > 25:
+            if z > max_z:
                 continue
             h = R.uniform(22, 52) + ring * 6
             nature.peak(d, x, z, R.uniform(34, 50), h, col)
@@ -44,7 +44,14 @@ def compose(spec):
     layout = spec.get('layout', 'town')
     d = Batch(); an = {}
     ground = pal['ground'] if night else pal['ground_day']
-    d.q(0, -.37, -12, 300, .721, 220, ground, -2 if layout not in ('desert', 'snow') else 0)
+    if layout == 'coast':   # land stops at the beach so the sea shows
+        d.q(0, -.37, -50, 300, .721, 120, ground, 0)
+    else:
+        d.q(0, -.37, -12, 300, .721, 220, ground, 0)
+    for k in range(260):   # grass tufts / snow lumps break up the flat ground without a loud texture
+        x = R.uniform(-60, 60); z = R.uniform(-45, 9 if layout == 'coast' else 20)
+        if hypot(x, z - 2) > 3 and abs(z - 5) > 1.6:
+            d.q(x, .04, z, R.uniform(.3, 1.2), .08, R.uniform(.3, 1.0), pal.get('tuft', ground), 0, yaw=R.uniform(0, 3))
     clear = spec.get('clear', 7.0)   # keep the hero area open
     hero = spec.get('hero', {})
     def free(x, z, r=0):
@@ -112,7 +119,7 @@ def compose(spec):
             if free(x, z, 2) and abs(z - 5) > 2: nature.tree(d, x, z, R.uniform(4, 8), pal, R.choice(['palm', 'round']))
         for i in range(-6, 7):
             if abs(i) > 1: arch.lamp(d, i * 6.0, 6.6, night)
-        _mountains(d, R, pal, night, rings=2)
+        _mountains(d, R, pal, night, rings=2, max_z=-45)
     elif layout == 'desert':
         for k in range(22):
             x = R.uniform(-50, 50); z = R.uniform(-40, -6)

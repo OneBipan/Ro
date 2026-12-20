@@ -107,7 +107,10 @@ class Film:
         style['bank'] = bank
         d = Batch()
         for name, actor in shot.get('actors', {}).items():
-            people.person(d, self.cast.get(name, {}), A.pose_at(actor, t, an), s)
+            spec = self.cast.get(name, {})
+            if actor.get('wear'):   # costume change for this shot (pyjamas, raincoat...)
+                spec = {**spec, **actor['wear']}
+            people.person(d, spec, A.pose_at(actor, t, an), s)
         for pr in shot.get('props', []):
             self._prop(d, pr, t, an, night)
         fade, flash = 1.0, 0.0
@@ -115,7 +118,7 @@ class Film:
         if fi: fade = min(fade, min(1, t / fi))
         if fo: fade = min(fade, min(1, (dur - t) / fo))
         for m in shot.get('flash', []):
-            flash += .8 * exp(-((t - m) / .06) ** 2)
+            flash += .3 * exp(-((t - m) / .06) ** 2)
         w, g = self.word(s) if self.job.get('captions', True) else ('', 0)
         return fixed, d.freeze(), cam, style, s, w, g, fade, flash
 
