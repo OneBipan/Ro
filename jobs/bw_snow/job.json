@@ -1,0 +1,37 @@
+{
+ "title": "The lamp with no bulb",
+ "fps": 60, "speed": 1.0,
+ "worlds": {
+  "street": {"type": "outdoor", "layout": "town", "palette": "snow", "seed": 41, "night": true, "mood": "night", "hero": {"w": 4.4, "floors": 2, "wall": "c9473d"}},
+  "bedroom": {"type": "room", "kind": "bedroom", "seed": 5, "wall": "34507a", "stripe": "2d4569", "floor": "7a5134", "blanket": "d9a441", "night": true, "mood": "indoor_night", "window": "back"}
+ },
+ "cast": {
+  "mia": {"height": 0.86, "skin": "ffc9a0", "hair": {"style": "braids", "color": "2b1a12", "shade": "1d110b"}, "top": {"color": "2f7d6e", "trim": "f4efe2", "pattern": "zip"}, "pants": "2b2f4a", "shoes": "d9342b", "extras": ["beanie", "scarf"], "cap_color": "f0b429", "scarf": "d9342b"},
+  "kai": {"height": 0.95, "skin": "e9a878", "hair": {"style": "mop", "color": "3a2416", "shade": "2a180e"}, "top": {"color": "34457a", "pattern": "plaid", "pattern_color": "1f2a52"}, "pants": "4a3426", "shoes": "1f1f1f", "extras": ["glasses"]}
+ },
+ "lines": [
+  {"text": "Every night at nine, the lamp outside our house turns on.", "t": [0.2, 3.7]},
+  {"text": "But nobody ever put a bulb in it.", "t": [3.9, 6.2]},
+  {"text": "Tonight it knocked.", "t": [6.5, 8.2]}
+ ],
+ "shots": [
+  {"t": [0, 2.6], "world": "street", "kind": "establish", "subject": "mia", "side": 25,
+   "actors": {"mia": {"at": "hero_door", "yaw": 0, "do": [{"do": "walk", "t": [0.2, 2.6], "to": [1.2, 4.2]}]},
+              "kai": {"at": {"anchor": "hero_door", "off": [-1.4, 0.4]}, "yaw": 0, "do": [{"do": "walk", "t": [0.5, 2.6], "to": [-0.4, 4.0]}]}},
+   "props": [{"kit": "lamp", "at": [2.6, 6.4], "on": [[0, 0], [1.6, 0], [1.7, 1], [1.8, 0.2], [1.9, 1]]}],
+   "lights": [{"at": [2.6, 2.6, 6.4], "color": [2.4, 1.6, 0.7]}]},
+  {"t": [2.6, 4.6], "world": "street", "kind": "two", "subject": ["mia", "kai"], "side": -1,
+   "actors": {"mia": {"at": [1.2, 4.2], "yaw": 40, "do": [{"do": "look", "t": [0.2, 0.6], "v": 0.4}, {"do": "point", "t": [0.6, 1.8]}]},
+              "kai": {"at": [-0.4, 4.0], "yaw": 50, "do": [{"do": "mood", "t": 0.9, "v": -1}, {"do": "turn", "t": [0.8, 1.2], "to": 80}]}},
+   "props": [{"kit": "lamp", "at": [2.6, 6.4], "flicker": true}],
+   "lights": [{"at": [2.6, 2.6, 6.4], "color": [2.4, 1.6, 0.7]}]},
+  {"t": [4.6, 6.4], "world": "street", "kind": "close", "subject": "mia", "side": 15,
+   "actors": {"mia": {"at": [1.2, 4.2], "yaw": 40, "pose": {"look": 0.4}, "do": [{"do": "mood", "t": 0.5, "v": 2}, {"do": "look", "t": [0.5, 0.8], "v": 0.0}]}},
+   "props": [{"kit": "lamp", "at": [2.6, 6.4], "flicker": true}],
+   "lights": [{"at": [2.6, 2.6, 6.4], "color": [2.4, 1.6, 0.7]}]},
+  {"t": [6.4, 8.6], "world": "bedroom", "kind": "push", "subject": "mia", "side": 20, "q": [0.3, 0.42],
+   "actors": {"mia": {"at": "bed", "yaw": 0, "pose": {"sit": true}, "do": [{"do": "mood", "t": 0.9, "v": 2}, {"do": "look", "t": [0.8, 1.1], "v": 0.6}]}},
+   "lights": [{"at": [3.2, 1.4, -2.5], "color": [1.6, 1.1, 0.5]}, {"at": [1.8, 2.2, -3.8], "color": [0.5, 0.7, 1.4]}],
+   "flash": [1.0, 1.35, 1.7]}
+ ]
+}

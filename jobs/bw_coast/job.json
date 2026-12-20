@@ -1,0 +1,28 @@
+{
+ "title": "The letter the sea gave back",
+ "fps": 60, "speed": 1.0,
+ "worlds": {
+  "harbour": {"type": "outdoor", "layout": "coast", "palette": "coast", "seed": 7, "night": false, "mood": "golden", "hero": {"w": 4.0, "floors": 2, "wall": "f7e3b5"}}
+ },
+ "cast": {
+  "noah": {"height": 0.9, "skin": "c98a5f", "hair": {"style": "swept", "color": "1d1410", "shade": "120c09"}, "top": {"color": "f2c14e", "logo": "star", "logo_color": "d9502f"}, "pants": "2f4f7a", "shoes": "f4f4f4", "sole": "2f6fb0", "extras": ["cap", "backpack"], "cap_color": "2f6fb0", "backpack": "d9502f"},
+  "grandma": {"height": 1.0, "skin": "f0c4a0", "hair": {"style": "bun", "color": "d9d9d9", "shade": "bdbdbd"}, "top": {"color": "7a4a8a", "trim": "efe3f5"}, "pants": "3a3a4a", "shoes": "5a3a2a", "extras": ["glasses", "apron"], "apron": "f5f0e6"}
+ },
+ "lines": [
+  {"text": "I threw my letter into the sea last summer.", "t": [0.2, 2.6]},
+  {"text": "This morning it was waiting on the pier.", "t": [2.8, 4.9]},
+  {"text": "And someone had written back.", "t": [5.1, 6.8]}
+ ],
+ "shots": [
+  {"t": [0, 2.7], "world": "harbour", "kind": "establish", "subject": "noah", "side": -35,
+   "actors": {"noah": {"at": [18, 0.36, 18], "yaw": 0, "do": [{"do": "walk", "t": [0, 2.7], "to": [18, 0.36, 26]}]}}},
+  {"t": [2.7, 4.9], "world": "harbour", "kind": "low", "subject": "noah", "side": 30,
+   "actors": {"noah": {"at": [18, 0.36, 26], "yaw": 0, "do": [{"do": "walk", "t": [0, 0.9], "to": [18, 0.36, 27.6]}, {"do": "nod", "t": [0.9, 1.3], "v": 0.45}, {"do": "reach", "t": [1.0, 1.5], "v": 0.3}, {"do": "arm", "t": [1.0, 1.6], "v": 0.9}]}},
+   "props": [{"kit": "letter", "at": [17.8, 0.43, 28.6]}]},
+  {"t": [4.9, 7.0], "world": "harbour", "kind": "close", "subject": "noah", "side": -20,
+   "actors": {"noah": {"at": [18, 0.36, 27.6], "yaw": 0, "do": [{"do": "hold", "t": [0, 2.1], "prop": "letter", "lift": 1.1}, {"do": "nod", "t": [0, 0.4], "v": 0.3}, {"do": "mood", "t": 0.9, "v": 2}]}}},
+  {"t": [7.0, 8.6], "world": "harbour", "kind": "reveal", "subject": "noah", "side": 160,
+   "actors": {"noah": {"at": [18, 0.36, 27.6], "yaw": 0, "do": [{"do": "turn", "t": [0, 0.6], "to": 160}]},
+              "grandma": {"at": [15, 15], "yaw": 20, "do": [{"do": "wave", "t": [0.3, 1.6]}]}}}
+ ]
+}
