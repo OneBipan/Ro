@@ -1,0 +1,48 @@
+name: voice-bank
+on: {workflow_dispatch: {}}
+env: {PIP_CPU: "--index-url https://download.pytorch.org/whl/cpu"}
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4, 5]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-fmt-all >/dev/null
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 $PIP_CPU && pip install -q qwen-tts soundfile
+      - run: python studio/bw/voice_bank.py design --part ${{ matrix.part }} --parts 6 --out bank
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "bank-d${{ matrix.part }}", path: bank/, retention-days: 7}
+  presets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-fmt-all espeak-ng ffmpeg >/dev/null
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 $PIP_CPU && pip install -q qwen-tts soundfile kokoro==0.9.4 edge-tts "misaki[en]"
+      - run: python studio/bw/voice_bank.py presets --out bank
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "bank-presets", path: bank/, retention-days: 7}
+  rank:
+    needs: [design, presets]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {path: bank, pattern: "bank-*"}
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 $PIP_CPU && pip install -q librosa faster-whisper edge-tts soundfile
+      - run: python studio/bw/voice_bank.py rank --inp bank --out final
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "ranked", path: final/, retention-days: 7}
