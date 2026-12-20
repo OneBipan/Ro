@@ -1,0 +1,19 @@
+name: voice-design
+on: {workflow_dispatch: {}}
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {idx: [0, 1, 2, 3]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-fmt-all >/dev/null
+      - run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile
+      - run: python studio/bw/voice_design.py --idx ${{ matrix.idx }} --out design
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "design${{ matrix.idx }}", path: design/, retention-days: 7}
