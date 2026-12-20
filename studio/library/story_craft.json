@@ -1,0 +1,51 @@
+{
+ "source": "Craft rules extracted from the Soni 'Roblox Skill File' (studio/skills/third_party/roblox_story_shorts). Numbers and methods only: none of its story, cast, sets or lines. Where it conflicts with craft_measured.json (measured from 20 top 'In this town' shorts), the measured file wins for that style; these apply to slower narrated mystery stories.",
+ "story": {
+  "opening": "frame 0 shows a visible impossibility",
+  "spine": ["show the ordinary rule", "break it once", "a character tests it", "final shot re-reads the first clue"],
+  "beats_per_minute_s": {"puzzle": [0,3], "rule": [3,15], "cost": [15,30], "test": [30,47], "recognition": [47,56], "visual_answer": [56,60]},
+  "one_sentence_per_action": true,
+  "clue_read_time": "let the viewer see/count the clue before the narrator explains it",
+  "duration_is_final_clock": true
+ },
+ "prep_order": ["character turnaround: front, 3/4, side, back (one per age)", "location sheet: map of entrances/windows/object route, day+night pair", "3 look frames: wide opening, two-person, reveal, clean sky/wall for captions, checked at phone size", "numbered board: line, start/end, subject % height, first/last pose, near/mid/far, eye+target path, light cue, caption, contact sound", "moving preview with a wide glide, a contact and a reveal, compared side by side with the board"],
+ "framing": {
+  "subject_height_frac": {"establishing_large_world": [0.08,0.18], "action": [0.20,0.35]},
+  "distance_formula": "d = H / (2 * q * tan(vfov/2)); H=2, q=0.15, vfov=64 -> 10.7 units; re-check projected box after tilt; move back first if oversized",
+  "insert_rule": "close insert only for a clue, then return to geography",
+  "camera_rig": "animate eye and look-target on separate curves (target = Empty/object); never interpolate between unrelated setups",
+  "parallax": "real lateral travel so near roofs cross faster than far mountains; never fake with a crop",
+  "vfov_deg": [62, 74],
+  "checks": ["clipping", "target overshoot", "flipped horizon", "foot sliding", "screen-direction jumps"]
+ },
+ "performance": {
+  "joints": ["shoulders", "elbows", "hips", "knees", "head turn", "planted feet"],
+  "jump": ["takeoff", "gravity arc", "landing", "recovery"],
+  "contact": "hand reaches surface on the cue frame, then rebounds"
+ },
+ "captions": {
+  "one_word_at_a_time": true,
+  "y_frac": 0.74,
+  "color": "#E4FF04",
+  "outline_px": 10,
+  "font": "Poppins ExtraBold 108px at 1080x1920",
+  "max_width_frac": 0.88,
+  "pop_scale": [0.8, 1.09, 1.0],
+  "pop_frames": 5,
+  "timing": "forced-aligned to the real voice, ordered, non-overlapping"
+ },
+ "sound": {
+  "fast_pass": "short swoosh",
+  "discovery": "small pop",
+  "reveal": "restrained low impact just after",
+  "ambience": "starts low; check for hiss without music",
+  "music_gain_linear": 0.20,
+  "music_note": "only with a supplied/cleared track; apply once",
+  "dialogue": "audible in mono"
+ },
+ "clock": {
+  "speed_rule": "output frame i shows scene time i*s/fps; divide word/contact times by s once; pitch-preserving atempo s",
+  "example": "60 fps, 130 s source at 1.10x -> 7091 frames, 118.18 s"
+ },
+ "delivery": {"video": "1080x1920 60fps H.264", "audio": "stereo AAC 48 kHz", "also": ["720p review file", "editable cues", "project files"], "checks": ["decode end to end", "first/last syllable", "final hit", "no blank frames", "A/V duration within 1 frame"]}
+}

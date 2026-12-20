@@ -1,0 +1,31 @@
+name: skill-test
+on:
+  workflow_dispatch:
+    inputs:
+      start: {default: "0"}
+      length: {default: "5"}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: deps
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg xvfb libegl1 libgl1-mesa-dri libglx-mesa0 > /dev/null
+          pip install -q -r studio/skills/third_party/roblox_story_shorts/src/requirements.txt
+      - name: render skill example (carriage camera test) + its 5 s episode
+        run: |
+          cd studio/skills/third_party/roblox_story_shorts/src
+          export LIBGL_ALWAYS_SOFTWARE=1
+          /usr/bin/time -v xvfb-run -s "-screen 0 1920x1080x24" python render_scene.py --start ${{ inputs.start }} --length ${{ inputs.length }} --width 1080 --out $GITHUB_WORKSPACE/carriage.mp4 2> $GITHUB_WORKSPACE/carriage.log || tail -30 $GITHUB_WORKSPACE/carriage.log
+          /usr/bin/time -v xvfb-run -s "-screen 0 1920x1080x24" python render_scene.py --episode --length 5 --width 1080 --out $GITHUB_WORKSPACE/episode.mp4 2> $GITHUB_WORKSPACE/episode.log || tail -30 $GITHUB_WORKSPACE/episode.log
+          grep -h Elapsed $GITHUB_WORKSPACE/*.log || true
+      - name: stills
+        run: |
+          mkdir -p stills; for v in carriage episode; do [ -f $v.mp4 ] && ffmpeg -v error -i $v.mp4 -vf "select='not(mod(n\,60))'" -vsync 0 stills/${v}_%02d.png; done; ls stills
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: skill-test, path: "stills/\ncarriage.mp4\nepisode.mp4\n*.log", retention-days: 7}
