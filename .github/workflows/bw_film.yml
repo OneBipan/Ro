@@ -19,7 +19,7 @@ jobs:
         with: {path: ~/.cache/huggingface, key: kokoro-82m-v1}
       - run: |
           sudo apt-get -qq update && sudo apt-get -qq install -y espeak-ng ffmpeg rubberband-cli > /dev/null
-          pip install -q "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
           pip install -q "kokoro==0.9.4" soundfile librosa
       - run: python studio/bw/voice.py job jobs/${{ inputs.job }}/job.json
       - uses: actions/upload-artifact@v4

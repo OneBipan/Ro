@@ -16,7 +16,7 @@ jobs:
       - name: deps
         run: |
           sudo apt-get -qq update && sudo apt-get -qq install -y espeak-ng ffmpeg rubberband-cli > /dev/null
-          pip install -q "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
           pip install -q "kokoro==0.9.4" soundfile librosa
       - name: sample voices
         run: python studio/bw/voice.py sample --text "${{ inputs.text }}" --ref jobs/halloween20/private/voice20.mp3 --out voices
