@@ -23,13 +23,28 @@ class Film:
         self.dir = os.path.dirname(os.path.abspath(job_path))
         self.job = json.load(open(job_path, encoding='utf8'))
         j = self.job
+        tp = os.path.join(self.dir, 'build', 'timing.json')
+        self.timing = json.load(open(tp)) if os.path.exists(tp) else None
+        spans = self.timing['lines'] if self.timing else [l['t'] for l in j.get('lines', [])]
+        def tm(v):   # 3.2 | "L2" (line 2 starts) | "L2e+0.3" (0.3 s after line 2 ends)
+            if not isinstance(v, str): return float(v)
+            import re
+            m = re.match(r'L(\d+)(e?)([+-][\d.]+)?$', v.replace(' ', ''))
+            i, e, off = int(m.group(1)), m.group(2), float(m.group(3) or 0)
+            if i >= len(spans): return (spans[-1][1] if spans else 0) + .6 + off
+            return spans[i][1 if e else 0] + off
+        self.tm = tm
+        for sh in j['shots']:
+            sh['t'] = [tm(sh['t'][0]), tm(sh['t'][1])]
+        for k in range(len(j['shots']) - 1):   # shots butt together: no gaps, no overlaps
+            j['shots'][k]['t'][1] = j['shots'][k + 1]['t'][0]
         self.shots = sorted(j['shots'], key=lambda s: s['t'][0])
         self.starts = [s['t'][0] for s in self.shots]
-        self.duration = j.get('duration', self.shots[-1]['t'][1])
+        self.duration = j.get('duration') or max(self.shots[-1]['t'][1], (self.timing or {}).get('duration', 0) + .3)
         self.cast = j.get('cast', {})
         for i, (k, v) in enumerate(self.cast.items()):
             v.setdefault('seed', i * 1.7)
-        self.words = j.get('words') or self._spread(j.get('lines', []))
+        self.words = (self.timing or {}).get('words') or j.get('words') or self._spread(j.get('lines', []))
         self.wts = [w[1] for w in self.words]
         self._cams = {}
 

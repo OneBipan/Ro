@@ -7,6 +7,7 @@ import sys, os, json, argparse
 import numpy as np, soundfile as sf
 
 SR = 24000
+FEMALE = ['af_heart', 'af_bella', 'af_nicole', 'af_sky', 'af_jessica', 'af_river']
 MALE = ['am_puck', 'am_echo', 'am_liam', 'am_michael', 'am_adam', 'am_eric', 'am_fenrir', 'am_onyx', 'bm_lewis', 'bm_george', 'bm_daniel', 'bm_fable']
 _pipes = {}
 
@@ -32,6 +33,20 @@ def say(text, voice, speed=1.0):
         out.append(a); off += len(a) / SR
     return (np.concatenate(out) if out else np.zeros(1, 'f')).astype('f'), words
 
+def timbre(y, sr):
+    import librosa
+    m = librosa.feature.mfcc(y=librosa.resample(y, orig_sr=sr, target_sr=16000) if sr != 16000 else y, sr=16000, n_mfcc=20)
+    return m[1:].mean(1)
+
+def shift(y, steps, sr=SR):
+    """Pitch up/down keeping formants (rubberband via ffmpeg) so it sounds younger, not chipmunk."""
+    import subprocess, tempfile
+    if not steps: return y
+    with tempfile.TemporaryDirectory() as d:
+        sf.write(d + '/i.wav', y, sr)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', d + '/i.wav', '-af', f'rubberband=pitch={2 ** (steps / 12):.5f}:formant=preserved', d + '/o.wav'], check=True)
+        z, _ = sf.read(d + '/o.wav'); return z.astype('f')
+
 def f0_stats(y, sr):
     import librosa
     y = librosa.resample(y, orig_sr=sr, target_sr=16000) if sr != 16000 else y
@@ -44,24 +59,29 @@ def f0_stats(y, sr):
 def sample(a):
     import librosa
     os.makedirs(a.out, exist_ok=True); rows = []
+    rt = None
     if a.ref:
         y, sr = librosa.load(a.ref, sr=None, mono=True)
-        rows.append(dict(voice='REFERENCE', **f0_stats(y, sr)))
+        rows.append(dict(voice='REFERENCE', **f0_stats(y, sr))); rt = timbre(y, sr)
     for v in a.voices.split(','):
         try:
-            y, words = say(a.text, v, a.speed)
+            y0, words = say(a.text, v, a.speed)
         except Exception as e:
             print('skip', v, e); continue
-        sf.write(os.path.join(a.out, f'{v}.wav'), y, SR)
-        dur = words[-1][2] - words[0][1] if words else len(y) / SR
-        rows.append(dict(voice=v, wps=round(len(words) / max(dur, .1), 2), **f0_stats(y, SR)))
-        for st in (2, 3):  # younger: pitch up a little
-            ys = librosa.effects.pitch_shift(y, sr=SR, n_steps=st)
-            sf.write(os.path.join(a.out, f'{v}_up{st}.wav'), ys, SR)
+        dur = words[-1][2] - words[0][1] if words else len(y0) / SR
+        for st in ([0, 4, 6] if v[1] == 'm' else [0, 2]):
+            y = shift(y0, st); name = f'{v}{"_up%d" % st if st else ""}'
+            sf.write(os.path.join(a.out, name + '.wav'), y, SR)
+            r = dict(voice=name, wps=round(len(words) / max(dur, .1), 2), **f0_stats(y, SR))
+            if rt is not None:
+                t = timbre(y, SR); r['timbre_dist'] = round(float(np.linalg.norm(t - rt)), 1)
+            rows.append(r)
     ref = rows[0] if rows and rows[0]['voice'] == 'REFERENCE' else None
     for r in rows:
         if ref and r is not ref:
             r['f0_gap_semitones'] = round(abs(12 * np.log2(max(r['f0'], 1) / max(ref['f0'], 1))), 2)
+            r['score'] = round(r['f0_gap_semitones'] + .15 * r.get('timbre_dist', 0) + 2 * abs(r['spread'] - ref['spread']), 2)
+    rows[1:] = sorted(rows[1:], key=lambda r: r.get('score', 0))
     json.dump(rows, open(os.path.join(a.out, 'metrics.json'), 'w'), indent=1)
     for r in rows: print(r)
 
@@ -73,7 +93,7 @@ def job(a):
     for ln in j['lines']:
         y, ws = say(ln['text'], ln.get('voice', voice), speed * ln.get('rate', 1.0))
         if shift or ln.get('pitch'):
-            import librosa; y = librosa.effects.pitch_shift(y, sr=SR, n_steps=shift + ln.get('pitch', 0))
+            y = globals()['shift'](y, shift + ln.get('pitch', 0))
         # trim leading/trailing silence so pauses are ours
         nz = np.where(np.abs(y) > .01)[0]; a0, a1 = (nz[0], nz[-1] + 1) if len(nz) else (0, len(y)); y = y[max(0, a0 - 600):a1 + 1200]
         lead = max(0, a0 - 600) / SR
@@ -88,6 +108,6 @@ def job(a):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); sub = p.add_subparsers(dest='cmd')
-    s = sub.add_parser('sample'); s.add_argument('--text', required=True); s.add_argument('--ref'); s.add_argument('--out', default='voices'); s.add_argument('--voices', default=','.join(MALE)); s.add_argument('--speed', type=float, default=1.1)
+    s = sub.add_parser('sample'); s.add_argument('--text', required=True); s.add_argument('--ref'); s.add_argument('--out', default='voices'); s.add_argument('--voices', default=','.join(MALE + FEMALE)); s.add_argument('--speed', type=float, default=1.1)
     jb = sub.add_parser('job'); jb.add_argument('job')
     a = p.parse_args(); {'sample': sample, 'job': job}[a.cmd](a)

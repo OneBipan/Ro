@@ -11,10 +11,14 @@ p.add_argument('--start', type=float, default=0); p.add_argument('--length', typ
 p.add_argument('--full', action='store_true'); p.add_argument('--clean', action='store_true')
 p.add_argument('--speed', type=float, default=None); p.add_argument('--out', default='preview.mp4')
 p.add_argument('--stills', type=int, default=0, help='also save N evenly spaced PNG stills')
+p.add_argument('--shard', default='', help='i/N: render the i-th of N equal parts of the full film')
 a = p.parse_args()
 f = Film(a.job)
-speed = a.speed or f.job.get('speed', 1.0)
+speed = a.speed or (1.0 if f.timing else f.job.get('speed', 1.0))  # a voiced job is already on the final clock
 end_scene = f.duration if a.full else min(f.duration, a.start + a.length * speed)
+if a.shard:
+    i, N = map(int, a.shard.split('/')); total = int(round(f.duration / speed * a.fps)); per = -(-total // N)
+    a.start = i * per * speed / a.fps; end_scene = min(f.duration, (i + 1) * per * speed / a.fps)
 n = int(round((end_scene - a.start) / speed * a.fps))
 r = Engine(a.width)
 cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{r.W}x{r.H}', '-r', str(a.fps), '-i', '-', '-an',

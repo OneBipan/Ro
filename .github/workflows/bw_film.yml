@@ -1,0 +1,75 @@
+name: blockworld-film
+on:
+  workflow_dispatch:
+    inputs:
+      job: {default: bw_snow}
+      width: {default: "1080"}
+      fps: {default: "60"}
+      shards: {default: '[0,1,2,3]'}
+      length: {default: "0", description: "0 = full film, else seconds (test)"}
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: kokoro-82m-v1}
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y espeak-ng ffmpeg rubberband-cli > /dev/null
+          pip install -q "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro==0.9.4" soundfile librosa
+      - run: python studio/bw/voice.py job jobs/${{ inputs.job }}/job.json
+      - uses: actions/upload-artifact@v4
+        with: {name: build, path: "jobs/${{ inputs.job }}/build/", retention-days: 7}
+  render:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      matrix:
+        shard: ${{ fromJSON(inputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {name: build, path: "jobs/${{ inputs.job }}/build/"}
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg xvfb libegl1 libgl1-mesa-dri libglx-mesa0 > /dev/null
+          pip install -q numpy scipy pillow moderngl glcontext
+          mkdir -p studio/bw/fonts && curl -fsSL -o studio/bw/fonts/Poppins-ExtraBold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-ExtraBold.ttf
+      - name: render shard
+        run: |
+          export LIBGL_ALWAYS_SOFTWARE=1
+          N=$(python -c "import json;print(len(json.loads('${{ inputs.shards }}')))")
+          L=${{ inputs.length }}
+          if [ "$L" = "0" ]; then A="--shard ${{ matrix.shard }}/$N"; else A="--start $(python -c "print(${{ matrix.shard }}*$L/$N)") --length $(python -c "print($L/$N)")"; fi
+          xvfb-run -s "-screen 0 1920x1080x24" python studio/bw/render.py jobs/${{ inputs.job }}/job.json --width ${{ inputs.width }} --fps ${{ inputs.fps }} $A --out part_${{ matrix.shard }}.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "part_${{ matrix.shard }}", path: "part_${{ matrix.shard }}.mp4", retention-days: 3}
+  finish:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {name: build, path: "jobs/${{ inputs.job }}/build/"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "part_*", merge-multiple: true, path: parts}
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q numpy scipy soundfile pillow
+          ls parts | sort -t_ -k2 -n | sed "s/^/file 'parts\//; s/$/'/" > list.txt; cat list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy picture.mp4
+          python studio/bw/sound.py jobs/${{ inputs.job }}/job.json picture.mp4 ${{ inputs.job }}.mp4
+          ffmpeg -v error -i ${{ inputs.job }}.mp4 -vf scale=720:1280:flags=lanczos -c:v libx264 -crf 23 -preset veryfast -c:a aac -b:a 160k -movflags +faststart ${{ inputs.job }}_review.mp4
+          mkdir -p stills; ffmpeg -v error -i ${{ inputs.job }}.mp4 -vf "fps=1,scale=300:-1,tile=8x8:padding=4" -frames:v 1 stills/sheet.jpg
+          ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate,duration -of compact ${{ inputs.job }}.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: final, path: "${{ inputs.job }}.mp4\n${{ inputs.job }}_review.mp4\nstills/\njobs/${{ inputs.job }}/build/", retention-days: 14}
