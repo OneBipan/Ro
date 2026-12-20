@@ -79,7 +79,7 @@ def rank(a):
         if not os.path.exists(wav): continue
         y, _ = librosa.load(wav, sr=16000)
         s = float(mos(torch.from_numpy(y).unsqueeze(0), 16000).item())
-        hyp = re.sub(r'[^a-z ]', '', ' '.join(x.text for x in wh.transcribe(wav, beam_size=1)[0]).lower()).split()
+        hyp = re.sub(r'[^a-z ]', '', ' '.join(x.text for x in wh.transcribe(y.astype('float32'), beam_size=1, language='en')[0]).lower()).split()
         import difflib; acc = difflib.SequenceMatcher(None, ref, hyp).ratio()
         f0 = librosa.yin(y, fmin=70, fmax=500, sr=16000, frame_length=1024); e = librosa.feature.rms(y=y, frame_length=1024, hop_length=256)[0][:len(f0)]
         f = f0[:len(e)][e > e.max() * .15]
