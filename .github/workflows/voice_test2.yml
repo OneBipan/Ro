@@ -1,0 +1,33 @@
+name: voice-test-2
+on:
+  workflow_dispatch:
+    inputs:
+      text: {default: "In my town, there's a lamp that turns on by itself every night at nine. But here's the thing. Nobody ever put a bulb in it."}
+jobs:
+  edge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q edge-tts && python studio/bw/voice2.py edge --text "${{ inputs.text }}" --out voices2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: edge, path: voices2/, retention-days: 7}
+  chatter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: chatterbox-v1}
+      - run: |
+          pip install -q "torch==2.6.0" "torchaudio==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts
+      - run: /usr/bin/time -v python studio/bw/voice2.py chatter --text "${{ inputs.text }}" --out voices2 2>&1 | grep -E "chatter|Elapsed|Error|error" | tail -20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: chatter, path: voices2/, retention-days: 7}
