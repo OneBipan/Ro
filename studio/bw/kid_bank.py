@@ -96,7 +96,7 @@ def rank(a):
     for k, r in enumerate([r for r in rows if r['passed']], 1):
         r['rank'] = k; n = f"{a.out}/n{k:02d}"; asyncio.run(say(f"Number {k}.", n + '.mp3'))
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', n + '.mp3', '-ar', '24000', '-ac', '1', n + '.wav'])
-        cw = f"{a.out}/each/{k:02d} {r['name'].replace('/', '-')}.wav"
+        cw = f"{a.out}/each/{k:02d} " + re.sub(r'[^A-Za-z0-9 ._()-]', '', r['name'].replace('->', 'to')) + ".wav"
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', r['wav'], '-ar', '24000', '-ac', '1', '-af', 'loudnorm=I=-16:TP=-1.5', cw])
         for p in (n + '.wav', sil, cw, sil, sil): lst.write(f"file '{os.path.abspath(p)}'\n")
     lst.close()
