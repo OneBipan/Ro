@@ -1,0 +1,71 @@
+name: kid-voices
+on:
+  workflow_dispatch:
+    inputs:
+      src_run: {default: "50639033322", description: "voice-bank run with young adult voices"}
+permissions: {actions: read, contents: read}
+env: {CPU: "--index-url https://download.pytorch.org/whl/cpu"}
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4, 5]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-fmt-all >/dev/null
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU && pip install -q qwen-tts soundfile
+      - run: python studio/bw/kid_bank.py design --part ${{ matrix.part }} --parts 6 --out kids
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "kids-d${{ matrix.part }}", path: kids/, retention-days: 7}
+  praat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {path: src, pattern: "bank-d*", run-id: "${{ inputs.src_run }}", github-token: "${{ github.token }}"}
+      - run: pip install -q praat-parselmouth numpy && python studio/bw/kid_bank.py praat --src src --out kids
+      - uses: actions/upload-artifact@v4
+        with: {name: "kids-praat", path: kids/, retention-days: 7}
+  vc:
+    needs: design
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.10"}
+      - uses: actions/download-artifact@v4
+        with: {path: src, pattern: "bank-d*", run-id: "${{ inputs.src_run }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {path: refs, pattern: "kids-d*"}
+      - run: |
+          git clone -q --depth 1 https://github.com/Plachtaa/seed-vc.git seed-vc
+          pip install -q torch==2.4.0 torchaudio==2.4.0 $CPU
+          pip install -q scipy==1.13.1 librosa==0.10.2 "huggingface-hub>=0.28.1" munch==4.0.0 einops==0.8.0 descript-audio-codec==1.0.0 pydub resemblyzer transformers==4.46.3 soundfile numpy==1.26.4 hydra-core==1.3.2 pyyaml python-dotenv accelerate
+      - run: python studio/bw/kid_bank.py vc --src src --ref refs --repo seed-vc --out kids
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "kids-vc", path: kids/, retention-days: 7}
+  rank:
+    needs: [design, praat, vc]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {path: kids, pattern: "kids-*"}
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU && pip install -q librosa faster-whisper edge-tts soundfile
+      - run: python studio/bw/kid_bank.py rank --inp kids --out final
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "kids-ranked", path: final/, retention-days: 7}
