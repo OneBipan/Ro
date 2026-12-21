@@ -6,18 +6,30 @@ jobs:
   gen:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}}
+    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU && pip install -q qwen-tts soundfile
-      - run: python studio/bw/voice_emotion.py gen --part ${{ matrix.part }} --parts 12 --out emo
+      - run: python studio/bw/voice_emotion.py clone --part ${{ matrix.part }} --parts 8 --out emo
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "emo-${{ matrix.part }}", path: emo/, retention-days: 7}
+  zonos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q torch torchaudio $CPU && pip install -q "transformers>=4.57" soundfile librosa huggingface_hub accelerate && (pip install -q zyphra-textnorm || true)
+      - run: python studio/bw/voice_emotion.py zclone --out emo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "emo-z", path: emo/, retention-days: 7}
   score:
-    needs: gen
+    needs: [gen, zonos]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 40

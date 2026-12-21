@@ -30,6 +30,28 @@ def gen(a):
         line, act, _, _ = EMO[e]; ins = f"{V['core']}. Acting: {act}"; torch.manual_seed(s)
         w, sr = m.generate_voice_design(text=line, language="English", instruct=ins)
         sid = f"{e}_{s}"; sf.write(f"{a.out}/{sid}.wav", w[0], sr); json.dump({'id': sid, 'emotion': e, 'seed': s, 'instruct': ins}, open(f"{a.out}/{sid}.json", 'w')); print('ok', sid, flush=True)
+def clone(a):
+    # identity-safe route: Qwen3 Base clones the anchor (ICL with its transcript) and acts from the line itself
+    import torch, soundfile as sf; from qwen_tts import Qwen3TTSModel
+    torch.set_num_threads(os.cpu_count()); os.makedirs(a.out, exist_ok=True)
+    m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32, attn_implementation="sdpa")
+    pr = m.create_voice_clone_prompt(ref_audio=ANCHOR, ref_text=V['text'], x_vector_only_mode=False)
+    jobs = [(e, s) for e in EMO for s in SEEDS[:4]]
+    for k, (e, s) in enumerate(jobs):
+        if k % a.parts != a.part: continue
+        torch.manual_seed(s); w, sr = m.generate_voice_clone(text=EMO[e][0], language="English", voice_clone_prompt=pr)
+        sid = f"clone_{e}_{s}"; sf.write(f"{a.out}/{sid}.wav", w[0], sr); json.dump({'id': sid, 'emotion': e, 'seed': s, 'route': 'base_clone'}, open(f"{a.out}/{sid}.json", 'w')); print('ok', sid, flush=True)
+def zclone(a):
+    # second identity-safe route: ZONOS3-Mini speaker embedding of the anchor, fast on CPU
+    import torch, librosa; from transformers import AutoModel
+    torch.set_num_threads(os.cpu_count()); os.makedirs(a.out, exist_ok=True)
+    m = AutoModel.from_pretrained("Zyphra/ZONOS3-Mini-hf", trust_remote_code=True).to("cpu")
+    y, sr = librosa.load(ANCHOR, sr=24000)
+    for e in EMO:
+        for s in SEEDS[:4]:
+            out = m.generate(EMO[e][0], speaker_audio=torch.from_numpy(y).unsqueeze(0), speaker_sample_rate=sr, seed=s)
+            import soundfile as sf; sid = f"zonos_{e}_{s}"; sf.write(f"{a.out}/{sid}.wav", out.waveform.numpy().squeeze(), out.sampling_rate)
+            json.dump({'id': sid, 'emotion': e, 'seed': s, 'route': 'zonos_clone'}, open(f"{a.out}/{sid}.json", 'w')); print('ok', sid, flush=True)
 def measure(y, sr):
     import numpy as np, librosa
     f0, _, _ = librosa.pyin(y, fmin=100, fmax=650, sr=sr, frame_length=1024); v = f0[~np.isnan(f0)]
@@ -57,10 +79,10 @@ def score(a):
     for r in sorted(rows, key=lambda r: (not r['ok'], -r['score'])): best.setdefault(r['emotion'], r)
     for n, e in enumerate(EMO, 1):
         r = best.get(e)
-        if r: r['pick'] = True; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', r['wav'], '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '44100', '-b:a', '192k', f"{a.out}/voices/{n:02d} {e.capitalize()}.mp3"])
+        if r and r['ok']: r['pick'] = True; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', r['wav'], '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '44100', '-b:a', '192k', f"{a.out}/voices/{n:02d} {e.capitalize()}.mp3"])
     for r in rows: r.pop('wav', None)
     json.dump({'anchor': base, 'rows': rows}, open(f"{a.out}/emotion_rank.json", 'w'), indent=1)
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('cmd'); p.add_argument('--part', type=int, default=0); p.add_argument('--parts', type=int, default=1)
     p.add_argument('--out', default='emo'); p.add_argument('--inp', default='emo'); p.add_argument('--min_sim', type=float, default=0.55)
-    a = p.parse_args(); {'gen': gen, 'score': score}[a.cmd](a)
+    a = p.parse_args(); {'gen': gen, 'score': score, 'clone': clone, 'zclone': zclone}[a.cmd](a)
