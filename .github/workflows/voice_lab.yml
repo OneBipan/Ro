@@ -1,0 +1,35 @@
+name: voice-lab
+on:
+  push: {branches: [voice-lab], paths: ["studio/bw/voice_lab.py", ".github/workflows/voice_lab.yml"]}
+  workflow_dispatch: {}
+permissions: {contents: read}
+env: {CPU: "--index-url https://download.pytorch.org/whl/cpu"}
+jobs:
+  vox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4, 5]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: pip install -q torch torchaudio $CPU && pip install -q voxcpm soundfile
+      - run: python studio/bw/voice_lab.py vox --part ${{ matrix.part }} --parts 6 --out lab
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "vox-${{ matrix.part }}", path: lab/, retention-days: 7}
+  zonos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: pip install -q torch torchaudio $CPU && pip install -q "transformers>=4.57" soundfile huggingface_hub accelerate && (pip install -q zyphra-textnorm || true)
+      - run: python studio/bw/voice_lab.py zonos --part ${{ matrix.part }} --parts 4 --out lab
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "zonos-${{ matrix.part }}", path: lab/, retention-days: 7}
