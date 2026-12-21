@@ -31,7 +31,17 @@ def zonos(a):
     import torch; from transformers import AutoModel; from huggingface_hub import list_repo_files
     torch.set_num_threads(os.cpu_count())
     m = AutoModel.from_pretrained("Zyphra/ZONOS3-Mini-hf", trust_remote_code=True).to("cpu")
-    names = sorted({os.path.splitext(os.path.basename(f))[0] for f in list_repo_files("Zyphra/ZONOS3-Mini-hf") if f.startswith('voices/')}) or ["Savannah"]
+    import inspect
+    info = {'generate_sig': str(inspect.signature(m.generate)), 'attrs': [x for x in dir(m) if 'voice' in x.lower() or 'speaker' in x.lower() or 'control' in x.lower() or 'steer' in x.lower()],
+            'files': [f for f in list_repo_files("Zyphra/ZONOS3-Mini-hf") if not f.endswith(('.md',))][:200]}
+    names = []
+    for at in ('voices', 'available_voices', 'list_voices', 'default_voices', 'speakers'):
+        v = getattr(m, at, None)
+        try: v = v() if callable(v) else v
+        except Exception: v = None
+        if v: names = sorted(list(v.keys() if hasattr(v, 'keys') else v)); break
+    names = [n for n in names if isinstance(n, str)] or ["Savannah"]
+    info['names'] = names; json.dump(info, open(f"{a.out}/zonos_info.json", 'w'), indent=1); print(info, flush=True)
     print('voices', names, flush=True); json.dump(names, open(f"{a.out}/zonos_voices.json", 'w'))
     for k, n in enumerate(names):
         if k % a.parts != a.part: continue

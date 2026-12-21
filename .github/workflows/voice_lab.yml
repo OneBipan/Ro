@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-      - run: pip install -q torch torchaudio $CPU && pip install -q voxcpm soundfile
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU && pip install -q voxcpm soundfile && pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU
       - run: python studio/bw/voice_lab.py vox --part ${{ matrix.part }} --parts 6 --out lab
       - uses: actions/upload-artifact@v4
         if: always()
