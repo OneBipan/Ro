@@ -32,7 +32,8 @@ def prep(a):
     os.makedirs(a.out, exist_ok=True)
     subprocess.run(['python', '-m', 'demucs', '--two-stems=vocals', '-n', 'htdemucs', '-o', '/tmp/sep', a.ref], check=True)
     voc = glob.glob('/tmp/sep/htdemucs/*/vocals.wav')[0]; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', voc, '-ac', '1', '-ar', '24000', f'{a.out}/ref_vocals.wav'], check=True)
-    segs, _ = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(f'{a.out}/ref_vocals.wav', word_timestamps=True, language='en')
+    import librosa; y16, _ = librosa.load(f'{a.out}/ref_vocals.wav', sr=16000)
+    segs, _ = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(y16.astype('float32'), word_timestamps=True, language='en')
     words = [w for s in segs for w in s.words]; text = ' '.join(w.word.strip() for w in words)
     # test line = reference's own first ~8 s of words, so prosody numbers compare like for like
     t0 = words[0].start; cut = [w for w in words if w.end - t0 <= 8.5]; line = ' '.join(w.word.strip() for w in cut)
