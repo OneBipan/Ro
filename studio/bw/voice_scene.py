@@ -52,13 +52,14 @@ def act(a):
         sf.write(f'{a.out}/L{l}_{s}.wav', w[0], sr); print('ok', l, s, flush=True)
 def vc(a):
     import numpy as np, librosa, torch, soundfile as sf
-    from openvoice.api import ToneColorConverter
+    from openvoice.api import ToneColorConverter, OpenVoiceBaseClass
     from speechbrain.inference.speaker import EncoderClassifier
     ref = json.load(open(glob.glob(f'{a.state}/**/ref_lines.json', recursive=True)[0]))
     ec = EncoderClassifier.from_hparams("speechbrain/spkrec-ecapa-voxceleb", savedir="/tmp/ecapa", run_opts={"device": "cpu"})
     def emb(p): y, _ = librosa.load(p, sr=16000); z = ec.encode_batch(torch.from_numpy(y).unsqueeze(0)).squeeze().numpy(); return z / np.linalg.norm(z)
     aemb = emb(ANCHOR)
-    tc = ToneColorConverter('ckpt/converter/config.json', device='cpu', enable_watermark=False); tc.load_ckpt('ckpt/converter/checkpoint.pth')
+    tc = ToneColorConverter.__new__(ToneColorConverter); OpenVoiceBaseClass.__init__(tc, 'ckpt/converter/config.json', device='cpu')
+    tc.watermark_model = None; tc.version = getattr(tc.hps, '_version_', 'v1'); tc.load_ckpt('ckpt/converter/checkpoint.pth')
     tgt = tc.extract_se([ANCHOR]); os.makedirs(f'{a.out}/lines', exist_ok=True); rows = []; parts = []
     for l, (text, d) in enumerate(LINES):
         r = ref[l] or {}; cands = []

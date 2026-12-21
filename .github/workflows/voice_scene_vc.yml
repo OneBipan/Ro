@@ -1,0 +1,28 @@
+name: voice-scene-vc
+on: {push: {branches: [voice-lab], paths: ["studio/bw/scene_vc_run.txt", ".github/workflows/voice_scene_vc.yml"]}, workflow_dispatch: {}}
+permissions: {contents: read, actions: read}
+env: {CPU: "--index-url https://download.pytorch.org/whl/cpu"}
+jobs:
+  vc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.10"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: echo "RID=$(cat studio/bw/scene_vc_run.txt)" >> $GITHUB_ENV
+      - uses: actions/download-artifact@v4
+        with: {name: st, path: st, run-id: "${{ env.RID }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {path: sc, pattern: "act-*", run-id: "${{ env.RID }}", github-token: "${{ github.token }}"}
+      - run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU
+          pip install -q librosa soundfile speechbrain unidecode inflect eng_to_ipa pypinyin cn2an jieba huggingface_hub
+          pip install -q --no-deps git+https://github.com/myshell-ai/OpenVoice.git
+          pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU
+          python -c "from huggingface_hub import snapshot_download; snapshot_download('myshell-ai/OpenVoiceV2', local_dir='ckpt', allow_patterns=['converter/*'])"
+      - run: python studio/bw/voice_scene.py vc --state st --inp sc --out final
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: scene-final, path: final/, retention-days: 7}
