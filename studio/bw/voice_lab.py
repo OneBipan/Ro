@@ -19,8 +19,6 @@ def vox(a):
     import torch; from voxcpm import VoxCPM
     torch.set_num_threads(os.cpu_count())
     m = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, device="cpu", optimize=False)
-    try: m.tts_model.to(torch.float32)
-    except Exception as e: print('fp32 cast skipped', e)
     for k, (sid, desc, text) in enumerate(VOX):
         if k % a.parts != a.part: continue
         t = time.time(); torch.manual_seed(7)
@@ -51,6 +49,17 @@ def zonos(a):
             except Exception as e: print('fail', n, e, flush=True); break
             sid = f"zonos_{n}_{tag}"; mp3(out.waveform.numpy().squeeze(), out.sampling_rate, f"{a.out}/{sid}.mp3")
             json.dump({'id': sid, 'engine': 'ZONOS3-Mini', 'voice': n, 'secs': round(time.time() - t)}, open(f"{a.out}/{sid}.json", 'w')); print('ok', sid, round(time.time() - t), flush=True)
+def zclone(a):
+    # ZONOS3-Mini clones each VoxCPM2-designed kid voice (our own design, not the reference) and speaks both lines: fast emotion renders
+    import torch, glob, librosa; from transformers import AutoModel
+    torch.set_num_threads(os.cpu_count())
+    m = AutoModel.from_pretrained("Zyphra/ZONOS3-Mini-hf", trust_remote_code=True).to("cpu")
+    for f in sorted(glob.glob(f"{a.inp}/**/vox*.mp3", recursive=True)):
+        sid0 = os.path.basename(f)[:-4]; y, sr = librosa.load(f, sr=24000, mono=True)
+        for tag, text in (("story", TEXT), ("scared", SCARED)):
+            t = time.time(); out = m.generate(text, speaker_audio=torch.from_numpy(y).unsqueeze(0), speaker_sample_rate=sr, seed=0)
+            sid = f"zclone_{sid0}_{tag}"; mp3(out.waveform.numpy().squeeze(), out.sampling_rate, f"{a.out}/{sid}.mp3")
+            json.dump({'id': sid, 'engine': 'ZONOS3-Mini clone of ' + sid0, 'secs': round(time.time() - t)}, open(f"{a.out}/{sid}.json", 'w')); print('ok', sid, flush=True)
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('cmd'); p.add_argument('--part', type=int, default=0); p.add_argument('--parts', type=int, default=1); p.add_argument('--out', default='lab')
-    a = p.parse_args(); os.makedirs(a.out, exist_ok=True); {'vox': vox, 'zonos': zonos}[a.cmd](a)
+    p = argparse.ArgumentParser(); p.add_argument('cmd'); p.add_argument('--part', type=int, default=0); p.add_argument('--parts', type=int, default=1); p.add_argument('--out', default='lab'); p.add_argument('--inp', default='voxin')
+    a = p.parse_args(); os.makedirs(a.out, exist_ok=True); {'vox': vox, 'zonos': zonos, 'zclone': zclone}[a.cmd](a)
