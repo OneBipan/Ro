@@ -1,0 +1,36 @@
+name: voice-boy
+on: {push: {branches: [voice-lab], paths: ["studio/bw/voice_boy.py", ".github/workflows/voice_boy.yml"]}, workflow_dispatch: {}}
+permissions: {actions: read, contents: read}
+env: {CPU: "--index-url https://download.pytorch.org/whl/cpu"}
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-fmt-all >/dev/null
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU && pip install -q qwen-tts soundfile
+      - run: python studio/bw/voice_boy.py design --part ${{ matrix.part }} --parts 8 --out boy
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "boy-d${{ matrix.part }}", path: boy/, retention-days: 7}
+  rank:
+    needs: design
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {path: boy, pattern: "boy-d*"}
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU && pip install -q librosa faster-whisper resemblyzer soundfile
+      - run: python studio/bw/voice_boy.py rank --inp boy --out final --top 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "boy-final", path: final/, retention-days: 7}
