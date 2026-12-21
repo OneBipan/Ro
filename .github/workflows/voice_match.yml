@@ -1,0 +1,119 @@
+name: voice-match
+on: {push: {branches: [voice-lab], paths: ["studio/bw/voice_match.py", ".github/workflows/voice_match.yml"]}, workflow_dispatch: {}}
+permissions: {contents: read}
+env: {CPU: "--index-url https://download.pytorch.org/whl/cpu"}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU && pip install -q demucs faster-whisper librosa speechbrain soundfile && pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU
+      - run: python studio/bw/voice_match.py prep --out s0
+      - uses: actions/upload-artifact@v4
+        with: {name: s0, path: s0/, retention-days: 7}
+  gen1:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {name: s0, path: st}
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU && pip install -q qwen-tts soundfile
+      - run: python studio/bw/voice_match.py gen --inp st --out g --round 1 --part ${{ matrix.part }} --parts 12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "g1-${{ matrix.part }}", path: g/, retention-days: 7}
+  score1:
+    needs: gen1
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {name: s0, path: st}
+      - uses: actions/download-artifact@v4
+        with: {path: gall, pattern: "g*-*"}
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU && pip install -q librosa speechbrain soundfile && pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU
+      - run: python studio/bw/voice_match.py score --state st --inp gall --out s1 
+      - uses: actions/upload-artifact@v4
+        with: {name: s1, path: s1/, retention-days: 7}
+  gen2:
+    needs: score1
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {name: s1, path: st}
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU && pip install -q qwen-tts soundfile
+      - run: python studio/bw/voice_match.py gen --inp st --out g --round 2 --part ${{ matrix.part }} --parts 12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "g2-${{ matrix.part }}", path: g/, retention-days: 7}
+  score2:
+    needs: gen2
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {name: s1, path: st}
+      - uses: actions/download-artifact@v4
+        with: {path: gall, pattern: "g*-*"}
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU && pip install -q librosa speechbrain soundfile && pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU
+      - run: python studio/bw/voice_match.py score --state st --inp gall --out s2 
+      - uses: actions/upload-artifact@v4
+        with: {name: s2, path: s2/, retention-days: 7}
+  gen3:
+    needs: score2
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {name: s2, path: st}
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU && pip install -q qwen-tts soundfile
+      - run: python studio/bw/voice_match.py gen --inp st --out g --round 3 --part ${{ matrix.part }} --parts 12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "g3-${{ matrix.part }}", path: g/, retention-days: 7}
+  score3:
+    needs: gen3
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {name: s2, path: st}
+      - uses: actions/download-artifact@v4
+        with: {path: gall, pattern: "g*-*"}
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU && pip install -q librosa speechbrain soundfile && pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU
+      - run: python studio/bw/voice_match.py score --state st --inp gall --out s3 --final
+      - uses: actions/upload-artifact@v4
+        with: {name: s3, path: s3/, retention-days: 7}
