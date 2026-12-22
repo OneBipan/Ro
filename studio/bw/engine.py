@@ -261,7 +261,7 @@ postfs=r'''#version 330
 in vec2 uv;
 uniform sampler2D pic,caption,Zbuf;
 uniform vec2 csize;
-uniform float fade,flash,cy,sat,gain,lift,vig,hdr,focus,aperture,expo,bloomk;
+uniform float fade,flash,cy,sat,gain,lift,vig,hdr,focus,aperture,expo,bloomk,tmap;
 uniform vec3 warm;
 out vec4 px;
 void main(){
@@ -312,8 +312,15 @@ void main(){
   vec3 b1=textureLod(pic,u,2.).rgb,b2=textureLod(pic,u,3.5).rgb,b3=textureLod(pic,u,5.).rgb,b4=textureLod(pic,u,6.5).rgb;
   c+=bloomk*(max(b1-1.,0.)*.5+max(b2-.8,0.)*.6+max(b3-.6,0.)*.7+max(b4-.5,0.)*.8);
   c*=expo;
+  if(tmap>.5){   // AgX (minimal, Wrensch fit): warm pools roll off to cream white instead of clipping orange
+   const mat3 ins=mat3(.842479062253094,.0423282422610123,.0423756549057051,.0784335999999992,.878468636469772,.0784336,.0792237451477643,.0791661274605434,.879142973793104);
+   const mat3 outs=mat3(1.19687900512017,-.0528968517574562,-.0529716355144438,-.0980208811401368,1.15190312990417,-.0980434501171241,-.0990297440797205,-.0989611768448433,1.15107367264116);
+   c=ins*max(c,0.);c=clamp((log2(max(c,1e-10))+12.47393)/16.500999,0.,1.);
+   vec3 x2=c*c,x4=x2*x2;c=15.5*x4*x2-40.14*x4*c+31.96*x4-6.868*x2*c+.4298*x2+.1191*c-.00232;
+   c=outs*c;c=clamp(c,0.,1.);   // already display-encoded
+  }else{
   c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);   // ACES fitted (Narkowicz)
-  c=pow(clamp(c,0.,1.),vec3(1./1.15));
+  c=pow(clamp(c,0.,1.),vec3(1./1.15));}
  }else{
  c+=a.rgb*a.a*.41+b.a*b.rgb*.48;
  c+=max(a.rgb-.82,0.)*.23;}
@@ -472,7 +479,7 @@ class Engine:
   self.post['csize'].value=size;self.post['fade'].value=fade;self.post['flash'].value=flash
   lk=dict(self.look);lk.update(style.get('grade',{}))
   for k in ('cy','sat','gain','lift','vig'):self.post[k].value=float(lk[k])
-  self.post['hdr'].value=float(self.hdr);self.post['expo'].value=float(lk.get('exposure',1.));self.post['bloomk'].value=float(lk.get('bloom',1.))
+  self.post['hdr'].value=float(self.hdr);self.post['expo'].value=float(lk.get('exposure',1.));self.post['bloomk'].value=float(lk.get('bloom',1.));self.post['tmap'].value=float(lk.get('tonemap','agx')=='agx')
   dof=lk.get('dof',0.)*style.get('dof',1.);self.post['aperture'].value=float(dof)
   self.post['focus'].value=float(style.get('focus',np.linalg.norm(np.array(at)-np.array(eye))))
   self.post['warm'].value=tuple(lk['warm'])

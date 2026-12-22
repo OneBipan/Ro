@@ -1,15 +1,5 @@
 [
  {
-  "name": "A now",
-  "look": {
-   "hdr": 0,
-   "round": 0,
-   "emit": 0,
-   "dof": 0,
-   "gloss": 0
-  }
- },
- {
   "name": "B shapes",
   "look": {
    "hdr": 0,
@@ -23,134 +13,222 @@
     "hair": {
      "style": "messy",
      "color": "e0261c",
-     "shade": "a01410"
+     "shade": "a01410",
+     "len": 0.3,
+     "count": 32,
+     "thick": 0.22,
+     "fringe": 6
     }
    },
    "mom": {
     "hair": {
      "style": "shaggy",
      "color": "7a4826",
-     "shade": "5a3218"
+     "shade": "5a3218",
+     "len": 0.42,
+     "thick": 0.24
     }
    },
    "max": {
     "hair": {
      "style": "fluffy",
      "color": "141414",
-     "shade": "050505"
+     "shade": "050505",
+     "len": 0.24
     }
    },
    "taken": {
     "hair": {
      "style": "spiky_anime",
      "color": "f0d050",
-     "shade": "c8a830"
+     "shade": "c8a830",
+     "len": 0.36
     }
    }
   }
  },
  {
-  "name": "C light",
+  "name": "C2 light",
   "look": {
    "hdr": 1,
    "round": 0.32,
    "emit": 1,
-   "emit_k": 1.0,
-   "gloss": 0.55,
-   "exposure": 1.25,
-   "bloom": 1.2,
-   "amb_k": 0.45,
-   "key_k": 0.5,
+   "emit_k": 0.35,
+   "gloss": 0.5,
+   "exposure": 0.85,
+   "bloom": 0.7,
+   "amb_k": 0.3,
+   "key_k": 0.35,
    "dof": 0,
-   "sat": 1.15,
+   "sat": 1.1,
    "gain": 1.0,
    "lift": 0,
    "warm": [
-    1.03,
+    1.02,
     1,
-    0.95
-   ]
+    0.97
+   ],
+   "tonemap": "agx"
   },
   "cast": {
    "leo": {
     "hair": {
      "style": "messy",
      "color": "e0261c",
-     "shade": "a01410"
+     "shade": "a01410",
+     "len": 0.3,
+     "count": 32,
+     "thick": 0.22,
+     "fringe": 6
     }
    },
    "mom": {
     "hair": {
      "style": "shaggy",
      "color": "7a4826",
-     "shade": "5a3218"
+     "shade": "5a3218",
+     "len": 0.42,
+     "thick": 0.24
     }
    },
    "max": {
     "hair": {
      "style": "fluffy",
      "color": "141414",
-     "shade": "050505"
+     "shade": "050505",
+     "len": 0.24
     }
    },
    "taken": {
     "hair": {
      "style": "spiky_anime",
      "color": "f0d050",
-     "shade": "c8a830"
+     "shade": "c8a830",
+     "len": 0.36
     }
    }
   }
  },
  {
-  "name": "D focus",
+  "name": "D2 focus",
   "look": {
    "hdr": 1,
    "round": 0.32,
    "emit": 1,
-   "emit_k": 1.0,
-   "gloss": 0.55,
-   "exposure": 1.25,
-   "bloom": 1.2,
-   "amb_k": 0.45,
-   "key_k": 0.5,
-   "dof": 0.9,
-   "sat": 1.15,
+   "emit_k": 0.35,
+   "gloss": 0.5,
+   "exposure": 0.85,
+   "bloom": 0.7,
+   "amb_k": 0.3,
+   "key_k": 0.35,
+   "dof": 0.7,
+   "sat": 1.1,
    "gain": 1.0,
    "lift": 0,
    "warm": [
-    1.03,
+    1.02,
     1,
-    0.95
-   ]
+    0.97
+   ],
+   "tonemap": "agx"
   },
   "cast": {
    "leo": {
     "hair": {
      "style": "messy",
      "color": "e0261c",
-     "shade": "a01410"
+     "shade": "a01410",
+     "len": 0.3,
+     "count": 32,
+     "thick": 0.22,
+     "fringe": 6
     }
    },
    "mom": {
     "hair": {
      "style": "shaggy",
      "color": "7a4826",
-     "shade": "5a3218"
+     "shade": "5a3218",
+     "len": 0.42,
+     "thick": 0.24
     }
    },
    "max": {
     "hair": {
      "style": "fluffy",
      "color": "141414",
-     "shade": "050505"
+     "shade": "050505",
+     "len": 0.24
     }
    },
    "taken": {
     "hair": {
      "style": "spiky_anime",
      "color": "f0d050",
-     "shade": "c8a830"
+     "shade": "c8a830",
+     "len": 0.36
+    }
+   }
+  }
+ },
+ {
+  "name": "E2 darker",
+  "look": {
+   "hdr": 1,
+   "round": 0.32,
+   "emit": 1,
+   "emit_k": 0.5,
+   "gloss": 0.5,
+   "exposure": 1.0,
+   "bloom": 0.7,
+   "amb_k": 0.15,
+   "key_k": 0.2,
+   "dof": 0.7,
+   "sat": 1.1,
+   "gain": 1.0,
+   "lift": 0,
+   "warm": [
+    1.02,
+    1,
+    0.97
+   ],
+   "tonemap": "agx"
+  },
+  "cast": {
+   "leo": {
+    "hair": {
+     "style": "messy",
+     "color": "e0261c",
+     "shade": "a01410",
+     "len": 0.3,
+     "count": 32,
+     "thick": 0.22,
+     "fringe": 6
+    }
+   },
+   "mom": {
+    "hair": {
+     "style": "shaggy",
+     "color": "7a4826",
+     "shade": "5a3218",
+     "len": 0.42,
+     "thick": 0.24
+    }
+   },
+   "max": {
+    "hair": {
+     "style": "fluffy",
+     "color": "141414",
+     "shade": "050505",
+     "len": 0.24
+    }
+   },
+   "taken": {
+    "hair": {
+     "style": "spiky_anime",
+     "color": "f0d050",
+     "shade": "c8a830",
+     "len": 0.36
     }
    }
   }
