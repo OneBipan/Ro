@@ -169,3 +169,14 @@ def road(d, x0, z0, x1, z1, w, col):
     import math
     L = math.hypot(x1 - x0, z1 - z0); yaw = math.atan2(x1 - x0, z1 - z0)
     d.q((x0 + x1) / 2, .021, (z0 + z1) / 2, w, .05, L, col, yaw=yaw)
+
+
+def pumpkin(d, x, z, s=.6, y=0, lit=1.0, yaw=0):
+    """Jack-o'-lantern: orange ribbed ball, stem, glowing face."""
+    with d.pose(x, y, z, yaw, scale=s):
+        for k in (-1, 0, 1):
+            d.ball(.28 * k, .45, 0, .62, .8, .9, 'e8730f' if k else 'f08419')
+        d.cyl(0, .9, 0, .1, .22, .1, '3a5a1a')
+        if lit:
+            for sg in (-1, 1): d.b(.2 * sg, .55, .44, .16, .14, .03, 'ffcf4a', 2.2 * lit, az=sg * .5)
+            d.b(0, .3, .44, .42, .09, .03, 'ffcf4a', 2.2 * lit)

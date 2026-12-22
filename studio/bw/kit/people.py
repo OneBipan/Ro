@@ -3,7 +3,8 @@ Units: adult head top ~2.5. Character faces +Z at yaw 0.
 spec keys (all optional):
   height 1.0 (kid ~0.8, teen ~0.92, adult 1.0-1.08), build 1.0 (width)
   skin, hair {style, color}, top {color, trim, belt, pattern, logo}, sleeves color, pants, shoes, sole
-  extras: list of glasses | cap | beanie | backpack | scarf | apron | hood | bowtie | headphones
+  extras: list of glasses | cap | beanie | backpack | scarf | apron | hood | bowtie | headphones | horns | mask
+  eyes colour + eye_glow (monsters), claws (bool, dark talons), mask pumpkin|skull (costume head), hood_color
 pose keys: walk (0-1 amount), arm, other (arm lifts, radians-ish), reach, look (head yaw), nod, turn,
   jump (0-1), lean, sit (bool), mood (-1 sad/scared, 0, 1 happy, 2 shocked), talk (0-1), prop, steady
 """
@@ -81,8 +82,20 @@ def _extras(d, ex, spec, t):
     if 'headphones' in ex:
         b(0, .5, 0, .1, .12, .9, INK)
         for sg in (-1, 1): b(sg * .45, .1, 0, .12, .3, .3, 'e33b5a')
+    if 'horns' in ex:
+        for sg in (-1, 1):
+            d.cone(sg * .3, .52, -.02, .16, .42, .16, spec.get('horn_color', 'e8dcc0'), az=-sg * .45)
+    m = spec.get('mask')
+    if m == 'pumpkin':
+        ba(0, .02, 0, 1.0, .9, .95, 'f07a12'); cy(0, .5, 0, .1, .2, .1, '3a6a1a')
+        for sg in (-1, 1): b(.17 * sg, .1, .46, .16, .14, .03, 'ffd84a', 1.6, az=sg * .5)
+        b(0, -.17, .46, .42, .09, .03, 'ffd84a', 1.6)
+    elif m == 'skull':
+        b(0, 0, .02, .86, .8, .8, 'f2efe6')
+        for sg in (-1, 1): ba(.16 * sg, .06, .41, .2, .2, .03, '111111')
+        b(0, -.08, .42, .06, .1, .02, '111111'); b(0, -.22, .41, .4, .1, .02, '111111')
     if 'hood' in ex:
-        c = spec.get('top', {}).get('color', '555555')
+        c = spec.get('hood_color', spec.get('top', {}).get('color', '555555'))
         b(0, .36, -.08, .95, .3, .95, c); b(0, .0, -.44, .95, .8, .2, c)
         for sg in (-1, 1): b(sg * .46, .05, -.05, .08, .7, .85, c)
 
@@ -161,7 +174,9 @@ def person(d, spec, p, t):
                     b(0, -.199, 0, .326, .669, .451, sleeve)
                     if top.get('cuffs'):
                         b(0, -.5, 0, .34, .1, .46, top['cuffs'])
-                    b(0, -.679, 0, .317, .314, .423, skin)
+                    b(0, -.679, 0, .317, .314, .423, spec.get('hands', skin))
+                    if spec.get('claws'):
+                        for k in (-1, 0, 1): b(.09 * k, -.93, .08, .05, .26, .05, spec.get('claw_color', '0b0b0b'), az=.12 * k)
                     prop = p.get('prop', '')
                     if side == 1 and prop:
                         _prop(d, prop, t)
@@ -181,7 +196,7 @@ def person(d, spec, p, t):
                 if blink:
                     b(ex_, ey, .376, .09, .012, .013, DARK)
                 else:
-                    ba(ex_, ey, .374, .067 * wide, .119 * wide, .018, spec.get('eyes', '10090a'))
+                    ba(ex_, ey, .374, .067 * wide, .119 * wide, .018, spec.get('eyes', '10090a'), spec.get('eye_glow', 0))
                     ba(ex_ - .011, ey + .023, .384, .019, .024, .008, 'fffff9', .91)
                 brow_y = .116 + .016 * abs(mood) + (.03 if mood >= 1.5 else 0)
                 tilt = (-.045 - .209 * max(-1, min(1, mood))) * sg if mood < 1.5 else -.05 * sg

@@ -27,6 +27,10 @@ jobs:
           export LIBGL_ALWAYS_SOFTWARE=1
           L=${{ inputs.length }}; if [ "$L" = "0" ]; then F=--full; else F="--length $L"; fi
           xvfb-run -s "-screen 0 1920x1080x24" python studio/bw/render.py jobs/${{ matrix.job }}/job.json --width ${{ inputs.width }} --fps ${{ inputs.fps }} $F --out ${{ matrix.job }}.mp4 2>&1 | tee render.log
+      - name: sound
+        run: |
+          pip install -q soundfile
+          python studio/bw/sound.py jobs/${{ matrix.job }}/job.json ${{ matrix.job }}.mp4 ${{ matrix.job }}_sound.mp4 && mv ${{ matrix.job }}_sound.mp4 ${{ matrix.job }}.mp4 || echo "no sound mix"
       - name: stills
         run: |
           mkdir -p stills; ffmpeg -v error -i ${{ matrix.job }}.mp4 -vf "fps=2,scale=360:-1" stills/${{ matrix.job }}_%02d.png; ls stills | wc -l

@@ -165,6 +165,11 @@ class Film:
         elif k == 'door':
             with d.pose(x, y, z, yaw):
                 d.q(0, 1.05, 0, 1.0, 2.1, .1, pr.get('color', '7a4025'), -1)
+        elif k == 'pumpkin': arch.pumpkin(d, x, z, pr.get('s', .6), y, on, yaw)
+        elif k == 'tag':   # price tag: card, string hole, red price bars
+            with d.pose(x, y, z, yaw):
+                d.q(0, 0, 0, .5, .3, .02, 'f6edd6'); d.ball(-.18, 0, .012, .05, .05, .01, '333333')
+                d.q(.06, .05, .012, .26, .06, .005, 'd41a1a', .4); d.q(.06, -.06, .012, .2, .05, .005, 'd41a1a', .4)
         elif k == 'letter': d.q(x, y, z, .5, .02, .35, 'f6edd6', 0, yaw=yaw)
         elif k == 'footprints':
             for n in range(pr.get('n', 8)):

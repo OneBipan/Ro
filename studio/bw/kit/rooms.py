@@ -94,6 +94,34 @@ def room(d, spec):
         for k in range(6):
             q(-w / 2 + 1 + R.random() * (w - 2), .4, -dep / 2 + .8 + R.random() * 2, .8, .8, .8, R.choice(['a77b4c', '8f6a40']), -1, yaw=R.random())
         cy(0, h - .6, 0, .3, .3, .3, 'ffd27a', 2.0)
+    elif kind == 'shop':   # costume shop: counter, racks of costumes, masks wall, price board
+        q(0, .55, -dep / 2 + 2.2, w * .45, 1.1, .9, spec.get('counter', '5a2e1a'), -1)
+        q(0, 1.12, -dep / 2 + 2.2, w * .45 + .1, .06, 1.0, '2a1a10')
+        q(w * .12, 1.35, -dep / 2 + 2.1, .6, .4, .5, '333340'); q(w * .12, 1.45, -dep / 2 + 2.36, .45, .2, .02, '7fffa0', .9)
+        cols = ['e2621b', '6a2c91', '1f7a3a', 'c0172b', '141414', 'f2efe6', '2a6fdb', 'f0b429']
+        for side in (-1, 1):   # side racks with hanging costumes
+            x0 = side * (w / 2 - 1.0)
+            q(x0, 2.2, 0, .06, .06, dep * .7, '999999')
+            for k in range(int(dep * .7 / .35)):
+                c = R.choice(cols); zz = -dep * .35 + .2 + k * .35
+                q(x0, 1.45, zz, .5, 1.4, .1, c); q(x0, 2.05, zz, .3, .2, .08, c)
+        for i in range(7):   # masks on the back wall
+            for r in range(2):
+                x = -w / 2 + 1.2 + i * (w - 2.4) / 6
+                if abs(x) < w * .22: continue
+                ba(x, 2.2 + r * .8, -dep / 2 + .2, .5, .5, .1, R.choice(['f07a12', 'f2efe6', '6a2c91', '3fa34d', 'c0172b']))
+                ba(x - .1, 2.25 + r * .8, -dep / 2 + .26, .08, .08, .02, '111111'); ba(x + .1, 2.25 + r * .8, -dep / 2 + .26, .08, .08, .02, '111111')
+        bx, by = 0, h * .72   # price board above the counter
+        q(bx, by, -dep / 2 + .16, w * .34, 1.1, .06, '1a1a22')
+        q(bx, by, -dep / 2 + .19, w * .32, .98, .02, '23232e')
+        for k in range(3):
+            q(bx - w * .06, by + .3 - .3 * k, -dep / 2 + .21, w * .14, .12, .01, 'fff2c4', 1.2)
+            q(bx + w * .1, by + .3 - .3 * k, -dep / 2 + .21, w * .07, .14, .01, 'ff3b3b', 1.8)
+        for k in range(4):   # pumpkins on the counter and floor
+            from kit.arch import pumpkin
+            pumpkin(d, -w * .2 + k * w * .13, -dep / 2 + 2.2, .32, y=1.15, lit=1.0 if night else .4)
+        for i in range(3): cy(-w / 3 + i * w / 3, h - .3, 0, .4, .2, .4, 'ffb86a', 2.0)
+        an['counter'] = (0, 0, -dep / 2 + 1.2); an['front'] = (0, 0, -dep / 2 + 3.4); an['board'] = (bx, by, -dep / 2 + .3)
     elif kind == 'hall':
         for i in range(3):
             q(-w / 2 + 2 + i * 2.5, 1.05, -dep / 2 + .12, 1.0, 2.1, .08, '7a4025', -1)

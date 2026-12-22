@@ -58,10 +58,12 @@ def compose(spec):
         return hypot(x, z - 2) > clear + r
     if layout in ('town', 'village', 'coast', 'desert', 'spooky'):
         # hero house at origin, facing +Z
-        builder = arch.flat if layout == 'desert' else arch.house
+        builder = arch.flat if layout == 'desert' or hero.get('kind') == 'shop' else arch.house
         h = builder(d, 0, -3, R, pal, night, 0, spec=dict(hero, porch=hero.get('porch', True), lit=1.0)) if builder is arch.house else arch.flat(d, 0, -3, R, pal, night, 0, spec=hero)
         an['hero_house'] = (0, 0, -3); an['hero_door'] = (h['door'][0], 0, h['door'][1]); an['hero_top'] = (0, h['H'], -3)
         an['street'] = (0, 0, 4.5)
+        if spec.get('pumpkins'):
+            for k in range(5): arch.pumpkin(d, h['door'][0] + R.uniform(-2.2, 2.2), h['door'][1] - R.uniform(.2, .6), R.uniform(.35, .55), lit=1.0 if night else .3)
         arch.road(d, -60, 5, 60, 5, 2.6, pal['road'])
         an['street_l'] = (-25, 0, 5); an['street_r'] = (25, 0, 5)
     if layout in ('town', 'spooky'):
@@ -84,6 +86,8 @@ def compose(spec):
                 if j >= -2 and R.random() < .6:
                     arch.fence(d, x - 2.4, z + 2.7, x + 2.4, z + 2.7, pal.get('fence', 'ffefd9'))
                 arch.lamp(d, x - 3.4, z + 2.67, night)
+                if spec.get('pumpkins') and R.random() < .6:
+                    arch.pumpkin(d, x + R.uniform(-1.5, 1.5), z + 2.3, R.uniform(.3, .5), lit=1.0 if night else .3)
         for i in range(-6, 7):
             if abs(i) > 1: arch.lamp(d, i * 5.0, 6.6, night)
         for k in range(R.randint(2, 4)):
