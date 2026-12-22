@@ -20,7 +20,7 @@ if a.shard:
     i, N = map(int, a.shard.split('/')); total = int(round(f.duration / speed * a.fps)); per = -(-total // N)
     a.start = i * per * speed / a.fps; end_scene = min(f.duration, (i + 1) * per * speed / a.fps)
 n = int(round((end_scene - a.start) / speed * a.fps))
-r = Engine(a.width)
+r = Engine(a.width, f.layers, f.look)
 cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{r.W}x{r.H}', '-r', str(a.fps), '-i', '-', '-an',
        '-vf', 'scale=out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-movflags', '+faststart', a.out]
 still_at = set(int(n * (k + .5) / a.stills) for k in range(a.stills)) if a.stills else set()

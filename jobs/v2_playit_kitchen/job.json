@@ -1,0 +1,217 @@
+{
+ "title": "Studio v2 style test: playit family comedy",
+ "style": "playit",
+ "fps": 60,
+ "duration": 6.0,
+ "worlds": {
+  "kitchen": {
+   "type": "room",
+   "theme": "everyday_home",
+   "kind": "kitchen",
+   "seed": 5,
+   "w": 10,
+   "d": 8,
+   "h": 3.8,
+   "night": false,
+   "window": "back"
+  }
+ },
+ "cast": {
+  "mom": {
+   "height": 1.0,
+   "skin": "ffc9a0",
+   "hair": {
+    "style": "long",
+    "color": "3a2414"
+   },
+   "top": {
+    "color": "e05a7a"
+   },
+   "pants": "2a3a6a",
+   "shoes": "ffffff"
+  },
+  "kid": {
+   "height": 0.8,
+   "skin": "ffd2b0",
+   "hair": {
+    "style": "spiky",
+    "color": "e0261c"
+   },
+   "top": {
+    "color": "2a6fdb",
+    "logo": "star"
+   },
+   "pants": "222a44",
+   "shoes": "e8e8e8"
+  }
+ },
+ "words": [
+  [
+   "Mom",
+   0.3,
+   0.6
+  ],
+  [
+   "said",
+   0.62,
+   0.92
+  ],
+  [
+   "I",
+   0.94,
+   1.24
+  ],
+  [
+   "can",
+   1.26,
+   1.56
+  ],
+  [
+   "have",
+   1.58,
+   1.88
+  ],
+  [
+   "anything",
+   1.9,
+   2.2
+  ],
+  [
+   "I",
+   2.22,
+   2.52
+  ],
+  [
+   "want",
+   2.54,
+   2.84
+  ],
+  [
+   "for",
+   2.86,
+   3.16
+  ],
+  [
+   "dinner.",
+   3.18,
+   3.48
+  ],
+  [
+   "So",
+   3.6,
+   3.88
+  ],
+  [
+   "I",
+   3.9,
+   4.18
+  ],
+  [
+   "asked",
+   4.2,
+   4.48
+  ],
+  [
+   "for",
+   4.5,
+   4.78
+  ],
+  [
+   "cake.",
+   4.8,
+   5.08
+  ]
+ ],
+ "shots": [
+  {
+   "t": [
+    0,
+    3.4
+   ],
+   "world": "kitchen",
+   "kind": "two",
+   "subject": [
+    "mom",
+    "kid"
+   ],
+   "side": 1,
+   "actors": {
+    "mom": {
+     "at": [
+      -1.0,
+      0.6
+     ],
+     "yaw": 60,
+     "do": [
+      {
+       "do": "talk",
+       "t": [
+        0.3,
+        3.2
+       ]
+      },
+      {
+       "do": "face",
+       "t": 0,
+       "v": "happy"
+      }
+     ]
+    },
+    "kid": {
+     "at": [
+      1.0,
+      0.8
+     ],
+     "yaw": -70,
+     "do": [
+      {
+       "do": "face",
+       "t": 0,
+       "v": "neutral"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "t": [
+    3.4,
+    6.0
+   ],
+   "world": "kitchen",
+   "kind": "close",
+   "subject": "kid",
+   "side": 10,
+   "actors": {
+    "kid": {
+     "at": [
+      1.0,
+      0.8
+     ],
+     "yaw": -30,
+     "do": [
+      {
+       "do": "talk",
+       "t": [
+        0.2,
+        1.5
+       ]
+      },
+      {
+       "do": "face",
+       "t": 1.6,
+       "v": "grin"
+      }
+     ]
+    },
+    "mom": {
+     "at": [
+      -1.0,
+      0.6
+     ],
+     "yaw": 60
+    }
+   }
+  }
+ ]
+}

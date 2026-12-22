@@ -103,7 +103,7 @@ def _build(shot, dur, subject_fn, idx=0):
     q0, q1 = shot.get('q', [q0, q1]); e0, e1 = shot.get('elev', [e0, e1])
     f0, f1 = shot.get('fov', [f0, f1]); side = shot.get('side', side); drift = shot.get('drift', drift)
     roll = shot.get('roll', 'auto'); roll = _roll_auto(str(idx) + kind) if roll == 'auto' else roll
-    times = list(np.arange(0, dur, .4)) + [dur]
+    times = [t for t in np.arange(0, dur, .4) if t < dur - 1e-3] + [dur]
     rows = []
     face0 = None
     for t in times:

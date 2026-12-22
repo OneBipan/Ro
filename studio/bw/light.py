@@ -13,6 +13,9 @@ MOODS = {
 
 
 def mood(name, lights=()):
+    if name not in MOODS:
+        import style as S
+        MOODS.update({k: {kk: tuple(vv) if isinstance(vv, list) else vv for kk, vv in v.items()} for k, v in S.moods().items()})
     s = dict(MOODS.get(name, MOODS['night']))
     for i, l in enumerate(list(lights)[:3]):
         s['L%d' % i] = tuple(l['at']); s['C%d' % i] = tuple(l.get('color', (2.0, 1.3, .6)))

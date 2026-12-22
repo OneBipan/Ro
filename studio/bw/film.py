@@ -15,7 +15,8 @@ from math import sin, cos, pi, exp
 import numpy as np
 from engine import Batch
 import world as W, light as L, camera as C, act as A
-from kit import people, arch, nature
+import style as S, tex as T
+from kit import people, arch, nature, decor as DECOR
 
 
 class Film:
@@ -44,8 +45,14 @@ class Film:
         self.cast = j.get('cast', {})
         for i, (k, v) in enumerate(self.cast.items()):
             v.setdefault('seed', i * 1.7)
+        self.style = S.merge(S.style(j.get('style')), j.get('style_override', {}))
+        j.setdefault('signs', {}); j['signs'] = {**S.theme_signs(j), **j['signs']}
+        self.layers = T.build(j, self.style)   # fills engine.LAYERS before any world is built
+        cap = self.style['captions']
+        self.look = dict(cy=cap['y'], caption=cap, **self.style['grade'])
         self.words = (self.timing or {}).get('words') or j.get('words') or self._spread(j.get('lines', []))
-        self.wts = [w[1] for w in self.words]
+        self.chunks = self._chunk(self.words, cap)
+        self.wts = [w[1] for w in self.chunks]
         self._cams = {}
 
     @staticmethod
@@ -72,11 +79,33 @@ class Film:
     def blockers(self, name):
         return C.blockers(self.world(name)[0])
 
+    @staticmethod
+    def _chunk(words, cap):
+        """Group aligned words into caption chunks by the style: n words, break after . , ! ?; case; auto highlight."""
+        n = max(1, int(cap.get('words', 1))); out = []; cur = []
+        def flush():
+            if not cur: return
+            ws = [w[0] for w in cur]
+            if cap.get('case') == 'upper': ws = [w.upper() for w in ws]
+            elif cap.get('case') == 'lower': ws = [w.lower() for w in ws]
+            if cap.get('highlight_auto') and len(ws) > 1 or (cap.get('highlight_auto') and len(ws[0].strip('.,!?')) > 6):
+                k = max(range(len(ws)), key=lambda i: len(ws[i].strip('.,!?*')))
+                if not any(w.startswith('*') for w in ws): ws[k] = '*' + ws[k].strip('*') + '*'
+            out.append([' '.join(ws), cur[0][1], cur[-1][2]]); cur.clear()
+        for w in words:
+            if cur and w[1] - cur[-1][2] > .6: flush()
+            cur.append(w)
+            if len(cur) >= n or w[0].rstrip('*')[-1:] in '.!?' or (n > 3 and w[0].rstrip('*')[-1:] == ','): flush()
+        flush()
+        return out
+
     def word(self, s):
         i = bisect.bisect_right(self.wts, s) - 1
         if i < 0: return '', 0
-        w, a, b = self.words[i]
-        if s > b + .25: return '', 0
+        w, a, b = self.chunks[i]
+        nxt = self.chunks[i + 1][1] if i + 1 < len(self.chunks) else b + .25
+        if s > max(b + .25, min(nxt, b + .6)): return '', 0
+        if not self.style['captions'].get('pop', True): return w, 1.0
         return w, float(np.interp((s - a) * 60, [0, 1, 2, 3, 4, 5, 6, 7], [.52, 1.09, 1.19, 1.03, .945, .986, 1.015, 1.]))
 
     def _subject(self, shot, an):
@@ -123,6 +152,9 @@ class Film:
         d = Batch()
         for name, actor in shot.get('actors', {}).items():
             spec = self.cast.get(name, {})
+            if spec.get('archetype'):   # creature/costume archetype from a theme pack, then the cast's own keys
+                th = S.theme(spec['archetype'].split(':')[0]).get('creatures', {}).get(spec['archetype'].split(':')[1], {})
+                spec = S.merge(th, {k: v for k, v in spec.items() if k != 'archetype'})
             if actor.get('wear'):   # costume change for this shot (pyjamas, raincoat...)
                 spec = {**spec, **actor['wear']}
             people.person(d, spec, A.pose_at(actor, t, an), s)
@@ -155,7 +187,10 @@ class Film:
         k = pr['kit']; import random
         R = random.Random(pr.get('seed', 3))
         yaw = pr.get('yaw', 0) * pi / 180
-        if k == 'lamp': arch.lamp(d, x, z, night, on)
+        if k in DECOR.PARTS: DECOR.place(d, k, x, z, R, night, y=y, **{kk: vv for kk, vv in pr.items() if kk in ('s', 'w', 'text', 'n')})
+        elif k == 'sign': d.decal(x, y, z, pr.get('w', 2), pr.get('h', pr.get('w', 2) * .5), 'sign:' + pr['name'], pr.get('color', 'ffffff'), pr.get('glow', 1.2) * on, yaw=yaw)
+        elif k == 'lights': DECOR.string_lights(d, x, z, *pr['to'], y, R, night, sag=pr.get('sag', .35))
+        elif k == 'lamp': arch.lamp(d, x, z, night, on)
         elif k == 'house':
             with d.pose(0, y, 0): arch.house(d, x, z, R, W.palette(pr.get('palette', 'storybook'), night), night, yaw, spec=pr.get('spec'))
         elif k == 'car': arch.car(d, x, z, yaw, pr.get('color', 'd23b3b'), night)
@@ -165,6 +200,11 @@ class Film:
         elif k == 'door':
             with d.pose(x, y, z, yaw):
                 d.q(0, 1.05, 0, 1.0, 2.1, .1, pr.get('color', '7a4025'), -1)
+        elif k == 'pumpkin': arch.pumpkin(d, x, z, pr.get('s', .6), y, on, yaw)
+        elif k == 'tag':   # price tag: card, string hole, red price bars
+            with d.pose(x, y, z, yaw):
+                d.q(0, 0, 0, .5, .3, .02, 'f6edd6'); d.ball(-.18, 0, .012, .05, .05, .01, '333333')
+                d.q(.06, .05, .012, .26, .06, .005, 'd41a1a', .4); d.q(.06, -.06, .012, .2, .05, .005, 'd41a1a', .4)
         elif k == 'letter': d.q(x, y, z, .5, .02, .35, 'f6edd6', 0, yaw=yaw)
         elif k == 'footprints':
             for n in range(pr.get('n', 8)):

@@ -1,4 +1,5 @@
-"""Blockworld renderer. Based on the Soni Prompts roblox-story-shorts engine (see studio/skills/third_party/roblox_story_shorts/CREDITS.md).
+"""Blockworld renderer v2 (branch studio-v2): texture array (face decals, signs, detail textures), styled captions, grade per style.
+Blockworld renderer. Based on the Soni Prompts roblox-story-shorts engine (see studio/skills/third_party/roblox_story_shorts/CREDITS.md).
 Y up, right handed. Changes: lazy moderngl import, bigger instance buffers, font search path, caption toggle."""
 import os,sys,random,subprocess as sp,collections,json,bisect,time
 
@@ -25,25 +26,37 @@ def rot(ay=0,ax=0,az=0):
 def color(h):
  if type(h)!=str:return h
  return tuple(i/255 for i in bytes.fromhex(h))
+LAYERS={}   # texture name -> layer in the texture array (filled by tex.py before worlds are built)
+def layer(name):
+ return float(LAYERS.get(name,-1)) if isinstance(name,str) else float(name)
 class Batch:
  def __init__(self):
-  self.data=collections.defaultdict(list);self.o=V(0,0,0);self.r=rot();self.s=1
+  self.data=collections.defaultdict(list);self.o=V(0,0,0);self.r=rot();self.s=1;self.m=-1.
+ @contextmanager
+ def mat(self,name):
+  '''Detail texture (wood, brick, plaster...) for every part drawn inside this block.'''
+  a=self.m;self.m=layer(name)
+  try:yield
+  finally:self.m=a
  @contextmanager
  def pose(self,x=0,y=0,z=0,yaw=0,ax=0,az=0,scale=1):
   a,b,c=self.o,self.r,self.s
   self.o=a+b@V(x*c,y*c,z*c);self.r=b@rot(yaw,ax,az);self.s*=scale
   try:yield
   finally:self.o,self.r,self.s=a,b,c
- def put(self,k,x,y,z,w,h,d,col,glow=0,yaw=0,ax=0,az=0):
+ def put(self,k,x,y,z,w,h,d,col,glow=0,yaw=0,ax=0,az=0,tex=None):
   r,s=self.r,self.s;p=self.o+r@V(x*s,y*s,z*s)
   if yaw or ax or az:r=r@rot(yaw,ax,az)
-  self.data[k].append((*p,w*s,h*s,d*s,*r[:,0],*r[:,1],*r[:,2],*color(col),glow))
+  self.data[k].append((*p,w*s,h*s,d*s,*r[:,0],*r[:,1],*r[:,2],*color(col),glow,self.m if tex is None else layer(tex)))
  def b(self,*a,**kw):self.put('box',*a,**kw)
  def q(self,*a,**kw):self.put('cube',*a,**kw)
  def ball(self,*a,**kw):self.put('ball',*a,**kw)
  def cyl(self,*a,**kw):self.put('cyl',*a,**kw)
  def cone(self,*a,**kw):self.put('cone',*a,**kw)
  def star(self,*a,**kw):self.put('star',*a,**kw)
+ def decal(self,x,y,z,w,h,name,col='ffffff',glow=0,yaw=0,ax=0,az=0):
+  '''Flat textured card facing +Z (faces, signs, prints). Alpha-cut.'''
+  self.put('quad',x,y,z,w,h,.01,col,glow,yaw,ax,az,tex=name)
  def freeze(self):return {k:np.asarray(v,'f') for k,v in self.data.items() if len(v)}
 def mesh(k):
  rows=[]
@@ -87,6 +100,8 @@ def mesh(k):
     tri(-y,u-y,v-y)
     if k=='cone':tri(u-y,y,v-y)
     else:quad(u-y,u+y,v+y,v-y);tri(y,v+y,u+y)
+ if k=='quad':
+  for a,b in [(1,1),(-1,1),(-1,-1),(1,1),(-1,-1),(1,-1)]:rows.append((a*.5,b*.5,0,0,0,1))
  if k=='peak':
   def hill(i,j):
    u=i*pi/11;v=j/9
@@ -99,24 +114,27 @@ def mesh(k):
 vs=r'''#version 330
 in vec3 in_p,in_n,ori,sz,X,Y,Z;
 in vec4 tint;
+in float lay;
 uniform mat4 vp, sunVP;
 uniform int bevel;
-out vec3 wp,N,coord,lc;flat out vec3 dims;
+out vec3 wp,N,coord,lc;flat out vec3 dims;flat out float L;
 out vec4 cc;
 void main(){
  mat3 R=mat3(X,Y,Z);
  float b=bevel==1?min(.039,.084*min(sz.x,min(sz.y,sz.z))):0.;
  wp=ori+R*(in_p*(sz-2.*b)+b*in_n);
- N=R*in_n;cc=tint;coord=in_p;dims=sz;
+ N=R*in_n;cc=tint;coord=in_p;dims=sz;L=lay;
  lc=(sunVP*vec4(wp,1.)).xyz*.5+.5;
  gl_Position=vp*vec4(wp,1.);
 }'''
 fs=r'''#version 330
-in vec3 wp,N,coord,lc;flat in vec3 dims;
+in vec3 wp,N,coord,lc;flat in vec3 dims;flat in float L;
 in vec4 cc;
 uniform vec3 eye,key,amb,sun,L0,C0,L1,C1,L2,C2,fog;
-uniform float mist;
+uniform float mist,detail;
+uniform int isquad;
 uniform sampler2DShadow shadowTex;
+uniform sampler2DArray atlas;
 out vec4 px;
 float hash(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
 float fleck3(vec3 p){
@@ -132,6 +150,8 @@ vec3 lamp(vec3 pos,vec3 col,vec3 n){
  return col*(.18+.82*max(0.,dot(normalize(l),n)))/(1.+.48*r2);
 }
 void main(){
+ vec4 dec=vec4(1.);
+ if(isquad==1){dec=texture(atlas,vec3(coord.x+.5,.5-coord.y,L));if(dec.a<.5)discard;}
  vec3 n=normalize(N),v=eye-wp;
  float dist=length(v);
  v/=dist;
@@ -144,8 +164,13 @@ void main(){
  }
  vec3 lights=amb*(.83+.17*n.y)+key*nd*(.13+.87*shadow);
  lights+=lamp(L0,C0,n)+lamp(L1,C1,n)+lamp(L2,C2,n);
- vec3 base=cc.rgb;
+ vec3 base=cc.rgb*dec.rgb;
  vec3 p=coord*dims;
+ if(isquad==0 && L>-.5){   // triplanar detail texture (greyscale, mean .5) tinted by the part colour
+  vec3 an=abs(normalize(N));vec3 q=wp*.55;
+  float g=an.x>an.y&&an.x>an.z?texture(atlas,vec3(q.zy,L)).r:(an.y>an.z?texture(atlas,vec3(q.xz,L)).r:texture(atlas,vec3(q.xy,L)).r);
+  base*=mix(1.,.45+1.1*g,detail);
+ }
  float grain=fleck3(p*63.)-.5;
  if(cc.w<-.8){
    if(cc.w< -2.5){
@@ -158,7 +183,7 @@ void main(){
     float g=fleck3(p*(dims.x>dims.y?vec3(2.,32.,24.):vec3(25.,1.7,24.)));
     base*=.82+.31*g+.11*grain;
    }
- }else if(cc.w<.2){
+ }else if(cc.w<.2 && isquad==0 && L<-.5){
    base*=.983+.108*grain+.056*(fleck3(p*12.)-.5);
  }
  vec3 col=base*lights;
@@ -203,7 +228,8 @@ postfs=r'''#version 330
 in vec2 uv;
 uniform sampler2D pic,caption,Zbuf;
 uniform vec2 csize;
-uniform float fade,flash;
+uniform float fade,flash,cy,sat,gain,lift,vig;
+uniform vec3 warm;
 out vec4 px;
 void main(){
  vec2 u=vec2(uv.x,1.-uv.y),p=1./vec2(textureSize(pic,0));
@@ -235,13 +261,13 @@ void main(){
  vec4 a=textureLod(pic,u,3.5),b=textureLod(pic,u,5.5);
  c+=a.rgb*a.a*.41+b.a*b.rgb*.48;
  c+=max(a.rgb-.82,0.)*.23;
- c*=1.04-.36*dot(uv-.5,uv-.5);
- c=mix(vec3(dot(l,c)),c,1.143);
- c=c*1.119-.046;
+ c*=1.04-vig*dot(uv-.5,uv-.5);
+ c=mix(vec3(dot(l,c)),c,sat);
+ c=(c*gain+lift)*warm;
  c+=vec3(.007,.014,.042)*exp(-6.*c);
  c=clamp(c*fade+flash*vec3(.72,.89,1.),0.,1.);
  if(csize.y>.001){
- vec2 tc=(uv-vec2(.5,.740))/csize+.5;
+ vec2 tc=(uv-vec2(.5,1.-cy))/csize+.5;
  if(max(abs(tc.x-.5),abs(tc.y-.5))<.499){
  vec4 word=textureLod(caption,tc,log2(float(textureSize(caption,0).x)*p.x/csize.x));c=mix(c,word.rgb,word.a);}
  }
@@ -249,7 +275,8 @@ void main(){
 }'''
 def writeM(p,k,m):p[k].write(np.ascontiguousarray(m.T,'f').tobytes())
 class Engine:
- def __init__(self,width):
+ def __init__(self,width,layers=None,look=None):
+  '''layers: list of PIL RGBA images (512x512) for the texture array; look: grade + caption style.'''
   import moderngl as gl
   self.gl=gl
   self.W=width;self.H=width*16//9
@@ -261,29 +288,51 @@ class Engine:
   self.post=c.program(vertex_shader=quadvs,fragment_shader=postfs)
   self.skyva=c.vertex_array(self.sky,[]);self.postva=c.vertex_array(self.post,[])
   self.vs={};self.vbs={}
-  for k in ['cube','box','ball','star','cyl','cone','peak']:
-   v=c.buffer(mesh(k));ib=self.vbs[k]=c.buffer(reserve=76*400000,dynamic=True)
-   self.vs[k]=[c.vertex_array(p,[(v,'3f 3f','in_p','in_n'),(ib,'3f 3f 3f 3f 3f 4f /i','ori','sz','X','Y','Z','tint')],skip_errors=True)for p in [self.p,self.sh]]
+  for k in ['cube','box','ball','star','cyl','cone','peak','quad']:
+   v=c.buffer(mesh(k));ib=self.vbs[k]=c.buffer(reserve=80*400000,dynamic=True)
+   self.vs[k]=[c.vertex_array(p,[(v,'3f 3f','in_p','in_n'),(ib,'3f 3f 3f 3f 3f 4f 1f /i','ori','sz','X','Y','Z','tint','lay')],skip_errors=True)for p in [self.p,self.sh]]
+  imgs=layers or [Image.new('RGBA',(512,512),(128,128,128,255))]
+  data=b''.join(im.convert('RGBA').resize((512,512)).tobytes() for im in imgs)
+  self.atlas=c.texture_array((512,512,len(imgs)),4,data);self.atlas.build_mipmaps();self.atlas.anisotropy=8.
+  self.p['atlas'].value=4;self.p['detail'].value=.8
+  self.look=dict(cy=.63,sat=1.143,gain=1.119,lift=-.046,warm=(1.,1.,1.),vig=.36,caption={});self.look.update(look or {})
   size=(self.W,self.H);self.pic=c.texture(size,4,dtype='f1');self.depth=c.depth_texture(size);self.depth.compare_func="";self.depth.repeat_x=self.depth.repeat_y=False
   self.scene=c.framebuffer([self.pic],self.depth);self.result=c.simple_framebuffer(size,components=4)
   self.shadow=c.depth_texture((1536,1536));self.shadow.repeat_x=self.shadow.repeat_y=False;self.sf=c.framebuffer(depth_attachment=self.shadow)
   self.p['shadowTex'].value=1;self.post['Zbuf'].value=3;self.post['pic'].value=0;self.post['caption'].value=2
   self.word=None;self.ctex=None
  def title(self,w):
+  '''w: caption chunk; a word wrapped in *stars* takes the highlight colour. Style from look['caption'].'''
   if not w:return
   if self.word==w:return
   self.word=w
-  for family in [os.path.join(os.path.dirname(__file__),'fonts','Poppins-ExtraBold.ttf'),'Poppins-ExtraBold.ttf','/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf','arialbd.ttf','DejaVuSans-Bold.ttf','/System/Library/Fonts/Supplemental/Arial Bold.ttf']:
+  st=self.look.get('caption',{})
+  fonts=[os.path.join(os.path.dirname(__file__),'fonts',st.get('font','Poppins-ExtraBold.ttf')),os.path.join(os.path.dirname(__file__),'fonts','Poppins-ExtraBold.ttf'),'/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf','DejaVuSans-Bold.ttf']
+  for family in fonts:
    try:
-    f=ImageFont.truetype(family,108)
+    f=ImageFont.truetype(family,st.get('px',108))
     break
    except OSError: pass
-  else: raise OSError('Supply Poppins-ExtraBold.ttf or use --clean')
-  x,y,r,b=f.getbbox(w);im=Image.new('RGBA',(r-x+80,b-y+80))
-  d=ImageDraw.Draw(im)
-  d.text((40-x,47-y),w,font=f,fill='black',stroke_width=14,stroke_fill='black')
-  im=im.filter(ImageFilter.GaussianBlur(6));d=ImageDraw.Draw(im)
-  d.text((40-x,38-y),w,font=f,fill='#E4FF04',stroke_width=10,stroke_fill='#080808')
+  else: raise OSError('Supply a caption font or use --clean')
+  words=w.split();lines=[[]];maxw=st.get('max_width',900)
+  for wd in words:
+   test=' '.join(x.strip('*') for x in lines[-1]+[wd])
+   if lines[-1] and f.getlength(test)>maxw:lines.append([])
+   lines[-1].append(wd)
+  sp=f.getlength(' ');lh=int(st.get('px',108)*1.08)
+  W=int(max(sum(f.getlength(x.strip('*')) for x in ln)+sp*(len(ln)-1) for ln in lines))+100;H=lh*len(lines)+90
+  im=Image.new('RGBA',(W,H))
+  sw=st.get('stroke',10);fill=st.get('fill','#E4FF04');hi=st.get('highlight',fill);sc=st.get('stroke_color','#080808')
+  for pass_ in (0,1):
+   d=ImageDraw.Draw(im)
+   for li,ln in enumerate(lines):
+    lw=sum(f.getlength(x.strip('*')) for x in ln)+sp*(len(ln)-1);x0=(W-lw)/2;y0=40+li*lh
+    for wd in ln:
+     txt=wd.strip('*');col=hi if wd.startswith('*') else fill
+     if pass_==0:d.text((x0,y0+9),txt,font=f,fill='black',stroke_width=sw+4,stroke_fill='black')
+     else:d.text((x0,y0),txt,font=f,fill=col,stroke_width=sw,stroke_fill=sc)
+     x0+=f.getlength(txt)+sp
+   if pass_==0:im=im.filter(ImageFilter.GaussianBlur(st.get('shadow',6)))
   if self.ctex:self.ctex.release()
   self.ctex=self.ctx.texture(im.size,4,im.tobytes());self.ctex.build_mipmaps();self.ctex.use(2)
  def render(self,fixed,dy,cam,style,t,word,scale,fade=1,flash=0):
@@ -295,7 +344,7 @@ class Engine:
     a=fixed[k];self.vbs[k].write(a);offset=a.nbytes
    if k in dy:
     a=dy[k];self.vbs[k].write(a,offset=offset);offset+=a.nbytes
-   counts[k]=offset//76
+   counts[k]=offset//80
   eye,at,fov=cam;eye=np.array(eye);at=np.array(at)
   f=1/tan(fov*pi/360)
   bank=style.get('bank',0.)*pi/180
@@ -309,6 +358,7 @@ class Engine:
   c.enable(self.gl.DEPTH_TEST);writeM(self.sh,'vp',sv)
   c.polygon_offset=(1.,1.)
   for k,n in counts.items():
+   if k=='quad':continue
    self.sh['bevel'].value=int(k=='box');self.vs[k][1].render(instances=n)
   c.polygon_offset=(0,0);self.shadow.use(1)
   self.scene.use();self.scene.clear(depth=1)
@@ -318,12 +368,16 @@ class Engine:
   writeM(p,'vp',vp);writeM(p,'sunVP',sv);p['eye'].value=tuple(eye);p['sun'].value=tuple(sun)
   for k in ['amb','key','mist','fog','L0','L1','L2','C0','C1','C2']:p[k].value=style.get(k,(0.,0.,0.))
   c.enable(self.gl.DEPTH_TEST)
-  for k,n in counts.items():p['bevel'].value=int(k=='box');self.vs[k][0].render(instances=n)
+  self.atlas.use(4)
+  for k,n in counts.items():p['bevel'].value=int(k=='box');p['isquad'].value=int(k=='quad');self.vs[k][0].render(instances=n)
   self.result.use();c.disable(self.gl.DEPTH_TEST);self.pic.build_mipmaps(max_level=6);self.pic.use(0);self.depth.use(3)
   self.title(word)
   if not word:size=(0.,0.)
   else:
    w,h=self.ctex.size;sc=min(scale,950/w);size=(w/1080*sc,h/1920*sc)
   self.post['csize'].value=size;self.post['fade'].value=fade;self.post['flash'].value=flash
+  lk=dict(self.look);lk.update(style.get('grade',{}))
+  for k in ('cy','sat','gain','lift','vig'):self.post[k].value=float(lk[k])
+  self.post['warm'].value=tuple(lk['warm'])
   self.postva.render(vertices=3)
   return self.result.read(components=4)

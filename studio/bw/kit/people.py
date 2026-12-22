@@ -3,7 +3,8 @@ Units: adult head top ~2.5. Character faces +Z at yaw 0.
 spec keys (all optional):
   height 1.0 (kid ~0.8, teen ~0.92, adult 1.0-1.08), build 1.0 (width)
   skin, hair {style, color}, top {color, trim, belt, pattern, logo}, sleeves color, pants, shoes, sole
-  extras: list of glasses | cap | beanie | backpack | scarf | apron | hood | bowtie | headphones
+  extras: list of glasses | cap | beanie | backpack | scarf | apron | hood | bowtie | headphones | horns | mask
+  eyes colour + eye_glow (monsters), claws (bool, dark talons), mask pumpkin|skull (costume head), hood_color
 pose keys: walk (0-1 amount), arm, other (arm lifts, radians-ish), reach, look (head yaw), nod, turn,
   jump (0-1), lean, sit (bool), mood (-1 sad/scared, 0, 1 happy, 2 shocked), talk (0-1), prop, steady
 """
@@ -81,8 +82,25 @@ def _extras(d, ex, spec, t):
     if 'headphones' in ex:
         b(0, .5, 0, .1, .12, .9, INK)
         for sg in (-1, 1): b(sg * .45, .1, 0, .12, .3, .3, 'e33b5a')
+    if 'horns' in ex:
+        for sg in (-1, 1):
+            d.cone(sg * .3, .52, -.02, .16, .42, .16, spec.get('horn_color', 'e8dcc0'), az=-sg * .45)
+    m = spec.get('mask')
+    if m == 'pumpkin_big':   # creature head: big carved pumpkin with an evil glowing grin
+        for k in (-1, 0, 1): ba(.3 * k, .15, 0, .75, 1.15, 1.2, 'e8730f' if k else 'f08419')
+        cy(0, .8, 0, .14, .3, .14, '3a5a1a')
+        for sg in (-1, 1): b(.24 * sg, .28, .6, .26, .2, .04, 'ffd24a', 2.6, az=-sg * .45)
+        for k in range(5): b(-.36 + .18 * k, -.08 - .06 * (k % 2), .6, .14, .12 + .06 * (k % 2), .04, 'ffd24a', 2.6)
+    elif m == 'pumpkin':
+        ba(0, .02, 0, 1.0, .9, .95, 'f07a12'); cy(0, .5, 0, .1, .2, .1, '3a6a1a')
+        for sg in (-1, 1): b(.17 * sg, .1, .46, .16, .14, .03, 'ffd84a', 1.6, az=sg * .5)
+        b(0, -.17, .46, .42, .09, .03, 'ffd84a', 1.6)
+    elif m == 'skull':
+        b(0, 0, .02, .86, .8, .8, 'f2efe6')
+        for sg in (-1, 1): ba(.16 * sg, .06, .41, .2, .2, .03, '111111')
+        b(0, -.08, .42, .06, .1, .02, '111111'); b(0, -.22, .41, .4, .1, .02, '111111')
     if 'hood' in ex:
-        c = spec.get('top', {}).get('color', '555555')
+        c = spec.get('hood_color', spec.get('top', {}).get('color', '555555'))
         b(0, .36, -.08, .95, .3, .95, c); b(0, .0, -.44, .95, .8, .2, c)
         for sg in (-1, 1): b(sg * .46, .05, -.05, .08, .7, .85, c)
 
@@ -161,7 +179,9 @@ def person(d, spec, p, t):
                     b(0, -.199, 0, .326, .669, .451, sleeve)
                     if top.get('cuffs'):
                         b(0, -.5, 0, .34, .1, .46, top['cuffs'])
-                    b(0, -.679, 0, .317, .314, .423, skin)
+                    b(0, -.679, 0, .317, .314, .423, spec.get('hands', skin))
+                    if spec.get('claws'):
+                        for k in (-1, 0, 1): b(.09 * k, -.93, .08, .05, .26, .05, spec.get('claw_color', '0b0b0b'), az=.12 * k)
                     prop = p.get('prop', '')
                     if side == 1 and prop:
                         _prop(d, prop, t)
@@ -174,6 +194,16 @@ def person(d, spec, p, t):
             mood = p.get('mood', 0); talk = p.get('talk', 0)
             tk = talk * abs(sin(t * 14.0)) if talk else 0
             seed = spec.get('seed', 0)
+            import engine as _E
+            if 'face:neutral' in _E.LAYERS and not spec.get('mask') and spec.get('face_mode', 'decal') == 'decal':
+                fx = p.get('face') or ('shocked' if mood >= 1.5 else 'happy' if mood >= .5 else 'cry' if mood <= -1.5 else 'scared' if mood <= -1 else 'sad' if mood < -.2 else 'neutral')
+                if talk and sin(t * 14.0) > 0 and fx in ('neutral', 'happy', 'sad', 'worried', 'determined', 'smug', 'angry'): fx = 'talk'
+                if abs(sin(t * 1.145 + seed)) < .04 and fx in ('neutral', 'happy', 'sad', 'worried', 'determined'): fx = 'sleepy'
+                fs = spec.get('face_set')
+                d.decal(0, -.01, .374, .76, .72, (f'face_{fs}:' if fs and f'face_{fs}:' + fx in _E.LAYERS else 'face:') + fx, spec.get('face_tint', 'ffffff'))
+                if spec.get('blush'):
+                    for sg in (-1, 1): ba(.23 * sg, -.07, .372, .1, .05, .01, 'ff9a9a')
+                return
             blink = abs(sin(t * 1.145 + seed)) < .05 and mood < 1.5
             wide = 1.25 if mood >= 1.5 else 1.0
             for sg in (-1, 1):
@@ -181,7 +211,7 @@ def person(d, spec, p, t):
                 if blink:
                     b(ex_, ey, .376, .09, .012, .013, DARK)
                 else:
-                    ba(ex_, ey, .374, .067 * wide, .119 * wide, .018, spec.get('eyes', '10090a'))
+                    ba(ex_, ey, .374, .067 * wide, .119 * wide, .018, spec.get('eyes', '10090a'), spec.get('eye_glow', 0))
                     ba(ex_ - .011, ey + .023, .384, .019, .024, .008, 'fffff9', .91)
                 brow_y = .116 + .016 * abs(mood) + (.03 if mood >= 1.5 else 0)
                 tilt = (-.045 - .209 * max(-1, min(1, mood))) * sg if mood < 1.5 else -.05 * sg

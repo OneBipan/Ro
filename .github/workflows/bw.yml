@@ -21,15 +21,19 @@ jobs:
         run: |
           sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg xvfb libegl1 libgl1-mesa-dri libglx-mesa0 > /dev/null
           pip install -q numpy scipy pillow moderngl glcontext
-          mkdir -p studio/bw/fonts && curl -fsSL -o studio/bw/fonts/Poppins-ExtraBold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-ExtraBold.ttf
+          bash studio/bw/fetch_assets.sh
       - name: render
         run: |
           export LIBGL_ALWAYS_SOFTWARE=1
           L=${{ inputs.length }}; if [ "$L" = "0" ]; then F=--full; else F="--length $L"; fi
           xvfb-run -s "-screen 0 1920x1080x24" python studio/bw/render.py jobs/${{ matrix.job }}/job.json --width ${{ inputs.width }} --fps ${{ inputs.fps }} $F --out ${{ matrix.job }}.mp4 2>&1 | tee render.log
+      - name: sound
+        run: |
+          pip install -q soundfile
+          python studio/bw/sound.py jobs/${{ matrix.job }}/job.json ${{ matrix.job }}.mp4 ${{ matrix.job }}_sound.mp4 && mv ${{ matrix.job }}_sound.mp4 ${{ matrix.job }}.mp4 || echo "no sound mix"
       - name: stills
         run: |
-          mkdir -p stills; ffmpeg -v error -i ${{ matrix.job }}.mp4 -vf "fps=2,scale=360:-1" stills/${{ matrix.job }}_%02d.png; ls stills | wc -l
+          mkdir -p stills; ffmpeg -v error -i ${{ matrix.job }}.mp4 -vf "fps=2,scale=540:-1" stills/${{ matrix.job }}_%02d.png; ls stills | wc -l
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "${{ matrix.job }}", path: "${{ matrix.job }}.mp4\nstills/\nrender.log", retention-days: 7}

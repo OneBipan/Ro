@@ -30,17 +30,18 @@ def house(d, x, z, R, pal, night=True, yaw=0, scale=1.0, spec=None):
     a = sp.get('pitch', R.choice([.55, .68, .78]))
     with d.pose(x, 0, z, yaw, scale=scale):
         q = d.q
-        q(0, H / 2, 0, w, H, dep, wall)
         rise = (w / 2) * tan(a)
-        n = 11
-        for k in range(n):  # stepped gable wall
-            hk = rise / n
-            q(0, H + hk * (k + .5), 0, max(.05, w - 2 * (k + .5) * hk / tan(a)), hk * 1.02, dep - .02, wall)
+        with d.mat(sp.get('wall_tex', pal.get('wall_tex', 'siding'))):
+            q(0, H / 2, 0, w, H, dep, wall)
+            n = 11
+            for k in range(n):  # stepped gable wall
+                hk = rise / n
+                q(0, H + hk * (k + .5), 0, max(.05, w - 2 * (k + .5) * hk / tan(a)), hk * 1.02, dep - .02, wall)
         L = (w / 2) / cos(a) + .35
         snow = pal.get('snow_roof')
         for sg in (-1, 1):
             cx = sg * (w / 4 + .05); cy = H + rise / 2 + .12
-            q(cx, cy, 0, L, .17, dep + .6, roof, az=-sg * a)
+            q(cx, cy, 0, L, .17, dep + .6, roof, az=-sg * a, tex=pal.get('roof_tex', 'shingles'))
             if snow:
                 q(cx, cy + .11, 0, L * .96, .08, dep + .55, 'f4f8ff', az=-sg * a)
             q(cx, cy - .02, dep / 2 + .31, L, .14, .06, frame, az=-sg * a)
@@ -92,7 +93,7 @@ def flat(d, x, z, R, pal, night=True, yaw=0, spec=None):
     wall = sp.get('wall', R.choice(pal['walls'])); frame = sp.get('frame', pal.get('frame', '492314'))
     with d.pose(x, 0, z, yaw):
         q = d.q
-        q(0, H / 2, 0, w, H, dep, wall)
+        q(0, H / 2, 0, w, H, dep, wall, tex=sp.get('wall_tex', pal.get('flat_tex', 'brick')))
         q(0, H + .12, 0, w + .2, .25, dep + .2, pal.get('cap', frame))
         if pal.get('beams'):
             for k in range(int(w // .9)):
@@ -112,6 +113,10 @@ def flat(d, x, z, R, pal, night=True, yaw=0, spec=None):
                 q(-w / 2 + w * (k + .5) / 8, 1.95, dep / 2 + .5, w / 8, .1, 1.0, (sp['awning'], WHITE)[k % 2], ax=-.3)
         if sp.get('sign'):
             q(0, 2.35, dep / 2 + .06, w * .6, .4, .08, sp['sign'], 1.3 if night else .2)
+        if sp.get('sign_text'):   # text sign from the texture registry (sign:<name>), neon when night
+            d.decal(0, H - .55, dep / 2 + .12, w * .8, w * .8 * .5, 'sign:' + sp['sign_text'], 'ffffff', 1.6 if night else .3)
+        if sp.get('window_display'):   # lit shop window
+            for sg in (-1, 1): q(sg * w * .3, 1.0, dep / 2 + .03, w * .32, 1.2, .04, 'ffcf7a', 1.2 if night else .25)
     return dict(door=(x + (dep / 2 + .8) * sin(yaw), z + (dep / 2 + .8) * cos(yaw)), H=H, w=w, dep=dep)
 
 
@@ -168,4 +173,15 @@ def car(d, x, z, yaw, col, night=True):
 def road(d, x0, z0, x1, z1, w, col):
     import math
     L = math.hypot(x1 - x0, z1 - z0); yaw = math.atan2(x1 - x0, z1 - z0)
-    d.q((x0 + x1) / 2, .021, (z0 + z1) / 2, w, .05, L, col, yaw=yaw)
+    d.q((x0 + x1) / 2, .021, (z0 + z1) / 2, w, .05, L, col, yaw=yaw, tex='asphalt')
+
+
+def pumpkin(d, x, z, s=.6, y=0, lit=1.0, yaw=0):
+    """Jack-o'-lantern: orange ribbed ball, stem, glowing face."""
+    with d.pose(x, y, z, yaw, scale=s):
+        for k in (-1, 0, 1):
+            d.ball(.28 * k, .45, 0, .62, .8, .9, 'e8730f' if k else 'f08419')
+        d.cyl(0, .9, 0, .1, .22, .1, '3a5a1a')
+        if lit:
+            for sg in (-1, 1): d.b(.2 * sg, .55, .44, .16, .14, .03, 'ffcf4a', 2.2 * lit, az=sg * .5)
+            d.b(0, .3, .44, .42, .09, .03, 'ffcf4a', 2.2 * lit)

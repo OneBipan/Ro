@@ -4,7 +4,8 @@ Rule: the library holds HOW to build (layouts, palettes, density); every video p
 import random
 from math import sin, cos, pi, hypot
 from engine import Batch
-from kit import arch, nature, rooms
+from kit import arch, nature, rooms, decor as DECOR
+import style as S
 
 PALETTES = {
     'storybook': dict(walls=['ffe4a6', 'fff4db', 'fff8ed', 'ffe797', 'ffd57c'], roofs=['d0101a', '1a61d6', 'ca1234', '1145b6'], ground='479419', ground_day='69c414', road='7c8191', mountains='15338c', mountains_day='5873ab', leaf=['138563', '207143'], leaf_day=['5bbd19', '40a819'], doors=['7a4025', '2d5f9e', 'a2262b'], shutters=[None, 'd4111a', '2d5f9e']),
@@ -38,16 +39,18 @@ def _mountains(d, R, pal, night, rings=3, spread=1.0, max_z=25):
 
 
 def compose(spec):
+    spec = S.world_spec(spec)   # theme pack fills palette, decor, hero defaults; the world spec wins
     R = random.Random(spec.get('seed', 1))
     night = spec.get('night', True)
     pal = palette(spec.get('palette', 'storybook'), night)
+    dec = spec.get('decor', {})
     layout = spec.get('layout', 'town')
     d = Batch(); an = {}
     ground = pal['ground'] if night else pal['ground_day']
     if layout == 'coast':   # land stops at the beach so the sea shows
-        d.q(0, -.37, -50, 300, .721, 120, ground, 0)
+        d.q(0, -.37, -50, 300, .721, 120, ground, 0, tex='grass')
     else:
-        d.q(0, -.37, -12, 300, .721, 220, ground, 0)
+        d.q(0, -.37, -12, 300, .721, 220, ground, 0, tex='grass')
     for k in range(260):   # grass tufts / snow lumps break up the flat ground without a loud texture
         x = R.uniform(-60, 60); z = R.uniform(-45, 9 if layout == 'coast' else 20)
         if hypot(x, z - 2) > 3 and abs(z - 5) > 1.6:
@@ -58,10 +61,16 @@ def compose(spec):
         return hypot(x, z - 2) > clear + r
     if layout in ('town', 'village', 'coast', 'desert', 'spooky'):
         # hero house at origin, facing +Z
-        builder = arch.flat if layout == 'desert' else arch.house
+        builder = arch.flat if layout == 'desert' or hero.get('kind') == 'shop' else arch.house
         h = builder(d, 0, -3, R, pal, night, 0, spec=dict(hero, porch=hero.get('porch', True), lit=1.0)) if builder is arch.house else arch.flat(d, 0, -3, R, pal, night, 0, spec=hero)
         an['hero_house'] = (0, 0, -3); an['hero_door'] = (h['door'][0], 0, h['door'][1]); an['hero_top'] = (0, h['H'], -3)
         an['street'] = (0, 0, 4.5)
+        if dec and builder is arch.house:
+            DECOR.dress_house(d, R, dec, h['door'], h['H'] * .55, h['w'], -3 + h['dep'] / 2, night)
+        if dec.get('street_lights'):
+            for k in range(-4, 5): DECOR.string_lights(d, k * 6, 3.2, k * 6 + 6, 6.8, 4.2, R, night, sag=.6)
+        if spec.get('pumpkins'):
+            for k in range(5): arch.pumpkin(d, h['door'][0] + R.uniform(-2.2, 2.2), h['door'][1] - R.uniform(.2, .6), R.uniform(.35, .55), lit=1.0 if night else .3)
         arch.road(d, -60, 5, 60, 5, 2.6, pal['road'])
         an['street_l'] = (-25, 0, 5); an['street_r'] = (25, 0, 5)
     if layout in ('town', 'spooky'):
@@ -78,12 +87,17 @@ def compose(spec):
                     for k in range(7):
                         nature.tree(d, x + R.uniform(-3.8, 3.8), z + R.uniform(-3, 3), R.uniform(4, 10), pal, R.choice(['round', 'round', 'pine'] if layout == 'town' else ['dead', 'pine']))
                     continue
-                arch.house(d, x + R.uniform(-.5, .5), z, R, pal, night, R.choice([0, 0, 0, pi / 2, -pi / 2]) if j < -1 else 0, scale=R.uniform(.9, 1.25))
+                yawh = R.choice([0, 0, 0, pi / 2, -pi / 2]) if j < -1 else 0
+                hh = arch.house(d, x + R.uniform(-.5, .5), z, R, pal, night, yawh, scale=R.uniform(.9, 1.25))
+                if dec and yawh == 0 and j >= -2:
+                    DECOR.dress_house(d, R, dec, hh['door'], hh['H'] * .55, hh['w'], z + hh['dep'] / 2, night)
                 for k in (-1, 1):
                     nature.tree(d, x + 3.3 * k, z + R.uniform(-2.4, 2.2), R.uniform(2.7, 6.4), pal, R.choice(['round', 'pine']) if layout == 'town' else 'dead')
                 if j >= -2 and R.random() < .6:
                     arch.fence(d, x - 2.4, z + 2.7, x + 2.4, z + 2.7, pal.get('fence', 'ffefd9'))
                 arch.lamp(d, x - 3.4, z + 2.67, night)
+                if spec.get('pumpkins') and R.random() < .6:
+                    arch.pumpkin(d, x + R.uniform(-1.5, 1.5), z + 2.3, R.uniform(.3, .5), lit=1.0 if night else .3)
         for i in range(-6, 7):
             if abs(i) > 1: arch.lamp(d, i * 5.0, 6.6, night)
         for k in range(R.randint(2, 4)):
@@ -149,6 +163,7 @@ def compose(spec):
 
 
 def interior(spec):
+    spec = S.world_spec(spec)
     d = Batch()
     an = rooms.room(d, spec)
     return d.freeze(), an

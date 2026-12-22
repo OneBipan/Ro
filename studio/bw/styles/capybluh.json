@@ -1,0 +1,33 @@
+{
+ "about": "Capybluh noob gags. One fixed title per short near the top, low saturation (.34), lifted blacks, mostly fixed camera.",
+ "captions": {
+  "font": "Poppins-ExtraBold.ttf",
+  "px": 84,
+  "case": "none",
+  "words": 12,
+  "y": 0.12,
+  "fill": "#FFFFFF",
+  "stroke": 8,
+  "pop": false,
+  "max_width": 900
+ },
+ "grade": {
+  "sat": 0.9,
+  "gain": 1.08,
+  "lift": 0.035,
+  "warm": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "vig": 0.2
+ },
+ "faces": {
+  "set": "dot"
+ },
+ "pacing": {
+  "median_shot_s": 1.5,
+  "cuts_per_min": 35,
+  "camera_moves": false
+ }
+}

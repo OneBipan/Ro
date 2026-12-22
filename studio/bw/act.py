@@ -1,6 +1,6 @@
 """Performance verbs -> pose at time t (seconds local to the shot).
 actor: {who, at: [x,z] | [x,y,z] | anchor | {anchor, off:[dx,dz]}, yaw: degrees, pose: {...base}, do: [actions]}
-action: {do: walk|run|turn|look|nod|mood|talk|jump|knock|wave|point|reach|hold|sit|float|shake|cower, t: [a,b] or a, ...}"""
+action: {do: walk|run|turn|look|nod|mood|face|talk|jump|knock|wave|point|reach|hold|sit|float|shake|cower, t: [a,b] or a, ...}"""
 from math import sin, cos, pi, atan2, radians, exp
 import numpy as np
 
@@ -58,6 +58,8 @@ def pose_at(actor, t, anchors):
             p[kind] = p[kind] + (a['v'] - p[kind]) * ease(u)
         elif kind == 'mood':
             p['mood'] = a['v'] if t >= t0 else p['mood']
+        elif kind == 'face':   # explicit face decal: neutral happy grin talk shocked scared sad cry angry smug worried scream sleepy determined
+            if t >= t0 and (t <= t1 or t0 == t1): p['face'] = a['v']
         elif kind == 'talk':
             if t <= t1: p['talk'] = 1.0
         elif kind == 'jump':

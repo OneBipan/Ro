@@ -1,0 +1,35 @@
+{
+ "about": "playit deadpan family comedy. 19 cuts/min, 2.2 s median, locked camera, brightest (luma .58), pastel, sentence-case captions top third.",
+ "captions": {
+  "font": "Poppins-ExtraBold.ttf",
+  "px": 80,
+  "case": "none",
+  "words": 7,
+  "y": 0.22,
+  "fill": "#FFFFFF",
+  "stroke": 9,
+  "stroke_color": "#2A160C",
+  "pop": false,
+  "max_width": 860,
+  "highlight_auto": false
+ },
+ "grade": {
+  "sat": 1.0,
+  "gain": 1.22,
+  "lift": 0.0,
+  "warm": [
+   1.02,
+   1.0,
+   0.98
+  ],
+  "vig": 0.18
+ },
+ "faces": {
+  "set": "simple"
+ },
+ "pacing": {
+  "median_shot_s": 2.2,
+  "cuts_per_min": 19,
+  "camera_moves": false
+ }
+}

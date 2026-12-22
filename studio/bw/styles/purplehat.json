@@ -1,0 +1,32 @@
+{
+ "about": "PurpleHat glossy comedy. 25 cuts/min, 2.3 s median, close tilted framing, bold italic lower-case captions with yellow key word.",
+ "captions": {
+  "font": "Poppins-BlackItalic.ttf",
+  "px": 104,
+  "case": "lower",
+  "words": 3,
+  "y": 0.61,
+  "fill": "#FFFFFF",
+  "highlight": "#FFD400",
+  "highlight_auto": true
+ },
+ "grade": {
+  "sat": 1.18,
+  "gain": 1.15,
+  "lift": -0.02,
+  "warm": [
+   1.02,
+   1.0,
+   0.97
+  ],
+  "vig": 0.3
+ },
+ "faces": {
+  "set": "simple"
+ },
+ "pacing": {
+  "median_shot_s": 2.3,
+  "cuts_per_min": 25,
+  "camera_moves": true
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "about": "Ordinary bright day at home/school: clean pastel, high-key interiors, simple furniture.",
+ "palette": "pastel",
+ "moods": {
+  "home_day": {
+   "day": 1.0,
+   "amb": [
+    0.82,
+    0.82,
+    0.86
+   ],
+   "key": [
+    0.95,
+    0.92,
+    0.85
+   ],
+   "sun": [
+    -0.45,
+    0.82,
+    0.36
+   ],
+   "fog": [
+    0.75,
+    0.85,
+    0.98
+   ],
+   "mist": 0.003,
+   "rad": 9
+  }
+ },
+ "outdoor": {
+  "mood": "day",
+  "layout": "town",
+  "night": false
+ },
+ "room": {
+  "mood": "home_day",
+  "night": false,
+  "wall": "f4efe6",
+  "trim": "ffffff",
+  "floor": "c89a6a",
+  "floor_tex": "wood",
+  "wall_tex": "plaster",
+  "wallpaper": false
+ },
+ "rooms": {
+  "kitchen": {
+   "wall": "e8f1f4",
+   "floor": "e9e4dc",
+   "floor_tex": "tiles"
+  },
+  "classroom": {
+   "wall": "eef2e6",
+   "floor": "d9d2c0",
+   "floor_tex": "tiles"
+  },
+  "bedroom": {
+   "wall": "dfe9f6",
+   "floor_tex": "carpet",
+   "floor": "b8c4d8"
+  }
+ },
+ "signs": {}
+}

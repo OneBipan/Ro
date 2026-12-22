@@ -1,0 +1,39 @@
+{
+ "about": "Ryex 'In This Town' thrillers. Measured from 4 videos (research_look/styles.json): 35 cuts/min, 1.4 s median shot, camera moves in 57-70% of shots, sat .52 luma .39 warm 67%.",
+ "captions": {
+  "font": "LilitaOne-Regular.ttf",
+  "px": 118,
+  "case": "upper",
+  "words": 3,
+  "y": 0.63,
+  "fill": "#FFFFFF",
+  "highlight": "#E52222",
+  "highlight_auto": true,
+  "stroke": 12
+ },
+ "grade": {
+  "sat": 1.28,
+  "gain": 1.12,
+  "lift": -0.05,
+  "warm": [
+   1.05,
+   1.0,
+   0.93
+  ],
+  "vig": 0.42
+ },
+ "faces": {
+  "set": "anime"
+ },
+ "framing": {
+  "face_width_closeup": [
+   0.45,
+   0.6
+  ]
+ },
+ "pacing": {
+  "median_shot_s": 1.4,
+  "cuts_per_min": 35,
+  "camera_moves": true
+ }
+}

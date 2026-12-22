@@ -1,0 +1,258 @@
+{
+ "about": "Halloween night: warm orange grade, jack-o'-lanterns everywhere, string lights, hay, graves; bright warm interiors; neon costume shop.",
+ "palette": {
+  "walls": [
+   "e9d2a6",
+   "d9b57a",
+   "c97a4a",
+   "8a5a3c",
+   "f0e0c0"
+  ],
+  "roofs": [
+   "3a2a3a",
+   "2b2233",
+   "5a2a1a"
+  ],
+  "ground": "3f6a2a",
+  "ground_day": "5a8a3a",
+  "road": "3a3a42",
+  "mountains": "2a1a2a",
+  "mountains_day": "6a4a5a",
+  "leaf": [
+   "c8641a",
+   "a84a14",
+   "6a3a1a"
+  ],
+  "leaf_day": [
+   "e07a20",
+   "c8641a"
+  ],
+  "doors": [
+   "5a2a14",
+   "2a1a14",
+   "7a1a1a"
+  ],
+  "shutters": [
+   null,
+   "2a1a14"
+  ],
+  "frame": "2a1a14",
+  "tile": "2a1a14",
+  "chimney": "7a3a2a"
+ },
+ "moods": {
+  "halloween_night": {
+   "day": 0.12,
+   "amb": [
+    0.62,
+    0.42,
+    0.36
+   ],
+   "key": [
+    0.55,
+    0.45,
+    0.62
+   ],
+   "sun": [
+    -0.4,
+    0.8,
+    0.45
+   ],
+   "fog": [
+    0.32,
+    0.12,
+    0.06
+   ],
+   "mist": 0.011,
+   "rad": 40
+  },
+  "halloween_dusk": {
+   "day": 0.5,
+   "amb": [
+    0.8,
+    0.55,
+    0.45
+   ],
+   "key": [
+    1.2,
+    0.7,
+    0.4
+   ],
+   "sun": [
+    -0.75,
+    0.35,
+    0.55
+   ],
+   "fog": [
+    0.8,
+    0.42,
+    0.2
+   ],
+   "mist": 0.007,
+   "rad": 50
+  },
+  "halloween_in": {
+   "day": 0.0,
+   "amb": [
+    0.85,
+    0.68,
+    0.5
+   ],
+   "key": [
+    0.6,
+    0.5,
+    0.4
+   ],
+   "sun": [
+    -0.4,
+    0.8,
+    0.5
+   ],
+   "fog": [
+    0.25,
+    0.12,
+    0.06
+   ],
+   "mist": 0.004,
+   "rad": 9
+  },
+  "costume_shop": {
+   "day": 0.0,
+   "amb": [
+    0.55,
+    0.3,
+    0.22
+   ],
+   "key": [
+    0.45,
+    0.25,
+    0.2
+   ],
+   "sun": [
+    -0.4,
+    0.8,
+    0.5
+   ],
+   "fog": [
+    0.2,
+    0.05,
+    0.03
+   ],
+   "mist": 0.006,
+   "rad": 9
+  }
+ },
+ "outdoor": {
+  "mood": "halloween_night",
+  "layout": "town",
+  "landmark": "none",
+  "decor": {
+   "porch": [
+    [
+     "pumpkin",
+     2,
+     4
+    ],
+    [
+     "hay",
+     0,
+     1
+    ],
+    [
+     "giant_pumpkin",
+     0,
+     1
+    ]
+   ],
+   "yard": [
+    [
+     "gravestone",
+     0,
+     2
+    ],
+    [
+     "skeleton",
+     0,
+     1
+    ],
+    [
+     "ghost",
+     0,
+     1
+    ]
+   ],
+   "roof_lights": true,
+   "street_lights": true
+  }
+ },
+ "room": {
+  "mood": "halloween_in",
+  "wall": "e8c86a",
+  "trim": "ffffff",
+  "floor": "8a5a34",
+  "floor_tex": "wood",
+  "wall_tex": "plaster",
+  "wallpaper": false
+ },
+ "rooms": {
+  "shop": {
+   "mood": "costume_shop",
+   "wall": "4a1e1a",
+   "floor": "3a2418",
+   "wall_tex": "wood",
+   "floor_tex": "planks"
+  },
+  "living": {
+   "sofa": "7a2a2a"
+  }
+ },
+ "signs": {
+  "costumes": {
+   "text": "COSTUMES",
+   "color": "ff7a1a",
+   "stroke": 6,
+   "stroke_color": "ffd080",
+   "font": "LilitaOne-Regular.ttf"
+  },
+  "open": {
+   "text": "OPEN",
+   "color": "ff4a1a",
+   "font": "LilitaOne-Regular.ttf"
+  },
+  "prices": {
+   "text": "TODAY'S PRICES\nCOSTUME: WAS $50, NOW $100\nMASK: WAS $20, NOW $40\nNO REFUNDS",
+   "color": "ffffff",
+   "bg": "141414",
+   "font": "LilitaOne-Regular.ttf",
+   "px": 44
+  },
+  "tag": {
+   "text": "$100",
+   "color": "d41a1a",
+   "bg": "f6edd6",
+   "font": "LilitaOne-Regular.ttf",
+   "px": 200
+  },
+  "halloween": {
+   "text": "HALLOWEEN",
+   "color": "ff8a1a",
+   "font": "LilitaOne-Regular.ttf"
+  }
+ },
+ "creatures": {
+  "pumpkin_head": {
+   "height": 1.75,
+   "build": 0.5,
+   "skin": "d9b24a",
+   "top": {
+    "color": "d9b24a"
+   },
+   "pants": "c9a23a",
+   "shoes": "b8922a",
+   "hands": "d9b24a",
+   "claws": true,
+   "claw_color": "8a6a1a",
+   "mask": "pumpkin_big"
+  }
+ }
+}
