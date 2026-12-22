@@ -210,14 +210,14 @@ skyfs='''#version 330
 in vec2 uv;
 out vec4 px;
 uniform mat4 inv;
-uniform vec3 eye,fog;
+uniform vec3 eye,fog,skyn,skyd,moonc;
 uniform float day,t;
 float h(vec2 v){vec3 p=fract(v.xyx*vec3(.1031,.1030,.0973));p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
 float noise(vec2 v){vec2 f=fract(v),b=floor(v);f=f*f*(3.-2.*f);return mix(mix(h(b),h(b+vec2(1,0)),f.x),mix(h(b+vec2(0,1)),h(b+1.),f.x),f.y);}
 void main(){
  vec4 w=inv*vec4(uv*2.-1.,1.,1.);vec3 d=normalize(w.xyz/w.w-eye);
  float e=clamp(d.y,0.,1.);
- vec3 c=mix(fog,mix(vec3(.008,.018,.131),vec3(.06,.51,.98),day),1.-exp(-e*6.4));
+ vec3 c=mix(fog,mix(skyn,skyd,day),1.-exp(-e*6.4));
  vec2 s=vec2(atan(d.x,-d.z),asin(d.y));
  vec2 g=s*73.;float k=h(floor(g));
  float st=smoothstep(.091,.0,length(fract(g)-.17-.64*vec2(k,h(floor(g)+34.))))*step(.855,k)*(.7+.28*sin(k*422.+t*2.));
@@ -225,7 +225,7 @@ void main(){
  float f=noise(s*5.+t*.006)*.56+noise(s*13.+t*.01)*.28+noise(s*33.)*.16;
  c+=smoothstep(.43,.84,f)*mix(vec3(.055,.064,.125),vec3(.45,.30,.17),day)*smoothstep(.01,.21,e)*(1.-smoothstep(.76,.998,e));
  float r=length(d-normalize(vec3(-.43,.301,-1.)));
- c+=vec3(.65,.84,1.)*(1.-smoothstep(.034,.036,r)+.31*exp(-9.*r)+.25*exp(-26.*r));
+ c+=moonc*(1.-smoothstep(.034,.036,r)+.31*exp(-9.*r)+.25*exp(-26.*r));
  px=vec4(c,0.);
 }'''
 postfs=r'''#version 330
@@ -372,7 +372,7 @@ class Engine:
   self.scene.use();self.scene.clear(depth=1)
   c.disable(self.gl.DEPTH_TEST)
   writeM(self.sky,'inv',np.linalg.inv(vp));self.sky['eye'].value=tuple(eye)
-  self.sky['t'].value=t;self.sky['day'].value=style['day'];self.sky['fog'].value=style['fog'];self.skyva.render(vertices=3)
+  self.sky['t'].value=t;self.sky['day'].value=style['day'];self.sky['fog'].value=style['fog'];self.sky['skyn'].value=tuple(style.get('sky',(.008,.018,.131)));self.sky['skyd'].value=tuple(style.get('sky_day',(.06,.51,.98)));self.sky['moonc'].value=tuple(style.get('moon',(.65,.84,1.)));self.skyva.render(vertices=3)
   writeM(p,'vp',vp);writeM(p,'sunVP',sv);p['eye'].value=tuple(eye);p['sun'].value=tuple(sun)
   for k in ['amb','key','mist','fog','L0','L1','L2','C0','C1','C2']:p[k].value=style.get(k,(0.,0.,0.))
   c.enable(self.gl.DEPTH_TEST)
