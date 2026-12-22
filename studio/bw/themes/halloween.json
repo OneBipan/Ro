@@ -149,9 +149,19 @@
   "decor": {
    "porch": [
     [
-     "pumpkin",
-     2,
-     4
+     "m:halloween/pumpkin_orange_jackolantern",
+     1,
+     3
+    ],
+    [
+     "m:halloween/pumpkin_yellow_jackolantern",
+     0,
+     1
+    ],
+    [
+     "m:halloween/pumpkin_orange_small",
+     1,
+     2
     ],
     [
      "hay",
@@ -159,16 +169,31 @@
      1
     ],
     [
-     "giant_pumpkin",
+     "m:halloween/lantern_standing",
+     0,
+     1
+    ],
+    [
+     "m:halloween/candle_triple",
      0,
      1
     ]
    ],
    "yard": [
     [
-     "gravestone",
+     "m:halloween/gravestone",
      0,
-     2
+     1
+    ],
+    [
+     "m:halloween/grave_A",
+     0,
+     1
+    ],
+    [
+     "m:halloween/gravemarker_A",
+     0,
+     1
     ],
     [
      "skeleton",
@@ -179,11 +204,33 @@
      "ghost",
      0,
      1
+    ],
+    [
+     "m:halloween/post_skull",
+     0,
+     1
     ]
    ],
    "roof_lights": true,
    "street_lights": true
-  }
+  },
+  "mountains": 0,
+  "backdrop_trees": 140,
+  "tree_models": [
+   "m:halloween/tree_pine_orange_large",
+   "m:halloween/tree_pine_orange_medium",
+   "m:halloween/tree_pine_yellow_large",
+   "m:halloween/tree_pine_yellow_medium",
+   "m:halloween/tree_dead_large",
+   "m:halloween/tree_dead_medium",
+   "m:halloween/tree_dead_large_decorated"
+  ],
+  "car_models": [
+   "m:city/car_sedan",
+   "m:city/car_hatchback",
+   "m:city/car_stationwagon",
+   "m:city/car_taxi"
+  ]
  },
  "room": {
   "mood": "halloween_in",
@@ -192,7 +239,8 @@
   "floor": "8a5a34",
   "floor_tex": "wood",
   "wall_tex": "plaster",
-  "wallpaper": false
+  "wallpaper": false,
+  "bare": true
  },
  "rooms": {
   "shop": {
@@ -200,10 +248,163 @@
    "wall": "4a1e1a",
    "floor": "3a2418",
    "wall_tex": "wood",
-   "floor_tex": "planks"
+   "floor_tex": "planks",
+   "bare": false,
+   "furniture": [
+    [
+     "m:furniture/shelf_B_large_decorated",
+     -0.8,
+     -0.85,
+     0
+    ],
+    [
+     "m:furniture/shelf_B_large_decorated",
+     0.8,
+     -0.85,
+     0
+    ],
+    [
+     "m:halloween/coffin_decorated",
+     -0.75,
+     0.1,
+     90,
+     0.8
+    ],
+    [
+     "m:halloween/skull_candle",
+     -0.2,
+     -0.52,
+     0,
+     0.8,
+     1.15
+    ],
+    [
+     "m:halloween/candle_triple",
+     0.25,
+     -0.52,
+     0,
+     0.8,
+     1.15
+    ],
+    [
+     "m:halloween/pumpkin_yellow_jackolantern",
+     0.55,
+     0.4,
+     30,
+     0.8
+    ],
+    [
+     "m:halloween/pumpkin_orange_jackolantern",
+     -0.5,
+     0.5,
+     -20,
+     0.9
+    ],
+    [
+     "m:halloween/lantern_standing",
+     0.85,
+     0.3,
+     0
+    ],
+    [
+     "ghost",
+     -0.85,
+     -0.35,
+     0
+    ],
+    [
+     "skeleton",
+     0.82,
+     -0.3,
+     0
+    ],
+    [
+     "ghost",
+     0.65,
+     -0.6,
+     0
+    ]
+   ]
   },
   "living": {
-   "sofa": "7a2a2a"
+   "sofa": "7a2a2a",
+   "furniture": [
+    [
+     "m:furniture/couch_pillows",
+     0,
+     -0.72,
+     0,
+     1.1
+    ],
+    [
+     "m:furniture/armchair_pillows",
+     -0.62,
+     -0.2,
+     60
+    ],
+    [
+     "m:furniture/table_low",
+     0,
+     -0.25,
+     0
+    ],
+    [
+     "m:furniture/lamp_standing",
+     0.72,
+     -0.75,
+     0
+    ],
+    [
+     "m:furniture/shelf_B_large_decorated",
+     -0.85,
+     -0.78,
+     0
+    ],
+    [
+     "m:furniture/rug_oval_A",
+     0,
+     -0.1,
+     0,
+     1.4
+    ],
+    [
+     "m:furniture/pictureframe_large_A",
+     0.35,
+     -0.97,
+     0,
+     1,
+     1.8
+    ],
+    [
+     "m:furniture/pictureframe_small_B",
+     -0.35,
+     -0.97,
+     0,
+     1,
+     2.1
+    ],
+    [
+     "m:halloween/pumpkin_orange_jackolantern",
+     0.6,
+     -0.3,
+     20,
+     0.5
+    ],
+    [
+     "m:halloween/candle_triple",
+     -0.05,
+     -0.3,
+     0,
+     0.7,
+     0.55
+    ],
+    [
+     "m:furniture/cactus_medium_A",
+     0.85,
+     -0.2,
+     0
+    ]
+   ]
   }
  },
  "signs": {

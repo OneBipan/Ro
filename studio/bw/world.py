@@ -38,6 +38,13 @@ def _mountains(d, R, pal, night, rings=3, spread=1.0, max_z=25):
             nature.peak(d, x, z, R.uniform(34, 50), h, col)
 
 
+def _tree(d, R, spec, x, z, h, pal, kind):
+    tm = spec.get('tree_models')
+    if tm:
+        DECOR.place(d, R.choice(tm), x, z, R, spec.get('night', True), s=h / 7.0 * R.uniform(.8, 1.2)); return
+    nature.tree(d, x, z, h, pal, kind)
+
+
 def compose(spec):
     spec = S.world_spec(spec)   # theme pack fills palette, decor, hero defaults; the world spec wins
     R = random.Random(spec.get('seed', 1))
@@ -85,14 +92,14 @@ def compose(spec):
                     t = arch.tower(d, x, z, pal, night); an['landmark'] = (x, t['H'], z); continue
                 if j < -2 and (i + j) % 3 == 0:
                     for k in range(7):
-                        nature.tree(d, x + R.uniform(-3.8, 3.8), z + R.uniform(-3, 3), R.uniform(4, 10), pal, R.choice(['round', 'round', 'pine'] if layout == 'town' else ['dead', 'pine']))
+                        _tree(d, R, spec, x + R.uniform(-3.8, 3.8), z + R.uniform(-3, 3), R.uniform(4, 10), pal, R.choice(['round', 'round', 'pine'] if layout == 'town' else ['dead', 'pine']))
                     continue
                 yawh = R.choice([0, 0, 0, pi / 2, -pi / 2]) if j < -1 else 0
                 hh = arch.house(d, x + R.uniform(-.5, .5), z, R, pal, night, yawh, scale=R.uniform(.9, 1.25))
                 if dec and yawh == 0 and j >= -2:
                     DECOR.dress_house(d, R, dec, hh['door'], hh['H'] * .55, hh['w'], z + hh['dep'] / 2, night)
                 for k in (-1, 1):
-                    nature.tree(d, x + 3.3 * k, z + R.uniform(-2.4, 2.2), R.uniform(2.7, 6.4), pal, R.choice(['round', 'pine']) if layout == 'town' else 'dead')
+                    _tree(d, R, spec, x + 3.3 * k, z + R.uniform(-2.4, 2.2), R.uniform(2.7, 6.4), pal, R.choice(['round', 'pine']) if layout == 'town' else 'dead')
                 if j >= -2 and R.random() < .6:
                     arch.fence(d, x - 2.4, z + 2.7, x + 2.4, z + 2.7, pal.get('fence', 'ffefd9'))
                 arch.lamp(d, x - 3.4, z + 2.67, night)
@@ -101,8 +108,14 @@ def compose(spec):
         for i in range(-6, 7):
             if abs(i) > 1: arch.lamp(d, i * 5.0, 6.6, night)
         for k in range(R.randint(2, 4)):
-            arch.car(d, R.choice([-1, 1]) * R.uniform(9, 30), 5 + R.choice([-.6, .6]), pi / 2, R.choice(['d23b3b', '2f6fd0', 'f2c14e', 'e8e8e8']), night)
-        _mountains(d, R, pal, night)
+            if spec.get('car_models'):
+                DECOR.place(d, R.choice(spec['car_models']), R.choice([-1, 1]) * R.uniform(9, 30), 5 + R.choice([-.6, .6]), R, night, yaw=pi / 2, s=1.0)
+            else:
+                arch.car(d, R.choice([-1, 1]) * R.uniform(9, 30), 5 + R.choice([-.6, .6]), pi / 2, R.choice(['d23b3b', '2f6fd0', 'f2c14e', 'e8e8e8']), night)
+        if spec.get('mountains', 3): _mountains(d, R, pal, night, rings=spec.get('mountains', 3))
+        for k in range(spec.get('backdrop_trees', 0)):   # a forest wall instead of mountains
+            u = R.uniform(-1.2, 1.2); r = R.uniform(48, 75)
+            _tree(d, R, spec, r * sin(u), -r * cos(u) * .8 - 8, R.uniform(8, 16), pal, 'pine')
     elif layout == 'village':
         for k in range(26):
             u = R.uniform(-1, 1); x = u * 55; z = -8 - R.uniform(0, 40) + 6 * sin(x * .1)

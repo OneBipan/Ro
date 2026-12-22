@@ -18,4 +18,8 @@ GF=https://raw.githubusercontent.com/google/fonts/main/ofl
 get $GF/poppins/Poppins-ExtraBold.ttf fonts/Poppins-ExtraBold.ttf
 get $GF/poppins/Poppins-BlackItalic.ttf fonts/Poppins-BlackItalic.ttf
 get $GF/lilitaone/LilitaOne-Regular.ttf fonts/LilitaOne-Regular.ttf
-ls assets/tex fonts
+# CC0 KayKit Bits 3D models (Kay Lousberg, kaylousberg.com): Halloween, Furniture, City Builder
+for r in Halloween:kk_halloween Furniture:kk_furniture City-Builder:kk_city; do
+  [ -d assets/${r#*:} ] || git clone -q --depth 1 https://github.com/KayKit-Game-Assets/KayKit-${r%%:*}-Bits-1.0 assets/${r#*:} || echo "skip ${r}"
+done
+ls assets/tex fonts assets

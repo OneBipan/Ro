@@ -78,6 +78,13 @@ PARTS = dict(pumpkin=pumpkin, giant_pumpkin=giant_pumpkin, hay=hay, gravestone=g
 
 
 def place(d, name, x, z, R, night, **opts):
+    """name: a registered part, or 'm:pack/model' for a CC0 3D model (kit/models.py)."""
+    if name.startswith('m:'):
+        from kit import models
+        if models.available(name[2:]):
+            yaw = opts.get('yaw'); yaw = R.uniform(-.5, .5) if yaw is None else yaw
+            d.model(name[2:], x, opts.get('y', 0), z, opts.get('s') or R.uniform(.85, 1.15), opts.get('col', 'ffffff'), opts.get('glow', 0), yaw)
+        return
     fn = PARTS.get(name)
     if fn: fn(d, x, z, R, night, **opts)
 

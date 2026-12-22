@@ -1,0 +1,36 @@
+name: blockworld-gate
+# One still per shot, measured against the reference (studio/bw/qa.py). Full render only when every shot passes, or when forced.
+on:
+  workflow_dispatch:
+    inputs:
+      job: {default: "v2_ryex_halloween"}
+      full: {default: "false"}
+      force: {default: "false"}
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: deps
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg xvfb libegl1 libgl1-mesa-dri libglx-mesa0 > /dev/null
+          pip install -q numpy scipy pillow moderngl glcontext soundfile
+          bash studio/bw/fetch_assets.sh
+      - name: gate
+        id: gate
+        run: |
+          export LIBGL_ALWAYS_SOFTWARE=1
+          mkdir -p qa; set +e; xvfb-run -s "-screen 0 1920x1080x24" python studio/bw/qa.py jobs/${{ inputs.job }}/job.json --out qa 2>&1 | tee qa/log.txt; echo "rc=${PIPESTATUS[0]}" >> $GITHUB_OUTPUT; exit 0
+      - name: render
+        if: inputs.full == 'true' && (steps.gate.outputs.rc == '0' || inputs.force == 'true')
+        run: |
+          export LIBGL_ALWAYS_SOFTWARE=1
+          xvfb-run -s "-screen 0 1920x1080x24" python studio/bw/render.py jobs/${{ inputs.job }}/job.json --width 1080 --fps 60 --full --out ${{ inputs.job }}.mp4 2>&1 | tail -3
+          python studio/bw/sound.py jobs/${{ inputs.job }}/job.json ${{ inputs.job }}.mp4 mixed.mp4 && mv mixed.mp4 ${{ inputs.job }}.mp4 || echo no sound
+          mkdir -p sheet && ffmpeg -v error -i ${{ inputs.job }}.mp4 -vf "fps=1,scale=270:-1,tile=6x4" sheet/fps1_%02d.jpg
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "gate-${{ inputs.job }}", path: "qa/\n${{ inputs.job }}.mp4\nsheet/", retention-days: 7}

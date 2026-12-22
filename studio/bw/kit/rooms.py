@@ -47,6 +47,13 @@ def room(d, spec):
         an['window'] = (wx + (0 if win == 'back' else (1.2 if win == 'left' else -1.2)), 0, wz + (1.2 if win == 'back' else 0))
     an['door'] = (-w / 2 + 1.4, 0, -dep / 2 + .6)
     q(-w / 2 + 1.4, 1.05, -dep / 2 + .12, 1.0, 2.1, .08, '7a4025', -1); ba(-w / 2 + 1.75, 1.0, -dep / 2 + .2, .09, .09, .09, 'e9c24a', .3)
+    for item in spec.get('furniture', []):   # [part or 'm:pack/model', fx, fz, yaw_deg, scale, y]: fx/fz are fractions of w/d
+        from kit import decor
+        nm, fx, fz = item[0], item[1], item[2]
+        yaw = (item[3] if len(item) > 3 else 0) * pi / 180; sc = item[4] if len(item) > 4 else 1.0; yy = item[5] if len(item) > 5 else 0
+        decor.place(d, nm, fx * w / 2, fz * dep / 2, R, night, yaw=yaw, s=sc, y=yy)
+    for k_, v_ in spec.get('anchors', {}).items(): an[k_] = (v_[0] * w / 2, v_[1] if len(v_) > 2 else 0, v_[-1] * dep / 2)
+    if spec.get('bare'): return an
     if kind == 'bedroom':
         bx = spec.get('bed_x', w * .22)
         q(bx, .35, -dep / 2 + 1.3, 1.6, .5, 2.4, '6b4226', -1)

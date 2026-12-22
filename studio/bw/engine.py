@@ -54,6 +54,9 @@ class Batch:
  def cyl(self,*a,**kw):self.put('cyl',*a,**kw)
  def cone(self,*a,**kw):self.put('cone',*a,**kw)
  def star(self,*a,**kw):self.put('star',*a,**kw)
+ def model(self,name,x,y,z,s=1.,col='ffffff',glow=0,yaw=0,ax=0,az=0):
+  '''A CC0 3D model from kit/models.py ('pack/name'), uniform scale s, base on y.'''
+  self.put('m:'+name,x,y,z,s,s,s,col,glow,yaw,ax,az,tex=-1)
  def decal(self,x,y,z,w,h,name,col='ffffff',glow=0,yaw=0,ax=0,az=0):
   '''Flat textured card facing +Z (faces, signs, prints). Alpha-cut.'''
   self.put('quad',x,y,z,w,h,.01,col,glow,yaw,ax,az,tex=name)
@@ -110,11 +113,12 @@ def mesh(k):
   for i in range(22):
    for j in range(9):
     quad(hill(i,j),hill(i,j+1),hill(i+1,j+1),hill(i+1,j))
- return np.array(rows,'f')
+ a=np.array(rows,'f');return np.c_[a,np.ones((len(a),3),'f')]   # + vertex colour (white for primitives)
 vs=r'''#version 330
-in vec3 in_p,in_n,ori,sz,X,Y,Z;
+in vec3 in_p,in_n,in_c,ori,sz,X,Y,Z;
 in vec4 tint;
 in float lay;
+out vec3 vc;
 uniform mat4 vp, sunVP;
 uniform int bevel;
 out vec3 wp,N,coord,lc;flat out vec3 dims;flat out float L;
@@ -123,12 +127,12 @@ void main(){
  mat3 R=mat3(X,Y,Z);
  float b=bevel==1?min(.039,.084*min(sz.x,min(sz.y,sz.z))):0.;
  wp=ori+R*(in_p*(sz-2.*b)+b*in_n);
- N=R*in_n;cc=tint;coord=in_p;dims=sz;L=lay;
+ N=R*in_n;cc=tint;coord=in_p;dims=sz;L=lay;vc=in_c;
  lc=(sunVP*vec4(wp,1.)).xyz*.5+.5;
  gl_Position=vp*vec4(wp,1.);
 }'''
 fs=r'''#version 330
-in vec3 wp,N,coord,lc;flat in vec3 dims;flat in float L;
+in vec3 wp,N,coord,lc,vc;flat in vec3 dims;flat in float L;
 in vec4 cc;
 uniform vec3 eye,key,amb,sun,L0,C0,L1,C1,L2,C2,fog;
 uniform float mist,detail;
@@ -164,7 +168,7 @@ void main(){
  }
  vec3 lights=amb*(.83+.17*n.y)+key*nd*(.13+.87*shadow);
  lights+=lamp(L0,C0,n)+lamp(L1,C1,n)+lamp(L2,C2,n);
- vec3 base=cc.rgb*dec.rgb;
+ vec3 base=cc.rgb*dec.rgb*vc;
  vec3 p=coord*dims;
  if(isquad==0 && L>-.5){   // triplanar detail texture (greyscale, mean .5) tinted by the part colour
   vec3 an=abs(normalize(N));vec3 q=wp*.55;
@@ -290,7 +294,7 @@ class Engine:
   self.vs={};self.vbs={}
   for k in ['cube','box','ball','star','cyl','cone','peak','quad']:
    v=c.buffer(mesh(k));ib=self.vbs[k]=c.buffer(reserve=80*400000,dynamic=True)
-   self.vs[k]=[c.vertex_array(p,[(v,'3f 3f','in_p','in_n'),(ib,'3f 3f 3f 3f 3f 4f 1f /i','ori','sz','X','Y','Z','tint','lay')],skip_errors=True)for p in [self.p,self.sh]]
+   self.vs[k]=[c.vertex_array(p,[(v,'3f 3f 3f','in_p','in_n','in_c'),(ib,'3f 3f 3f 3f 3f 4f 1f /i','ori','sz','X','Y','Z','tint','lay')],skip_errors=True)for p in [self.p,self.sh]]
   imgs=layers or [Image.new('RGBA',(512,512),(128,128,128,255))]
   data=b''.join(im.convert('RGBA').resize((512,512)).tobytes() for im in imgs)
   self.atlas=c.texture_array((512,512,len(imgs)),4,data);self.atlas.build_mipmaps();self.atlas.anisotropy=8.
@@ -339,6 +343,10 @@ class Engine:
   c=self.ctx;p=self.p
   counts={}
   for k in sorted(set(fixed)|set(dy)):
+   if k not in self.vs:   # first use of a 3D model: upload its mesh once
+    from kit import models
+    v=c.buffer(models.load(k[2:]));ib=self.vbs[k]=c.buffer(reserve=80*20000,dynamic=True)
+    self.vs[k]=[c.vertex_array(pp,[(v,'3f 3f 3f','in_p','in_n','in_c'),(ib,'3f 3f 3f 3f 3f 4f 1f /i','ori','sz','X','Y','Z','tint','lay')],skip_errors=True)for pp in [self.p,self.sh]]
    offset=0
    if k in fixed:
     a=fixed[k];self.vbs[k].write(a);offset=a.nbytes
