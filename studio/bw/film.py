@@ -141,7 +141,7 @@ class Film:
         i = max(0, bisect.bisect_right(self.starts, s) - 1)
         shot = self.shots[i]; t = s - shot['t'][0]; dur = shot['t'][1] - shot['t'][0]
         fixed, an = self.world(shot['world'])
-        wspec = self.job['worlds'][shot['world']]
+        wspec = S.world_spec(self.job['worlds'][shot['world']])   # theme fills mood, night, lights
         if i not in self._cams:
             self._cams[i] = C.build(shot, dur, self._subject(shot, an), i, self.blockers(shot['world']))
         cam, bank = self._cams[i](t)
