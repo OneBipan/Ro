@@ -29,19 +29,24 @@ jobs:
         run: |
           export LIBGL_ALWAYS_SOFTWARE=1; mkdir -p qa
           set +e; xvfb-run -s "-screen 0 1920x1080x24" python studio/bw/qa.py jobs/${{ matrix.job }}/job.json --out qa 2>&1 | tee qa/log.txt; echo "rc=${PIPESTATUS[0]}" >> $GITHUB_OUTPUT; exit 0
+      - name: lab
+        if: inputs.mode == 'lab'
+        run: |
+          export LIBGL_ALWAYS_SOFTWARE=1; mkdir -p qa
+          xvfb-run -s "-screen 0 1920x1080x24" python studio/bw/lab.py jobs/${{ matrix.job }}/job.json --shots "${{ inputs.length }}" --variants jobs/${{ matrix.job }}/lab_variants.json --out qa 2>&1 | tail -20
       - name: render
-        if: inputs.mode == 'render' || (inputs.mode == 'gate+render' && steps.gate.outputs.rc == '0')
+        if: (inputs.mode == 'render' && true) || (inputs.mode == 'gate+render' && steps.gate.outputs.rc == '0')
         run: |
           export LIBGL_ALWAYS_SOFTWARE=1
           L=${{ inputs.length }}; if [ "$L" = "0" ]; then F=--full; else F="--length $L"; fi
           xvfb-run -s "-screen 0 1920x1080x24" python studio/bw/render.py jobs/${{ matrix.job }}/job.json --width ${{ inputs.width }} --fps ${{ inputs.fps }} $F --out ${{ matrix.job }}.mp4 2>&1 | tee render.log
       - name: sound
-        if: inputs.mode != 'gate'
+        if: inputs.mode != 'gate' && inputs.mode != 'lab'
         run: |
           pip install -q soundfile
           python studio/bw/sound.py jobs/${{ matrix.job }}/job.json ${{ matrix.job }}.mp4 ${{ matrix.job }}_sound.mp4 && mv ${{ matrix.job }}_sound.mp4 ${{ matrix.job }}.mp4 || echo "no sound mix"
       - name: stills
-        if: inputs.mode != 'gate'
+        if: inputs.mode != 'gate' && inputs.mode != 'lab'
         run: |
           mkdir -p stills; ffmpeg -v error -i ${{ matrix.job }}.mp4 -vf "fps=2,scale=540:-1" stills/${{ matrix.job }}_%02d.png; ls stills | wc -l
       - uses: actions/upload-artifact@v4

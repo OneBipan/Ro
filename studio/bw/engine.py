@@ -49,6 +49,7 @@ class Batch:
   if yaw or ax or az:r=r@rot(yaw,ax,az)
   self.data[k].append((*p,w*s,h*s,d*s,*r[:,0],*r[:,1],*r[:,2],*color(col),glow,self.m if tex is None else layer(tex)))
  def b(self,*a,**kw):self.put('box',*a,**kw)
+ def s_(self,*a,**kw):self.put('soft',*a,**kw)
  def q(self,*a,**kw):self.put('cube',*a,**kw)
  def ball(self,*a,**kw):self.put('ball',*a,**kw)
  def cyl(self,*a,**kw):self.put('cyl',*a,**kw)
@@ -103,6 +104,17 @@ def mesh(k):
     tri(-y,u-y,v-y)
     if k=='cone':tri(u-y,y,v-y)
     else:quad(u-y,u+y,v+y,v-y);tri(y,v+y,u+y)
+ if k=='soft':
+  # subdivided cube, vertices packed toward the edges; the vertex shader rounds it per instance (exact normals)
+  g=[.5*np.sign(t)*abs(t)**.55 for t in np.linspace(-1,1,11)]
+  for i in range(3):
+   for sign in (-1,1):
+    n=np.eye(3)[i]*sign;u=np.roll(n,1);v=np.roll(n,2)
+    for a in range(10):
+     for c in range(10):
+      P=[n*.5+u*g[a]+v*g[c],n*.5+u*g[a+1]+v*g[c],n*.5+u*g[a+1]+v*g[c+1],n*.5+u*g[a]+v*g[c+1]]
+      if sign*np.dot(np.cross(u,v),n)<0:P=P[::-1]
+      for idx in (0,1,2,0,2,3):rows.append((*P[idx],*n))
  if k=='quad':
   for a,b in [(1,1),(-1,1),(-1,-1),(1,1),(-1,-1),(1,-1)]:rows.append((a*.5,b*.5,0,0,0,1))
  if k=='peak':
@@ -121,13 +133,16 @@ in float lay;
 out vec3 vc;
 uniform mat4 vp, sunVP;
 uniform int bevel;
+uniform float roundness;
 out vec3 wp,N,coord,lc;flat out vec3 dims;flat out float L;
 out vec4 cc;
 void main(){
  mat3 R=mat3(X,Y,Z);
  float b=bevel==1?min(.039,.084*min(sz.x,min(sz.y,sz.z))):0.;
- wp=ori+R*(in_p*(sz-2.*b)+b*in_n);
- N=R*in_n;cc=tint;coord=in_p;dims=sz;L=lay;vc=in_c;
+ vec3 nn=in_n,lp=in_p*(sz-2.*b)+b*in_n;
+ if(roundness>0.){float r=roundness*min(sz.x,min(sz.y,sz.z));vec3 q=in_p*sz,core=sz*.5-r,c=clamp(q,-core,core);nn=normalize(q-c+in_n*1e-5);lp=c+r*nn;}
+ wp=ori+R*lp;
+ N=R*nn;cc=tint;coord=in_p;dims=sz;L=lay;vc=in_c;
  lc=(sunVP*vec4(wp,1.)).xyz*.5+.5;
  gl_Position=vp*vec4(wp,1.);
 }'''
@@ -135,6 +150,8 @@ fs=r'''#version 330
 in vec3 wp,N,coord,lc,vc;flat in vec3 dims;flat in float L;
 in vec4 cc;
 uniform vec3 eye,key,amb,sun,L0,C0,L1,C1,L2,C2,fog;
+uniform vec3 PL[24],PC[24];uniform float PR[24];uniform int NL;
+uniform float gloss,hdr;
 uniform float mist,detail;
 uniform int isquad;
 uniform sampler2DShadow shadowTex;
@@ -147,6 +164,15 @@ float fleck3(vec3 p){
  i.z+=1.;
  vec2 b=vec2(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x));
  return mix(mix(a.x,a.y,f.y),mix(b.x,b.y,f.y),f.z);
+}
+vec3 plight(vec3 pos,vec3 col,float R,vec3 n,vec3 v){
+ // UE4-style windowed inverse-square point light + Blinn-Phong plastic highlight
+ vec3 l=pos-wp;float d2=dot(l,l);float d=sqrt(d2);l/=d;
+ float win=pow(clamp(1.-pow(d/R,4.),0.,1.),2.);
+ float att=win/(d2*.35+1.);
+ float ndl=max(dot(n,l),0.);
+ float spec=pow(max(dot(n,normalize(l+v)),0.),mix(8.,90.,gloss))*gloss*1.6;
+ return col*att*(ndl+spec*ndl);
 }
 vec3 lamp(vec3 pos,vec3 col,vec3 n){
  vec3 l=pos-wp;
@@ -168,6 +194,7 @@ void main(){
  }
  vec3 lights=amb*(.83+.17*n.y)+key*nd*(.13+.87*shadow);
  lights+=lamp(L0,C0,n)+lamp(L1,C1,n)+lamp(L2,C2,n);
+ for(int i=0;i<NL;i++)lights+=plight(PL[i],PC[i],PR[i],n,v);
  vec3 base=cc.rgb*dec.rgb*vc;
  vec3 p=coord*dims;
  if(isquad==0 && L>-.5){   // triplanar detail texture (greyscale, mean .5) tinted by the part colour
@@ -197,9 +224,11 @@ void main(){
  
  float rim=pow(1.-clamp(dot(n,v),0.,1.),3.);
  col+=rim*(.035+max(n.y,0.)*.115)*vec3(.45,.82,1.)+.11*key*pow(max(0.,dot(n,normalize(sun+v))),24.)*shadow;
+ col+=gloss*.35*key*pow(max(0.,dot(n,normalize(sun+v))),60.)*shadow;
  col=mix(col,base*(1.+max(0.,cc.w-1.)*.45),clamp(cc.w,0.,1.));
- col=clamp(col,0.,1.9);
- col=min(col,vec3(.77))+(.26-.26*exp(-3.84*max(col-.77,vec3(0.))));
+ if(hdr<.5){col=clamp(col,0.,1.9);
+ col=min(col,vec3(.77))+(.26-.26*exp(-3.84*max(col-.77,vec3(0.))));}
+ else col=min(col*(1.+max(0.,cc.w-.5)*3.),vec3(24.));   // HDR: glowing parts stay bright for bloom
  col=mix(col,fog,1.-exp(-mist*dist));
  px=vec4(col,max(0.,cc.w-.90));
 }'''
@@ -232,12 +261,28 @@ postfs=r'''#version 330
 in vec2 uv;
 uniform sampler2D pic,caption,Zbuf;
 uniform vec2 csize;
-uniform float fade,flash,cy,sat,gain,lift,vig;
+uniform float fade,flash,cy,sat,gain,lift,vig,hdr,focus,aperture,expo,bloomk;
 uniform vec3 warm;
 out vec4 px;
 void main(){
  vec2 u=vec2(uv.x,1.-uv.y),p=1./vec2(textureSize(pic,0));
  vec3 c=textureLod(pic,u,0).rgb;
+ if(aperture>0.){   // depth of field: circle of confusion from the depth buffer, golden-angle gather on mips
+  float zc=.05/(1.000225-textureLod(Zbuf,u,0).r);
+  float coc=clamp(aperture*abs(1.-focus/zc),0.,1.);
+  if(coc>.02){
+   vec3 acc=vec3(0.);float wt=0.;float rad=coc*.045;
+   for(int i=0;i<24;i++){
+    float a=float(i)*2.39996,r=sqrt((float(i)+.5)/24.);
+    vec2 o=vec2(cos(a),sin(a))*r*rad*vec2(1.,.5625);
+    float zs=.05/(1.000225-textureLod(Zbuf,u+o,0).r);
+    float cs=clamp(aperture*abs(1.-focus/zs),0.,1.);
+    float w=zs<zc?1.:smoothstep(0.,.6,cs);   // nearer blurred stuff bleeds over, sharp stuff behind doesn't
+    acc+=textureLod(pic,u+o,1.5+coc*2.5).rgb*w;wt+=w;
+   }
+   c=mix(c,acc/max(wt,1e-3),smoothstep(.02,.25,coc));
+  }
+ }
  vec3 n=textureLod(pic,u+vec2(0,p.y),0).rgb,s=textureLod(pic,u-vec2(0,p.y),0).rgb;
  vec3 w=textureLod(pic,u-vec2(p.x,0),0).rgb,e=textureLod(pic,u+vec2(p.x,0),0).rgb;
  vec3 l=vec3(.27,.59,.14);
@@ -263,8 +308,15 @@ void main(){
   c*=1.-min(.36,.048*occ);
  }
  vec4 a=textureLod(pic,u,3.5),b=textureLod(pic,u,5.5);
+ if(hdr>.5){   // HDR bloom from everything brighter than 1, wide mip chain (halo around lamps)
+  vec3 b1=textureLod(pic,u,2.).rgb,b2=textureLod(pic,u,3.5).rgb,b3=textureLod(pic,u,5.).rgb,b4=textureLod(pic,u,6.5).rgb;
+  c+=bloomk*(max(b1-1.,0.)*.5+max(b2-.8,0.)*.6+max(b3-.6,0.)*.7+max(b4-.5,0.)*.8);
+  c*=expo;
+  c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);   // ACES fitted (Narkowicz)
+  c=pow(clamp(c,0.,1.),vec3(1./1.15));
+ }else{
  c+=a.rgb*a.a*.41+b.a*b.rgb*.48;
- c+=max(a.rgb-.82,0.)*.23;
+ c+=max(a.rgb-.82,0.)*.23;}
  c*=1.04-vig*dot(uv-.5,uv-.5);
  c=mix(vec3(dot(l,c)),c,sat);
  c=(c*gain+lift)*warm;
@@ -292,7 +344,7 @@ class Engine:
   self.post=c.program(vertex_shader=quadvs,fragment_shader=postfs)
   self.skyva=c.vertex_array(self.sky,[]);self.postva=c.vertex_array(self.post,[])
   self.vs={};self.vbs={}
-  for k in ['cube','box','ball','star','cyl','cone','peak','quad']:
+  for k in ['cube','box','ball','star','cyl','cone','peak','quad','soft']:
    v=c.buffer(mesh(k));ib=self.vbs[k]=c.buffer(reserve=80*400000,dynamic=True)
    self.vs[k]=[c.vertex_array(p,[(v,'3f 3f 3f','in_p','in_n','in_c'),(ib,'3f 3f 3f 3f 3f 4f 1f /i','ori','sz','X','Y','Z','tint','lay')],skip_errors=True)for p in [self.p,self.sh]]
   imgs=layers or [Image.new('RGBA',(512,512),(128,128,128,255))]
@@ -300,7 +352,7 @@ class Engine:
   self.atlas=c.texture_array((512,512,len(imgs)),4,data);self.atlas.build_mipmaps();self.atlas.anisotropy=8.
   self.p['atlas'].value=4;self.p['detail'].value=.8
   self.look=dict(cy=.63,sat=1.143,gain=1.119,lift=-.046,warm=(1.,1.,1.),vig=.36,caption={});self.look.update(look or {})
-  size=(self.W,self.H);self.pic=c.texture(size,4,dtype='f1');self.depth=c.depth_texture(size);self.depth.compare_func="";self.depth.repeat_x=self.depth.repeat_y=False
+  size=(self.W,self.H);self.hdr=bool(self.look.get('hdr',0));self.pic=c.texture(size,4,dtype='f2' if self.hdr else 'f1');self.depth=c.depth_texture(size);self.depth.compare_func="";self.depth.repeat_x=self.depth.repeat_y=False
   self.scene=c.framebuffer([self.pic],self.depth);self.result=c.simple_framebuffer(size,components=4)
   self.shadow=c.depth_texture((1536,1536));self.shadow.repeat_x=self.shadow.repeat_y=False;self.sf=c.framebuffer(depth_attachment=self.shadow)
   self.p['shadowTex'].value=1;self.post['Zbuf'].value=3;self.post['pic'].value=0;self.post['caption'].value=2
@@ -339,6 +391,34 @@ class Engine:
    if pass_==0:im=im.filter(ImageFilter.GaussianBlur(st.get('shadow',6)))
   if self.ctex:self.ctex.release()
   self.ctex=self.ctx.texture(im.size,4,im.tobytes());self.ctex.build_mipmaps();self.ctex.use(2)
+ def rnd(self,k):
+  return float(self.look.get('round',.3)) if k=='soft' else 0.
+ def emitters(self,fixed,dy,at,style):
+  '''Every glowing part (glow >= .6) is also a point light: the Roblox look of light pools around lamps, pumpkins, screens.
+  Shot/world lights come first; then the 24 brightest-nearest emitters around the camera target.'''
+  out=[(np.array(style[f'L{i}']),np.array(style[f'C{i}'])*1.5,14.) for i in range(3) if f'L{i}' in style and f'C{i}' in style]
+  if not self.look.get('emit',1):return out
+  cand=[]
+  for src in (fixed,dy):
+   for k,a in src.items():
+    if not len(a) or k=='quad':continue
+    m=a[:,18]>=.6
+    if not m.any():continue
+    sel=a[m]
+    for r in sel:
+     size=float(max(r[3],r[4],r[5]))
+     if size<.04:continue
+     pos=r[:3];col=r[15:18]*min(3.,.6+1.2*size)*float(self.look.get('emit_k',1.))
+     dist=float(np.linalg.norm(pos-at))
+     cand.append((dist/(.3+size),pos,col,4.+10.*min(size,1.5)))
+  cand.sort(key=lambda x:x[0])
+  # merge emitters closer than .6 so strings of lights don't use up all slots
+  for _,pos,col,R in cand:
+   if len(out)>=24:break
+   for o in out:
+    if np.linalg.norm(o[0]-pos)<.6:o[1][:]=o[1]+col*.5;break
+   else:out.append((np.array(pos),np.array(col),R))
+  return out
  def render(self,fixed,dy,cam,style,t,word,scale,fade=1,flash=0):
   c=self.ctx;p=self.p
   counts={}
@@ -367,7 +447,7 @@ class Engine:
   c.polygon_offset=(1.,1.)
   for k,n in counts.items():
    if k=='quad':continue
-   self.sh['bevel'].value=int(k=='box');self.vs[k][1].render(instances=n)
+   self.sh['bevel'].value=int(k=='box');self.sh['roundness'].value=self.rnd(k);self.vs[k][1].render(instances=n)
   c.polygon_offset=(0,0);self.shadow.use(1)
   self.scene.use();self.scene.clear(depth=1)
   c.disable(self.gl.DEPTH_TEST)
@@ -375,9 +455,15 @@ class Engine:
   self.sky['t'].value=t;self.sky['day'].value=style['day'];self.sky['fog'].value=style['fog'];self.sky['skyn'].value=tuple(style.get('sky',(.008,.018,.131)));self.sky['skyd'].value=tuple(style.get('sky_day',(.06,.51,.98)));self.sky['moonc'].value=tuple(style.get('moon',(.65,.84,1.)));self.skyva.render(vertices=3)
   writeM(p,'vp',vp);writeM(p,'sunVP',sv);p['eye'].value=tuple(eye);p['sun'].value=tuple(sun)
   for k in ['amb','key','mist','fog','L0','L1','L2','C0','C1','C2']:p[k].value=style.get(k,(0.,0.,0.))
+  for k in ('amb','key'):p[k].value=tuple(float(x)*float(self.look.get(k+'_k',1.)) for x in style.get(k,(0.,0.,0.)))
+  pl=self.emitters(fixed,dy,at,style)
+  p['NL'].value=len(pl)
+  if pl:
+   p['PL'].value=[tuple(map(float,x[0])) for x in pl]+[(0.,0.,0.)]*(24-len(pl));p['PC'].value=[tuple(map(float,x[1])) for x in pl]+[(0.,0.,0.)]*(24-len(pl));p['PR'].value=[float(x[2]) for x in pl]+[1.]*(24-len(pl))
+  p['gloss'].value=float(self.look.get('gloss',0.));p['hdr'].value=float(self.hdr)
   c.enable(self.gl.DEPTH_TEST)
   self.atlas.use(4)
-  for k,n in counts.items():p['bevel'].value=int(k=='box');p['isquad'].value=int(k=='quad');self.vs[k][0].render(instances=n)
+  for k,n in counts.items():p['bevel'].value=int(k=='box');p['roundness'].value=self.rnd(k);p['isquad'].value=int(k=='quad');self.vs[k][0].render(instances=n)
   self.result.use();c.disable(self.gl.DEPTH_TEST);self.pic.build_mipmaps(max_level=6);self.pic.use(0);self.depth.use(3)
   self.title(word)
   if not word:size=(0.,0.)
@@ -386,6 +472,9 @@ class Engine:
   self.post['csize'].value=size;self.post['fade'].value=fade;self.post['flash'].value=flash
   lk=dict(self.look);lk.update(style.get('grade',{}))
   for k in ('cy','sat','gain','lift','vig'):self.post[k].value=float(lk[k])
+  self.post['hdr'].value=float(self.hdr);self.post['expo'].value=float(lk.get('exposure',1.));self.post['bloomk'].value=float(lk.get('bloom',1.))
+  dof=lk.get('dof',0.)*style.get('dof',1.);self.post['aperture'].value=float(dof)
+  self.post['focus'].value=float(style.get('focus',np.linalg.norm(np.array(at)-np.array(eye))))
   self.post['warm'].value=tuple(lk['warm'])
   self.postva.render(vertices=3)
   return self.result.read(components=4)

@@ -11,12 +11,53 @@ pose keys: walk (0-1 amount), arm, other (arm lifts, radians-ish), reach, look (
 from math import sin, cos, pi
 INK = '141725'; WHITE = 'ffefd9'; DARK = '2c1113'
 
+HAIR_PRESETS = {   # clump hair: count, length, droop (0 up .. 1 hangs), mess (random), fringe clumps, thickness
+    'messy':  dict(count=26, len=.42, droop=.55, mess=.45, fringe=5, thick=.26),
+    'spiky_anime': dict(count=22, len=.55, droop=.15, mess=.25, fringe=4, thick=.27),
+    'emo':    dict(count=24, len=.5, droop=.85, mess=.2, fringe=7, thick=.25, side=.6),
+    'shaggy': dict(count=30, len=.6, droop=.95, mess=.35, fringe=6, thick=.28),
+    'fluffy': dict(count=34, len=.3, droop=.4, mess=.5, fringe=5, thick=.3),
+}
+
+
+def _clumps(d, st, col, dark):
+    """Hair made of tapered clumps around a rounded cap: one generator, many styles (HAIR_PRESETS or own numbers)."""
+    import random
+    from math import atan2, acos, sqrt
+    P = dict(HAIR_PRESETS.get(st.get('preset', 'messy'), HAIR_PRESETS['messy'])); P.update({k: v for k, v in st.items() if k in ('count', 'len', 'droop', 'mess', 'fringe', 'thick', 'side')})
+    R = random.Random(st.get('seed', 7))
+    sb = getattr(d, 's_', d.b)
+    sb(0, .25, -.06, .9, .42, .88, col)            # cap
+    sb(0, .02, -.3, .86, .6, .32, col)              # back
+    def clump(bx, by, bz, dx, dy, dz, L, th, c):
+        n = sqrt(dx * dx + dy * dy + dz * dz) or 1; dx, dy, dz = dx / n, dy / n, dz / n
+        ay = atan2(dx, dz); ax = acos(max(-1, min(1, dy)))
+        d.cone(bx + dx * L * .42, by + dy * L * .42, bz + dz * L * .42, th, L, th * .8, c, yaw=ay, ax=ax, az=R.uniform(-.3, .3))
+    n = P['count']; side = P.get('side', 0)
+    for i in range(n):
+        y = 1 - (i + .5) / n * 1.25; r = sqrt(max(0, 1 - y * y)); a = i * 2.39996 + R.uniform(-.2, .2)
+        x, z = r * sin(a), r * cos(a)
+        if z > .35 and y < .55: continue            # keep the face clear (fringe handles the front)
+        bx, by, bz = x * .4, .1 + max(y, -.3) * .34, z * .38 - .05
+        dr = P['droop'] * (1 - max(y, 0)) + .1
+        clump(bx, by, bz, x + R.uniform(-1, 1) * P['mess'] + side * .4, y * (1 - dr) - dr + R.uniform(-.5, .5) * P['mess'], z + R.uniform(-1, 1) * P['mess'] * .6,
+              P['len'] * R.uniform(.8, 1.2), P['thick'] * R.uniform(.85, 1.15), col if i % 3 else dark)
+    k = P['fringe']
+    for i in range(k):
+        u = (i + .5) / k - .5
+        clump(u * .78 + side * .15, .3, .33, u * .5 + side * .6 + R.uniform(-.2, .2) * P['mess'], -1.0, .55 + R.uniform(-.1, .1),
+              P['len'] * .7 * R.uniform(.85, 1.15), P['thick'] * .95, dark if i % 2 else col)
+
+
 def _hair(d, st, col, t):
     b = d.b; ba = d.ball
     dark = st.get('shade', col)
     s = st.get('style', 'short')
     if s == 'bald':
         return
+    if s == 'clumps' or s in HAIR_PRESETS:
+        if s in HAIR_PRESETS: st = dict(st, preset=s)
+        _clumps(d, st, col, dark); return
     if s in ('short', 'mop', 'spiky', 'curly', 'long', 'bun', 'ponytail', 'bob', 'braids', 'swept'):
         b(0, .314, -.035, .846, .25, .821, col)          # crown
         b(0, .044, -.321, .841, .587, .24, col)          # back
@@ -108,6 +149,8 @@ def _extras(d, ex, spec, t):
 def person(d, spec, p, t):
     """Draw one character into batch d. spec = look, p = pose (with x, y, z, yaw)."""
     b = d.b; q = d.q; ba = d.ball; cy = d.cyl
+    sb = d.s_ if spec.get('soft', True) and hasattr(d, 's_') else b   # rounded parts (roundness from the style)
+    lw = spec.get('limb_w', 1.0)
     s = spec.get('height', 1.0); bw = spec.get('build', 1.0)
     skin = spec.get('skin', 'ffbf94')
     hair = spec.get('hair', {'style': 'short', 'color': '42150b'})
@@ -128,14 +171,14 @@ def person(d, spec, p, t):
         for side in (-1, 1):
             swing = -1.48 if sit else side * (.682 * phase * walk + 1.03 * jump)
             with d.pose(side * .211 * bw, .90, 0, ax=swing):
-                b(0, -.347, 0, .405 * bw, .715, .46, pants)
+                sb(0, -.347, 0, .405 * bw * lw, .715, .46 * lw, pants)
                 b(0, -.63, 0, .411 * bw, .126, .471, spec.get('cuff', pants))
-                b(0, -.762, .055, .409 * bw, .212, .586, shoe)
+                sb(0, -.762, .055, .409 * bw * lw, .212, .586, shoe)
                 b(0, -.865, .055, .418 * bw, .09, .603, sole)
                 b(0, -.694, .289, .376 * bw, .109, .188, shoe)
         # torso
         with d.pose(0, .90, 0, ax=.099 * walk + p.get('lean', 0), az=0 if steady else .018 * cos(t * 4.2)):
-            b(0, .40, 0, .844 * bw, .859, .482, coat)
+            sb(0, .40, 0, .844 * bw, .859, .482, coat)
             if top.get('trim'):
                 b(0, .80, 0, .85 * bw, .1, .49, top['trim'])
                 b(0, .001, 0, .858 * bw, .102, .501, top['trim'])
@@ -176,10 +219,10 @@ def person(d, spec, p, t):
             for side in (-1, 1):
                 lift = (arm if side == -1 else other) + phase * side * .599 * walk + jump * side * .77
                 with d.pose(.591 * side * bw, .705, 0, ax=-lift, az=side * (.103 - reach)):
-                    b(0, -.199, 0, .326, .669, .451, sleeve)
+                    sb(0, -.199, 0, .326 * lw, .669, .451 * lw, sleeve)
                     if top.get('cuffs'):
                         b(0, -.5, 0, .34, .1, .46, top['cuffs'])
-                    b(0, -.679, 0, .317, .314, .423, spec.get('hands', skin))
+                    sb(0, -.679, 0, .317 * lw, .314, .423 * lw, spec.get('hands', skin))
                     if spec.get('claws'):
                         for k in (-1, 0, 1): b(.09 * k, -.93, .08, .05, .26, .05, spec.get('claw_color', '0b0b0b'), az=.12 * k)
                     prop = p.get('prop', '')
@@ -188,7 +231,7 @@ def person(d, spec, p, t):
         cy(0, 1.772, 0, .393, .235, .391, skin)  # neck
         # head
         with d.pose(0, 2.173, 0, p.get('look', 0) + (0 if steady else .034 * sin(t * 2.137)), p.get('nod', 0) + (0 if steady else .021 * cos(t * 3.4)), p.get('turn', 0)):
-            b(0, 0, 0, .799, .744, .738, skin)
+            sb(0, 0, 0, .799, .744, .738, skin)
             _hair(d, hair, hair.get('color', '42150b'), t)
             _extras(d, ex, spec, t)
             mood = p.get('mood', 0); talk = p.get('talk', 0)
