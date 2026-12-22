@@ -310,7 +310,7 @@ void main(){
  vec4 a=textureLod(pic,u,3.5),b=textureLod(pic,u,5.5);
  if(hdr>.5){   // HDR bloom from everything brighter than 1, wide mip chain (halo around lamps)
   vec3 b1=textureLod(pic,u,2.).rgb,b2=textureLod(pic,u,3.5).rgb,b3=textureLod(pic,u,5.).rgb,b4=textureLod(pic,u,6.5).rgb;
-  c+=bloomk*(max(b1-1.,0.)*.5+max(b2-.8,0.)*.6+max(b3-.6,0.)*.7+max(b4-.5,0.)*.8);
+  c+=bloomk*(max(b1-1.6,0.)*.35+max(b2-1.3,0.)*.45+max(b3-1.1,0.)*.5+max(b4-1.,0.)*.5);
   c*=expo;
   if(tmap>.5){   // AgX (minimal, Wrensch fit): warm pools roll off to cream white instead of clipping orange
    const mat3 ins=mat3(.842479062253094,.0423282422610123,.0423756549057051,.0784335999999992,.878468636469772,.0784336,.0792237451477643,.0791661274605434,.879142973793104);
@@ -403,7 +403,7 @@ class Engine:
  def emitters(self,fixed,dy,at,style):
   '''Every glowing part (glow >= .6) is also a point light: the Roblox look of light pools around lamps, pumpkins, screens.
   Shot/world lights come first; then the 24 brightest-nearest emitters around the camera target.'''
-  out=[(np.array(style[f'L{i}']),np.array(style[f'C{i}'])*1.5,14.) for i in range(3) if f'L{i}' in style and f'C{i}' in style]
+  out=[(np.array(style[f'L{i}']),np.array(style[f'C{i}'])*float(self.look.get('shot_light_k',.7)),12.) for i in range(3) if f'L{i}' in style and f'C{i}' in style]
   if not self.look.get('emit',1):return out
   cand=[]
   for src in (fixed,dy):

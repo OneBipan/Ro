@@ -48,131 +48,7 @@
   }
  },
  {
-  "name": "C2 light",
-  "look": {
-   "hdr": 1,
-   "round": 0.32,
-   "emit": 1,
-   "emit_k": 0.35,
-   "gloss": 0.5,
-   "exposure": 0.85,
-   "bloom": 0.7,
-   "amb_k": 0.3,
-   "key_k": 0.35,
-   "dof": 0,
-   "sat": 1.1,
-   "gain": 1.0,
-   "lift": 0,
-   "warm": [
-    1.02,
-    1,
-    0.97
-   ],
-   "tonemap": "agx"
-  },
-  "cast": {
-   "leo": {
-    "hair": {
-     "style": "messy",
-     "color": "e0261c",
-     "shade": "a01410",
-     "len": 0.3,
-     "count": 32,
-     "thick": 0.22,
-     "fringe": 6
-    }
-   },
-   "mom": {
-    "hair": {
-     "style": "shaggy",
-     "color": "7a4826",
-     "shade": "5a3218",
-     "len": 0.42,
-     "thick": 0.24
-    }
-   },
-   "max": {
-    "hair": {
-     "style": "fluffy",
-     "color": "141414",
-     "shade": "050505",
-     "len": 0.24
-    }
-   },
-   "taken": {
-    "hair": {
-     "style": "spiky_anime",
-     "color": "f0d050",
-     "shade": "c8a830",
-     "len": 0.36
-    }
-   }
-  }
- },
- {
-  "name": "D2 focus",
-  "look": {
-   "hdr": 1,
-   "round": 0.32,
-   "emit": 1,
-   "emit_k": 0.35,
-   "gloss": 0.5,
-   "exposure": 0.85,
-   "bloom": 0.7,
-   "amb_k": 0.3,
-   "key_k": 0.35,
-   "dof": 0.7,
-   "sat": 1.1,
-   "gain": 1.0,
-   "lift": 0,
-   "warm": [
-    1.02,
-    1,
-    0.97
-   ],
-   "tonemap": "agx"
-  },
-  "cast": {
-   "leo": {
-    "hair": {
-     "style": "messy",
-     "color": "e0261c",
-     "shade": "a01410",
-     "len": 0.3,
-     "count": 32,
-     "thick": 0.22,
-     "fringe": 6
-    }
-   },
-   "mom": {
-    "hair": {
-     "style": "shaggy",
-     "color": "7a4826",
-     "shade": "5a3218",
-     "len": 0.42,
-     "thick": 0.24
-    }
-   },
-   "max": {
-    "hair": {
-     "style": "fluffy",
-     "color": "141414",
-     "shade": "050505",
-     "len": 0.24
-    }
-   },
-   "taken": {
-    "hair": {
-     "style": "spiky_anime",
-     "color": "f0d050",
-     "shade": "c8a830",
-     "len": 0.36
-    }
-   }
-  }
- },
- {
-  "name": "E2 darker",
+  "name": "C3 light",
   "look": {
    "hdr": 1,
    "round": 0.32,
@@ -180,19 +56,146 @@
    "emit_k": 0.5,
    "gloss": 0.5,
    "exposure": 1.0,
-   "bloom": 0.7,
-   "amb_k": 0.15,
-   "key_k": 0.2,
-   "dof": 0.7,
-   "sat": 1.1,
+   "bloom": 1.0,
+   "amb_k": 0.3,
+   "key_k": 0.35,
+   "dof": 0,
+   "sat": 1.2,
    "gain": 1.0,
-   "lift": 0,
+   "lift": -0.02,
    "warm": [
     1.02,
     1,
     0.97
    ],
-   "tonemap": "agx"
+   "tonemap": "aces",
+   "shot_light_k": 0.6
+  },
+  "cast": {
+   "leo": {
+    "hair": {
+     "style": "messy",
+     "color": "e0261c",
+     "shade": "a01410",
+     "len": 0.3,
+     "count": 32,
+     "thick": 0.22,
+     "fringe": 6
+    }
+   },
+   "mom": {
+    "hair": {
+     "style": "shaggy",
+     "color": "7a4826",
+     "shade": "5a3218",
+     "len": 0.42,
+     "thick": 0.24
+    }
+   },
+   "max": {
+    "hair": {
+     "style": "fluffy",
+     "color": "141414",
+     "shade": "050505",
+     "len": 0.24
+    }
+   },
+   "taken": {
+    "hair": {
+     "style": "spiky_anime",
+     "color": "f0d050",
+     "shade": "c8a830",
+     "len": 0.36
+    }
+   }
+  }
+ },
+ {
+  "name": "E3 dark",
+  "look": {
+   "hdr": 1,
+   "round": 0.32,
+   "emit": 1,
+   "emit_k": 0.5,
+   "gloss": 0.5,
+   "exposure": 1.15,
+   "bloom": 1.0,
+   "amb_k": 0.12,
+   "key_k": 0.15,
+   "dof": 0,
+   "sat": 1.2,
+   "gain": 1.0,
+   "lift": -0.02,
+   "warm": [
+    1.02,
+    1,
+    0.97
+   ],
+   "tonemap": "aces",
+   "shot_light_k": 0.45
+  },
+  "cast": {
+   "leo": {
+    "hair": {
+     "style": "messy",
+     "color": "e0261c",
+     "shade": "a01410",
+     "len": 0.3,
+     "count": 32,
+     "thick": 0.22,
+     "fringe": 6
+    }
+   },
+   "mom": {
+    "hair": {
+     "style": "shaggy",
+     "color": "7a4826",
+     "shade": "5a3218",
+     "len": 0.42,
+     "thick": 0.24
+    }
+   },
+   "max": {
+    "hair": {
+     "style": "fluffy",
+     "color": "141414",
+     "shade": "050505",
+     "len": 0.24
+    }
+   },
+   "taken": {
+    "hair": {
+     "style": "spiky_anime",
+     "color": "f0d050",
+     "shade": "c8a830",
+     "len": 0.36
+    }
+   }
+  }
+ },
+ {
+  "name": "F3 dark+focus",
+  "look": {
+   "hdr": 1,
+   "round": 0.32,
+   "emit": 1,
+   "emit_k": 0.5,
+   "gloss": 0.5,
+   "exposure": 1.15,
+   "bloom": 1.0,
+   "amb_k": 0.12,
+   "key_k": 0.15,
+   "dof": 0.6,
+   "sat": 1.2,
+   "gain": 1.0,
+   "lift": -0.02,
+   "warm": [
+    1.02,
+    1,
+    0.97
+   ],
+   "tonemap": "aces",
+   "shot_light_k": 0.45
   },
   "cast": {
    "leo": {
