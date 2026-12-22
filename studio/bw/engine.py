@@ -267,7 +267,7 @@ void main(){
  c+=vec3(.007,.014,.042)*exp(-6.*c);
  c=clamp(c*fade+flash*vec3(.72,.89,1.),0.,1.);
  if(csize.y>.001){
- vec2 tc=(uv-vec2(.5,1.-cy))/csize+.5;
+ vec2 tc=(uv-vec2(.5,cy))/csize+.5;
  if(max(abs(tc.x-.5),abs(tc.y-.5))<.499){
  vec4 word=textureLod(caption,tc,log2(float(textureSize(caption,0).x)*p.x/csize.x));c=mix(c,word.rgb,word.a);}
  }

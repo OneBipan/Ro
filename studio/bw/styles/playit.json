@@ -14,8 +14,8 @@
   "highlight_auto": false
  },
  "grade": {
-  "sat": 1.0,
-  "gain": 1.22,
+  "sat": 1.05,
+  "gain": 1.1,
   "lift": 0.0,
   "warm": [
    1.02,

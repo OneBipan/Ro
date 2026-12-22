@@ -5,9 +5,9 @@
   "home_day": {
    "day": 1.0,
    "amb": [
-    0.82,
-    0.82,
-    0.86
+    0.72,
+    0.7,
+    0.7
    ],
    "key": [
     0.95,
@@ -45,8 +45,8 @@
  },
  "rooms": {
   "kitchen": {
-   "wall": "e8f1f4",
-   "floor": "e9e4dc",
+   "wall": "f2e6d0",
+   "floor": "d8c4a4",
    "floor_tex": "tiles"
   },
   "classroom": {
