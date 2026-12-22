@@ -6,6 +6,7 @@ on:
       width: {default: "1080"}
       fps: {default: "60"}
       length: {default: "0"}
+      mode: {default: "render"}
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -22,18 +23,27 @@ jobs:
           sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg xvfb libegl1 libgl1-mesa-dri libglx-mesa0 > /dev/null
           pip install -q numpy scipy pillow moderngl glcontext
           bash studio/bw/fetch_assets.sh
+      - name: gate
+        if: inputs.mode == 'gate' || inputs.mode == 'gate+render'
+        id: gate
+        run: |
+          export LIBGL_ALWAYS_SOFTWARE=1; mkdir -p qa
+          set +e; xvfb-run -s "-screen 0 1920x1080x24" python studio/bw/qa.py jobs/${{ matrix.job }}/job.json --out qa 2>&1 | tee qa/log.txt; echo "rc=${PIPESTATUS[0]}" >> $GITHUB_OUTPUT; exit 0
       - name: render
+        if: inputs.mode == 'render' || (inputs.mode == 'gate+render' && steps.gate.outputs.rc == '0')
         run: |
           export LIBGL_ALWAYS_SOFTWARE=1
           L=${{ inputs.length }}; if [ "$L" = "0" ]; then F=--full; else F="--length $L"; fi
           xvfb-run -s "-screen 0 1920x1080x24" python studio/bw/render.py jobs/${{ matrix.job }}/job.json --width ${{ inputs.width }} --fps ${{ inputs.fps }} $F --out ${{ matrix.job }}.mp4 2>&1 | tee render.log
       - name: sound
+        if: inputs.mode != 'gate'
         run: |
           pip install -q soundfile
           python studio/bw/sound.py jobs/${{ matrix.job }}/job.json ${{ matrix.job }}.mp4 ${{ matrix.job }}_sound.mp4 && mv ${{ matrix.job }}_sound.mp4 ${{ matrix.job }}.mp4 || echo "no sound mix"
       - name: stills
+        if: inputs.mode != 'gate'
         run: |
           mkdir -p stills; ffmpeg -v error -i ${{ matrix.job }}.mp4 -vf "fps=2,scale=540:-1" stills/${{ matrix.job }}_%02d.png; ls stills | wc -l
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "${{ matrix.job }}", path: "${{ matrix.job }}.mp4\nstills/\nrender.log", retention-days: 7}
+        with: {name: "${{ matrix.job }}", path: "${{ matrix.job }}.mp4\nstills/\nrender.log\nqa/", retention-days: 7}
