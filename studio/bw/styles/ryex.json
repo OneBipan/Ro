@@ -66,7 +66,7 @@
   "ssao": 0.9,
   "ssao_radius": 0.45,
   "surface": 0.15,
-  "bump": 0.3,
+  "bump": 0.25,
   "reflect": 1.0,
   "particles": 1.0,
   "rim": 0.5,

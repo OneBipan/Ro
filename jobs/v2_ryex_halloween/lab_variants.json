@@ -112,7 +112,7 @@
    "ssao_bias": 0.5,
    "ssao_power": 1.2,
    "surface": 0.15,
-   "bump": 0.3,
+   "bump": 0.25,
    "surface_scale": 0.35,
    "rough": 1,
    "rough_plastic": 0.45,

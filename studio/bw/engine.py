@@ -215,7 +215,7 @@ void main(){
  // procedural surface detail on large surfaces (walls, floors, ground): world-space fbm colour + derived bump normal
  float big=0.,nz=.5;
  if((surf>0.||bump>0.) && isquad==0 && !ischar){
-  big=smoothstep(1.2,3.5,max(dims.x,max(dims.y,dims.z)));
+  big=smoothstep(1.2,3.5,max(dims.x,max(dims.y,dims.z)))*(n.y<-.5?.35:1.);   // ceilings: grazing lamp light exaggerates detail
   if(big>0.){
    vec3 q=wp*surfscale;nz=fbm(q);
    if(bump>0.){
