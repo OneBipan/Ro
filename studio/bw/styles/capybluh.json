@@ -29,5 +29,33 @@
   "median_shot_s": 1.5,
   "cuts_per_min": 35,
   "camera_moves": false
+ },
+ "look": {
+  "hdr": 1,
+  "round": 0.32,
+  "emit": 1,
+  "emit_area": 1,
+  "gloss": 0.5,
+  "bloom": 1.0,
+  "tonemap": "aces",
+  "shot_lamp": 0,
+  "emit_hue": 0.8,
+  "emit_mask": 1,
+  "rough": 1,
+  "about": "low-saturation noob gags with lifted blacks: mild AO and detail, few particles, soft rim; grade does the rest.",
+  "shot_light_k": 0.5,
+  "emit_k": 0.9,
+  "emit_max": 14,
+  "exposure": 1.05,
+  "auto_exposure": 0.5,
+  "ae_key": 0.2,
+  "ae_key_night": 0.12,
+  "ssao": 0.6,
+  "surface": 0.1,
+  "bump": 0.15,
+  "reflect": 0.5,
+  "particles": 0.5,
+  "rim": 0.3,
+  "outline": 0
  }
 }

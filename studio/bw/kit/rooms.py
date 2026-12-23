@@ -1,5 +1,6 @@
 """Interior rooms from a spec. Room spans x in [-w/2, w/2], z in [-d/2, d/2]; the open side is +Z (camera side).
-spec: kind bedroom|kitchen|living|classroom|hall|attic, w, d, h, wall, floor, trim, window ('back'|'left'|'right'|None), night, seed
+spec: kind bedroom|kitchen|living|classroom|hall|attic, w, d, h, wall, floor, trim, window ('back'|'left'|'right'|None), night, seed,
+      floor_reflect (0..1, planar floor reflection strength when the style's look.reflect is on)
 Returns anchors: center, door, window, bed, table, sofa..."""
 import random
 from math import pi, sin
@@ -19,10 +20,11 @@ def room(d, spec):
     wall = spec.get('wall', 'c9d6e8'); trim = spec.get('trim', 'f2ede4'); floor = spec.get('floor', '9a6a43')
     night = spec.get('night', True); kind = spec.get('kind', 'bedroom')
     q = d.q; b = d.b; ba = d.ball; cy = d.cyl
-    if spec.get('floor_tex'):
-        q(0, -.05, 0, w, .1, dep, floor, tex=spec['floor_tex'])
-    else:
-        _planks(d, w, dep, floor, R)
+    with d.flag(2 + min(1., max(0., spec.get('floor_reflect', .35)))):   # floor plane y=0, reflectivity from theme/world data (look.reflect)
+        if spec.get('floor_tex'):
+            q(0, -.05, 0, w, .1, dep, floor, tex=spec['floor_tex'])
+        else:
+            _planks(d, w, dep, floor, R)
     with d.mat(spec.get('wall_tex', 'plaster')):
         q(0, h / 2, -dep / 2, w, h, .2, wall)                      # back wall
         for sg in (-1, 1): q(sg * w / 2, h / 2, 0, .2, h, dep, wall)  # side walls

@@ -80,6 +80,7 @@ def house(d, x, z, R, pal, night=True, yaw=0, scale=1.0, spec=None):
             cxx = R.choice([-1, 1]) * w * .28
             q(cxx, H + rise * .7, -dep * .15, .43, rise + .6, .53, pal.get('chimney', 'a03621'))
             q(cxx, H + rise * 1.2 + .3, -dep * .15, .53, .19, .64, frame)
+            d.spot('smoke', cxx, H + rise * 1.2 + .45, -dep * .15)   # chimney smoke (particles, look.particles)
         if sp.get('sign'):
             q(0, H + .15, dep / 2 + .25, w * .6, .45, .08, sp['sign'], 1.2 if night else .2)
     return dict(door=(x + dx * cos(yaw) + (dep / 2 + .8) * sin(yaw), z + (dep / 2 + .8) * cos(yaw) - dx * sin(yaw)), H=H + rise, w=w, dep=dep)

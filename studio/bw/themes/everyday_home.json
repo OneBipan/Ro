@@ -25,7 +25,13 @@
     0.98
    ],
    "mist": 0.003,
-   "rad": 9
+   "rad": 9,
+   "particles": [
+    {
+     "type": "dust",
+     "n": 140
+    }
+   ]
   }
  },
  "outdoor": {
@@ -41,7 +47,8 @@
   "floor": "c89a6a",
   "floor_tex": "wood",
   "wall_tex": "plaster",
-  "wallpaper": false
+  "wallpaper": false,
+  "floor_reflect": 0.5
  },
  "rooms": {
   "kitchen": {

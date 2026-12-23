@@ -50,6 +50,7 @@ class Film:
         self.layers = T.build(j, self.style)   # fills engine.LAYERS before any world is built
         cap = self.style['captions']
         self.look = dict(cy=cap['y'], caption=cap, **self.style['grade'])
+        self.look.update(self.style.get('look', {}))   # engine look block of the style profile (AO, particles, rim, reflection...)
         self.words = (self.timing or {}).get('words') or j.get('words') or self._spread(j.get('lines', []))
         self.chunks = self._chunk(self.words, cap)
         self.wts = [w[1] for w in self.chunks]
@@ -149,6 +150,10 @@ class Film:
         lights = [dict(at=A.where(l['at'], an), color=l.get('color', [2.0, 1.3, .6])) for l in shot.get('lights', wspec.get('lights', []))]
         style = L.mood(shot.get('mood', wspec.get('mood', 'night' if night else 'day')), lights)
         style['bank'] = bank
+        style['indoor'] = wspec.get('type', 'outdoor') == 'room'
+        # particle systems, all data: mood (theme moods), world spec / theme, shot, plus sources the kit placed (chimneys, candles)
+        style['particles'] = list(style.get('particles', [])) + list(wspec.get('particles', [])) + list(shot.get('particles', [])) + list(an.get('_spots', []))
+        style['particles'] = [dict(q, at=list(A.where(q['at'], an))) if 'at' in q and isinstance(q['at'], (str, dict)) else q for q in style['particles']]
         d = Batch()
         for name, actor in shot.get('actors', {}).items():
             spec = self.cast.get(name, {})
@@ -157,7 +162,8 @@ class Film:
                 spec = S.merge(th, {k: v for k, v in spec.items() if k != 'archetype'})
             if actor.get('wear'):   # costume change for this shot (pyjamas, raincoat...)
                 spec = {**spec, **actor['wear']}
-            people.person(d, spec, A.pose_at(actor, t, an), s)
+            with d.flag(1):   # character: rim light + outline mask
+                people.person(d, spec, A.pose_at(actor, t, an), s)
         for pr in shot.get('props', []):
             self._prop(d, pr, t, an, night)
         fade, flash = 1.0, 0.0

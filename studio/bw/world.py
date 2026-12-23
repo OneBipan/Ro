@@ -172,6 +172,7 @@ def compose(spec):
             x = R.uniform(-30, 30); z = R.uniform(-30, 20)
             if free(x, z, 0): nature.bush(d, x, z, R.uniform(.6, 1.4), pal)
         _mountains(d, R, pal, night, rings=2)
+    an['_spots'] = d.spots
     return d.freeze(), an
 
 
@@ -179,4 +180,5 @@ def interior(spec):
     spec = S.world_spec(spec)
     d = Batch()
     an = rooms.room(d, spec)
+    an['_spots'] = d.spots
     return d.freeze(), an

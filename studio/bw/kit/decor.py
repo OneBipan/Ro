@@ -57,6 +57,7 @@ def bat(d, x, z, R, night, y=3, **o):
 
 def candle(d, x, z, R, night, y=0, **o):
     d.cyl(x, y + .15, z, .1, .3, .1, 'f4efe0'); d.ball(x, y + .36, z, .06, .1, .06, 'ffb040', 3.0 if night else 1.0)
+    d.spot('embers', x, y + .42, z, n=4)
 
 
 def fence_spooky(d, x, z, R, night, w=3, **o):

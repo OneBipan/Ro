@@ -1,127 +1,52 @@
 [
  {
-  "name": "B shapes",
-  "look": {
-   "hdr": 0,
-   "round": 0.32,
-   "emit": 0,
-   "dof": 0,
-   "gloss": 0
-  },
-  "cast": {
-   "leo": {
-    "hair": {
-     "style": "messy",
-     "color": "e0261c",
-     "shade": "a01410",
-     "len": 0.3,
-     "count": 32,
-     "thick": 0.22,
-     "fringe": 6
-    }
-   },
-   "mom": {
-    "hair": {
-     "style": "shaggy",
-     "color": "7a4826",
-     "shade": "5a3218",
-     "len": 0.42,
-     "thick": 0.24
-    }
-   },
-   "max": {
-    "hair": {
-     "style": "fluffy",
-     "color": "141414",
-     "shade": "050505",
-     "len": 0.24
-    }
-   },
-   "taken": {
-    "hair": {
-     "style": "spiky_anime",
-     "color": "f0d050",
-     "shade": "c8a830",
-     "len": 0.36
-    }
-   }
-  }
- },
- {
-  "name": "C3 light",
+  "name": "A baseline (round-3 E3, new passes off)",
   "look": {
    "hdr": 1,
-   "round": 0.32,
-   "emit": 1,
-   "emit_k": 0.5,
-   "gloss": 0.5,
-   "exposure": 1.0,
-   "bloom": 1.0,
-   "amb_k": 0.3,
-   "key_k": 0.35,
-   "dof": 0,
-   "sat": 1.2,
-   "gain": 1.0,
-   "lift": -0.02,
-   "warm": [
-    1.02,
-    1,
-    0.97
+   "emit_max": 24,
+   "emit_area": 0,
+   "shot_lamp": 1,
+   "amb_night": 1,
+   "key_night": 1,
+   "amb_indoor": 1,
+   "auto_exposure": 0,
+   "ssao": 0,
+   "ssao_radius": 0.45,
+   "ssao_bias": 0.5,
+   "ssao_power": 1.2,
+   "surface": 0,
+   "bump": 0,
+   "surface_scale": 0.35,
+   "rough": 0,
+   "rough_plastic": 0.45,
+   "rough_char": 0.4,
+   "rough_var": 0.25,
+   "spec": 1.0,
+   "rim": 0,
+   "rim_pow": 3.0,
+   "rim_key": 0.65,
+   "reflect": 0,
+   "particles": 0,
+   "outline": 0,
+   "outline_px": 3,
+   "outline_color": [
+    1.0,
+    1.0,
+    1.0
    ],
-   "tonemap": "aces",
-   "shot_light_k": 0.6
-  },
-  "cast": {
-   "leo": {
-    "hair": {
-     "style": "messy",
-     "color": "e0261c",
-     "shade": "a01410",
-     "len": 0.3,
-     "count": 32,
-     "thick": 0.22,
-     "fringe": 6
-    }
-   },
-   "mom": {
-    "hair": {
-     "style": "shaggy",
-     "color": "7a4826",
-     "shade": "5a3218",
-     "len": 0.42,
-     "thick": 0.24
-    }
-   },
-   "max": {
-    "hair": {
-     "style": "fluffy",
-     "color": "141414",
-     "shade": "050505",
-     "len": 0.24
-    }
-   },
-   "taken": {
-    "hair": {
-     "style": "spiky_anime",
-     "color": "f0d050",
-     "shade": "c8a830",
-     "len": 0.36
-    }
-   }
-  }
- },
- {
-  "name": "E3 dark",
-  "look": {
-   "hdr": 1,
-   "round": 0.32,
-   "emit": 1,
-   "emit_k": 0.5,
-   "gloss": 0.5,
-   "exposure": 1.15,
-   "bloom": 1.0,
+   "emit_hue": 0,
+   "emit_mask": 0,
+   "emit_gain": 1.0,
    "amb_k": 0.12,
    "key_k": 0.15,
+   "gloss": 0.5,
+   "round": 0.32,
+   "emit": 1,
+   "emit_k": 0.5,
+   "shot_light_k": 0.45,
+   "tonemap": "aces",
+   "bloom": 1.0,
+   "exposure": 1.15,
    "dof": 0,
    "sat": 1.2,
    "gain": 1.0,
@@ -130,9 +55,7 @@
     1.02,
     1,
     0.97
-   ],
-   "tonemap": "aces",
-   "shot_light_k": 0.45
+   ]
   },
   "cast": {
    "leo": {
@@ -174,18 +97,54 @@
   }
  },
  {
-  "name": "F3 dark+focus",
+  "name": "B +AO+surface",
   "look": {
    "hdr": 1,
+   "emit_max": 24,
+   "emit_area": 0,
+   "shot_lamp": 1,
+   "amb_night": 1,
+   "key_night": 1,
+   "amb_indoor": 1,
+   "auto_exposure": 0,
+   "ssao": 0.9,
+   "ssao_radius": 0.45,
+   "ssao_bias": 0.5,
+   "ssao_power": 1.2,
+   "surface": 0.15,
+   "bump": 0.3,
+   "surface_scale": 0.35,
+   "rough": 1,
+   "rough_plastic": 0.45,
+   "rough_char": 0.4,
+   "rough_var": 0.25,
+   "spec": 1.0,
+   "rim": 0,
+   "rim_pow": 3.0,
+   "rim_key": 0.65,
+   "reflect": 0,
+   "particles": 0,
+   "outline": 0,
+   "outline_px": 3,
+   "outline_color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit_hue": 0,
+   "emit_mask": 0,
+   "emit_gain": 1.0,
+   "amb_k": 0.12,
+   "key_k": 0.15,
+   "gloss": 0.5,
    "round": 0.32,
    "emit": 1,
    "emit_k": 0.5,
-   "gloss": 0.5,
-   "exposure": 1.15,
+   "shot_light_k": 0.45,
+   "tonemap": "aces",
    "bloom": 1.0,
-   "amb_k": 0.12,
-   "key_k": 0.15,
-   "dof": 0.6,
+   "exposure": 1.15,
+   "dof": 0,
    "sat": 1.2,
    "gain": 1.0,
    "lift": -0.02,
@@ -193,9 +152,202 @@
     1.02,
     1,
     0.97
+   ]
+  },
+  "cast": {
+   "leo": {
+    "hair": {
+     "style": "messy",
+     "color": "e0261c",
+     "shade": "a01410",
+     "len": 0.3,
+     "count": 32,
+     "thick": 0.22,
+     "fringe": 6
+    }
+   },
+   "mom": {
+    "hair": {
+     "style": "shaggy",
+     "color": "7a4826",
+     "shade": "5a3218",
+     "len": 0.42,
+     "thick": 0.24
+    }
+   },
+   "max": {
+    "hair": {
+     "style": "fluffy",
+     "color": "141414",
+     "shade": "050505",
+     "len": 0.24
+    }
+   },
+   "taken": {
+    "hair": {
+     "style": "spiky_anime",
+     "color": "f0d050",
+     "shade": "c8a830",
+     "len": 0.36
+    }
+   }
+  }
+ },
+ {
+  "name": "C +particles+rim",
+  "look": {
+   "hdr": 1,
+   "emit_max": 24,
+   "emit_area": 0,
+   "shot_lamp": 1,
+   "amb_night": 1,
+   "key_night": 1,
+   "amb_indoor": 1,
+   "auto_exposure": 0,
+   "ssao": 0,
+   "ssao_radius": 0.45,
+   "ssao_bias": 0.5,
+   "ssao_power": 1.2,
+   "surface": 0,
+   "bump": 0,
+   "surface_scale": 0.35,
+   "rough": 0,
+   "rough_plastic": 0.45,
+   "rough_char": 0.4,
+   "rough_var": 0.25,
+   "spec": 1.0,
+   "rim": 0.5,
+   "rim_pow": 3.0,
+   "rim_key": 0.65,
+   "reflect": 0,
+   "particles": 1.0,
+   "outline": 0,
+   "outline_px": 3,
+   "outline_color": [
+    1.0,
+    1.0,
+    1.0
    ],
+   "emit_hue": 0,
+   "emit_mask": 0,
+   "emit_gain": 1.0,
+   "amb_k": 0.12,
+   "key_k": 0.15,
+   "gloss": 0.5,
+   "round": 0.32,
+   "emit": 1,
+   "emit_k": 0.5,
+   "shot_light_k": 0.45,
    "tonemap": "aces",
-   "shot_light_k": 0.45
+   "bloom": 1.0,
+   "exposure": 1.15,
+   "dof": 0,
+   "sat": 1.2,
+   "gain": 1.0,
+   "lift": -0.02,
+   "warm": [
+    1.02,
+    1,
+    0.97
+   ]
+  },
+  "cast": {
+   "leo": {
+    "hair": {
+     "style": "messy",
+     "color": "e0261c",
+     "shade": "a01410",
+     "len": 0.3,
+     "count": 32,
+     "thick": 0.22,
+     "fringe": 6
+    }
+   },
+   "mom": {
+    "hair": {
+     "style": "shaggy",
+     "color": "7a4826",
+     "shade": "5a3218",
+     "len": 0.42,
+     "thick": 0.24
+    }
+   },
+   "max": {
+    "hair": {
+     "style": "fluffy",
+     "color": "141414",
+     "shade": "050505",
+     "len": 0.24
+    }
+   },
+   "taken": {
+    "hair": {
+     "style": "spiky_anime",
+     "color": "f0d050",
+     "shade": "c8a830",
+     "len": 0.36
+    }
+   }
+  }
+ },
+ {
+  "name": "D all-on dark (ryex style)",
+  "look": {},
+  "cast": {
+   "leo": {
+    "hair": {
+     "style": "messy",
+     "color": "e0261c",
+     "shade": "a01410",
+     "len": 0.3,
+     "count": 32,
+     "thick": 0.22,
+     "fringe": 6
+    }
+   },
+   "mom": {
+    "hair": {
+     "style": "shaggy",
+     "color": "7a4826",
+     "shade": "5a3218",
+     "len": 0.42,
+     "thick": 0.24
+    }
+   },
+   "max": {
+    "hair": {
+     "style": "fluffy",
+     "color": "141414",
+     "shade": "050505",
+     "len": 0.24
+    }
+   },
+   "taken": {
+    "hair": {
+     "style": "spiky_anime",
+     "color": "f0d050",
+     "shade": "c8a830",
+     "len": 0.36
+    }
+   }
+  }
+ },
+ {
+  "name": "E all-on light (+outline)",
+  "look": {
+   "amb_night": 0.8,
+   "key_night": 0.9,
+   "amb_indoor": 0.9,
+   "ae_key_night": 0.15,
+   "shot_light_k": 0.5,
+   "emit_max": 16,
+   "outline": 0.7,
+   "outline_px": 3,
+   "outline_color": [
+    1.0,
+    0.97,
+    0.9
+   ]
   },
   "cast": {
    "leo": {

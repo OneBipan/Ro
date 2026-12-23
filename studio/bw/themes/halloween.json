@@ -74,6 +74,21 @@
     1.0,
     0.78,
     0.42
+   ],
+   "particles": [
+    {
+     "type": "motes",
+     "n": 120
+    },
+    {
+     "type": "fireflies",
+     "n": 22,
+     "color": [
+      1.0,
+      0.55,
+      0.15
+     ]
+    }
    ]
   },
   "halloween_dusk": {
@@ -114,6 +129,12 @@
     1.0,
     0.8,
     0.5
+   ],
+   "particles": [
+    {
+     "type": "motes",
+     "n": 100
+    }
    ]
   },
   "halloween_in": {
@@ -149,6 +170,11 @@
     1.0,
     0.78,
     0.42
+   ],
+   "particles": [
+    {
+     "type": "dust"
+    }
    ]
   },
   "costume_shop": {
@@ -184,6 +210,11 @@
     1.0,
     0.78,
     0.42
+   ],
+   "particles": [
+    {
+     "type": "dust"
+    }
    ]
   }
  },
@@ -285,7 +316,8 @@
   "floor_tex": "wood",
   "wall_tex": "plaster",
   "wallpaper": false,
-  "bare": true
+  "bare": true,
+  "floor_reflect": 0.45
  },
  "rooms": {
   "shop": {
@@ -369,7 +401,8 @@
      -0.6,
      0
     ]
-   ]
+   ],
+   "floor_reflect": 0.5
   },
   "living": {
    "sofa": "7a2a2a",

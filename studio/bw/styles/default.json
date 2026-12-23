@@ -33,5 +33,43 @@
   "median_shot_s": 1.4,
   "cuts_per_min": 40,
   "camera_moves": true
+ },
+ "look": {
+  "about": "Engine look block (engine.py). Every style inherits these; all new passes are OFF here, so a style without a look block renders the old look. Keys: hdr 0/1 (f16 buffer + ACES/AgX + bloom), round (soft-part corner radius), gloss, emit (glowing parts -> point lights), emit_k, emit_max (number of emitter lights, <=24), emit_area (0..1: light power from glowing area x glow, so thin signs aren't floodlights), shot_lamp (legacy shot-light lamp term, 0 = only the windowed point light), shot_light_k, amb_k/key_k, amb_night/key_night (extra multipliers as the mood gets dark), amb_indoor/key_indoor (rooms), exposure, exposure_night, exposure_indoor, auto_exposure (0..1 metering strength), ae_key, ae_key_night, ae_indoor, ae_min, ae_max, ae_speed, ssao (0..1, half-res SSAO), ssao_radius (m), ssao_bias, ssao_power, surface (fbm colour variation on large surfaces), bump (fbm bump normal), surface_scale (1/m), rough (0/1 per-material roughness; fx.json 'rough' + rough_tex), rough_plastic, rough_char, rough_var, spec, rim (fresnel rim on characters), rim_pow, rim_key (key vs fill share of rim colour), reflect (planar floor reflection; floors flagged by kit/rooms floor_reflect), particles (density multiplier for fx.json systems declared by moods/worlds/kit), outline (character highlight outline alpha), outline_px, outline_color, emit_hue (emissive keeps its hue through ACES), emit_mask (only bright texels of glowing cards glow), emit_gain.",
+  "hdr": 0,
+  "emit_max": 24,
+  "emit_area": 0,
+  "shot_lamp": 1,
+  "amb_night": 1,
+  "key_night": 1,
+  "amb_indoor": 1,
+  "auto_exposure": 0,
+  "ssao": 0,
+  "ssao_radius": 0.45,
+  "ssao_bias": 0.5,
+  "ssao_power": 1.2,
+  "surface": 0,
+  "bump": 0,
+  "surface_scale": 0.35,
+  "rough": 0,
+  "rough_plastic": 0.45,
+  "rough_char": 0.4,
+  "rough_var": 0.25,
+  "spec": 1.0,
+  "rim": 0,
+  "rim_pow": 3.0,
+  "rim_key": 0.65,
+  "reflect": 0,
+  "particles": 0,
+  "outline": 0,
+  "outline_px": 3,
+  "outline_color": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "emit_hue": 0,
+  "emit_mask": 0,
+  "emit_gain": 1.0
  }
 }

@@ -14,3 +14,12 @@ casts from character specs, cameras from shot kind + subject. The library keeps 
 - act.py     verbs: walk, run, turn, look, nod, mood, talk, jump, float, knock, wave, point, reach, hold, sit, shake, cower.
 - film.py    job.json -> scene(t). render.py -> MP4 (one clock with speed).
 - Workflow .github/workflows/bw.yml renders jobs in parallel on GitHub.
+
+## Look pass (lab round 4)
+All look features are data: the `look` block of a style profile (`styles/*.json`, defaults in `styles/default.json`, where every new pass is off = the old look).
+- `ssao` half-res depth SSAO + bilateral blur; `surface`/`bump` world-space fbm colour + bump on large surfaces; `rough` per-material roughness (`fx.json` "rough", `rough_tex`).
+- `rim` fresnel rim on characters (Batch.flag(1), colour from key/fill); `outline` highlight outline from the character mask.
+- `reflect` planar floor reflection (rooms flag their floor with `floor_reflect` from theme/world data).
+- `particles` instanced billboards; systems declared by theme moods (`particles`), world specs, shots, and kit sources (`Batch.spot`: chimney smoke, candle embers, `fx.json` "models").
+- Dark nights/interiors: `amb_night`, `key_night`, `amb_indoor`, `shot_lamp`, `emit_max`, `emit_area`, `auto_exposure` + `ae_key[_night]`.
+- Saturated glow: `emit_hue` (emissive keeps its hue through ACES), `emit_mask` (only bright texels of glowing cards glow).
